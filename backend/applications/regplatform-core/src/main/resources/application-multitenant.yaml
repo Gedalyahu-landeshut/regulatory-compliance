@@ -1,0 +1,71 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: none # Don't validate - Flyway manages schema
+    properties:
+      hibernate:
+        format_sql: false
+    show-sql: false
+
+  flyway:
+    # Disables only Spring's auto Flyway. HybridFlywayConfig still migrates every tenant schema, using the same
+    # spring.flyway.* values through EffectiveFlywayPolicy (out-of-order, validate-on-migrate, clean-disabled, baseline).
+    # Managed isolated previews (PREVIEW_DB_MANAGED=true) force baseline-on-migrate off and validation on.
+    enabled: false
+    baseline-on-migrate: true
+    baseline-version: "000"
+    locations: classpath:db/migration
+
+  quartz:
+    # Quartz tables (qrtz_*) live in the public schema of DB_NAME; they are not created by the tenant migrations.
+    # Managed previews get them from the trusted provisioner (official tables_postgres.sql of the pinned Quartz).
+    datasource:
+      url: "jdbc:postgresql://${DB_HOST:}:${DB_PORT:}/${DB_NAME:}"
+      username: "${DB_USERNAME:postgres}"
+      password: "${DB_PASSWORD:postgres}"
+      driver-class-name: org.postgresql.Driver
+
+app:
+  multi-tenant:
+    enabled: "${MULTI_TENANT_ENABLED:true}"
+    tenants:
+      dev:
+        url: "jdbc:postgresql://${DB_HOST:}:${DB_PORT:}/${DB_NAME:}"
+        schema: "${SCHEMA:regplatform_dev}"
+        username: "${DB_USERNAME:}"
+        password: "${DB_PASSWORD:}"
+        driver-class-name: org.postgresql.Driver
+        company: regulatory-platform Dev Team
+        hikari:
+          maximum-pool-size: 10
+          minimum-idle: 2
+          connection-timeout: 30000
+          idle-timeout: 600000
+          max-lifetime: 1800000
+          pool-name: internal-pool
+
+      test:
+        url: "jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}"
+        schema: test
+        username: "${DB_USERNAME}"
+        password: "${DB_PASSWORD}"
+        driver-class-name: org.postgresql.Driver
+        company: Test Environment
+        hikari:
+          maximum-pool-size: 10
+          minimum-idle: 2
+          connection-timeout: 30000
+          idle-timeout: 600000
+          max-lifetime: 1800000
+          pool-name: internal-pool
+
+  security:
+    token-introspection:
+      enabled: true
+      client-id: dev-client
+      client-secret: dev-client-secret
+
+logging:
+  level:
+    com.genericsoftware.regplatform.core.tenant: DEBUG
+    com.genericsoftware.regplatform.core.config: DEBUG

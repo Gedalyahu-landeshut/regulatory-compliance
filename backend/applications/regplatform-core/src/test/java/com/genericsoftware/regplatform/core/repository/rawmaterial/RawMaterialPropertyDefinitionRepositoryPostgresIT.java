@@ -1,0 +1,7 @@
+package com.genericsoftware.regplatform.core.repository.rawmaterial;
+
+import com.genericsoftware.regplatform.core.config.PostgresIntegrationTest;
+
+@PostgresIntegrationTest
+class RawMaterialPropertyDefinitionRepositoryPostgresIT extends RawMaterialPropertyDefinitionRepositoryIT {
+}

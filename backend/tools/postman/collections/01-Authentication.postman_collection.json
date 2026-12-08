@@ -1,0 +1,399 @@
+{
+  "info": {
+    "_postman_id": "auth-001",
+    "name": "01-Authentication",
+    "description": "Authentication collection for Regplatform API. Manages JWT tokens for different user roles. Run this first to obtain tokens for other collections.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "genericsoft"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{currentToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response has health status', function () {",
+              "    let jsonData = pm.response.json();",
+              "    pm.expect(jsonData.status).to.equal('UP');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/actuator/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "actuator",
+            "health"
+          ]
+        },
+        "description": "Health check endpoint - no authentication required"
+      },
+      "response": []
+    },
+    {
+      "name": "Admin Login (System Administrator)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response has access_token', function () {",
+              "    let jsonData = pm.response.json();",
+              "    pm.expect(jsonData.access_token).to.exist;",
+              "    pm.expect(jsonData.token_type).to.equal('Bearer');",
+              "    pm.expect(jsonData.expires_in).to.be.greaterThan(0);",
+              "});",
+              "",
+              "let jsonData = pm.response.json();",
+              "pm.environment.set('adminToken', jsonData.access_token);",
+              "pm.environment.set('adminRefreshToken', jsonData.refresh_token);",
+              "pm.environment.set('adminTokenExpiry', new Date().getTime() + (jsonData.expires_in * 1000));",
+              "pm.environment.set('currentToken', jsonData.access_token);",
+              "pm.environment.set('currentUser', 'sysadmin');",
+              "",
+              "pm.test('Token is JWT format', function () {",
+              "    let token = jsonData.access_token;",
+              "    pm.expect(token.split('.').length).to.equal(3);",
+              "});",
+              "",
+              "console.log('Admin token obtained for user: sysadmin');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "{{clientId}}",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{clientSecret}}",
+              "type": "text"
+            },
+            {
+              "key": "username",
+              "value": "{{adminUsername}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{adminPassword}}",
+              "type": "text"
+            },
+            {
+              "key": "scope",
+              "value": "openid profile email",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{keycloakUrl}}/realms/{{realm}}/protocol/openid-connect/token",
+          "host": [
+            "{{keycloakUrl}}"
+          ],
+          "path": [
+            "realms",
+            "{{realm}}",
+            "protocol",
+            "openid-connect",
+            "token"
+          ]
+        },
+        "description": "Authenticate as SYSTEM_ADMINISTRATOR (user: sysadmin). Returns JWT token for full API access."
+      },
+      "response": []
+    },
+    {
+      "name": "Specialist Login (Regulatory Affairs Specialist)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Response has access_token', function () {",
+              "    let jsonData = pm.response.json();",
+              "    pm.expect(jsonData.access_token).to.exist;",
+              "    pm.expect(jsonData.token_type).to.equal('Bearer');",
+              "    pm.expect(jsonData.expires_in).to.be.greaterThan(0);",
+              "});",
+              "",
+              "let jsonData = pm.response.json();",
+              "pm.environment.set('specialistToken', jsonData.access_token);",
+              "pm.environment.set('specialistRefreshToken', jsonData.refresh_token);",
+              "pm.environment.set('specialistTokenExpiry', new Date().getTime() + (jsonData.expires_in * 1000));",
+              "pm.environment.set('currentToken', jsonData.access_token);",
+              "pm.environment.set('currentUser', 'regaffairs');",
+              "",
+              "pm.test('Token is JWT format', function () {",
+              "    let token = jsonData.access_token;",
+              "    pm.expect(token.split('.').length).to.equal(3);",
+              "});",
+              "",
+              "console.log('Specialist token obtained for user: regaffairs');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "{{clientId}}",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{clientSecret}}",
+              "type": "text"
+            },
+            {
+              "key": "username",
+              "value": "{{specialistUsername}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{specialistPassword}}",
+              "type": "text"
+            },
+            {
+              "key": "scope",
+              "value": "openid profile email",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{keycloakUrl}}/realms/{{realm}}/protocol/openid-connect/token",
+          "host": [
+            "{{keycloakUrl}}"
+          ],
+          "path": [
+            "realms",
+            "{{realm}}",
+            "protocol",
+            "openid-connect",
+            "token"
+          ]
+        },
+        "description": "Authenticate as REGULATORY_AFFAIRS_SPECIALIST (user: regaffairs). Returns JWT token for limited API access."
+      },
+      "response": []
+    },
+    {
+      "name": "Refresh Token (Admin)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "let jsonData = pm.response.json();",
+              "pm.environment.set('adminToken', jsonData.access_token);",
+              "pm.environment.set('adminTokenExpiry', new Date().getTime() + (jsonData.expires_in * 1000));",
+              "pm.environment.set('currentToken', jsonData.access_token);",
+              "",
+              "pm.test('New token is valid JWT', function () {",
+              "    let token = jsonData.access_token;",
+              "    pm.expect(token.split('.').length).to.equal(3);",
+              "});",
+              "",
+              "console.log('Admin token refreshed successfully');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "refresh_token",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "{{clientId}}",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{clientSecret}}",
+              "type": "text"
+            },
+            {
+              "key": "refresh_token",
+              "value": "{{adminRefreshToken}}",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{keycloakUrl}}/realms/{{realm}}/protocol/openid-connect/token",
+          "host": [
+            "{{keycloakUrl}}"
+          ],
+          "path": [
+            "realms",
+            "{{realm}}",
+            "protocol",
+            "openid-connect",
+            "token"
+          ]
+        },
+        "description": "Refresh expired admin token (sysadmin) using refresh token"
+      },
+      "response": []
+    },
+    {
+      "name": "Refresh Token (Specialist)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "let jsonData = pm.response.json();",
+              "pm.environment.set('specialistToken', jsonData.access_token);",
+              "pm.environment.set('specialistTokenExpiry', new Date().getTime() + (jsonData.expires_in * 1000));",
+              "pm.environment.set('currentToken', jsonData.access_token);",
+              "",
+              "pm.test('New token is valid JWT', function () {",
+              "    let token = jsonData.access_token;",
+              "    pm.expect(token.split('.').length).to.equal(3);",
+              "});",
+              "",
+              "console.log('Specialist token refreshed successfully');"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "refresh_token",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "{{clientId}}",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{clientSecret}}",
+              "type": "text"
+            },
+            {
+              "key": "refresh_token",
+              "value": "{{specialistRefreshToken}}",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{keycloakUrl}}/realms/{{realm}}/protocol/openid-connect/token",
+          "host": [
+            "{{keycloakUrl}}"
+          ],
+          "path": [
+            "realms",
+            "{{realm}}",
+            "protocol",
+            "openid-connect",
+            "token"
+          ]
+        },
+        "description": "Refresh expired specialist token (regaffairs) using refresh token"
+      },
+      "response": []
+    }
+  ]
+}

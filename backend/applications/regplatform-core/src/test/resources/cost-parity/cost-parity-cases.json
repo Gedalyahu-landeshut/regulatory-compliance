@@ -1,0 +1,908 @@
+{
+  "generatedBy": "node --experimental-strip-types --no-warnings src/test/resources/cost-parity/generate-cost-parity-fixture.mjs",
+  "source": "frontend/src/domains/formulation/features/formulas/lib/composition-math.ts",
+  "cases": [
+    {
+      "name": "50 % x 2.01 EUR/kg at 1000 g, the rest unpriced: 0.5 * 2.01 is 1.00499999999999989 -> 1.00 (exact decimals gave 1.01)",
+      "referenceWeightG": "1000.000",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "50",
+          "qsp": false
+        },
+        {
+          "material": "B",
+          "percentage": "50",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "2.01",
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "B": {
+          "code": "C",
+          "price": null,
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 1,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "half cent: 100 % x 1.005 at 1000 g -> 1.00 (1.005 is below the half in binary)",
+      "referenceWeightG": "1000",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "100",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "1.005",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 1,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "half cent: 100 % x 0.125 at 1000 g -> 0.13 (an exact binary half rounds up)",
+      "referenceWeightG": "1000",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "100",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "0.125",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 0.13,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "half cent through the batch detour: 50 % x 0.025 at 100 g",
+      "referenceWeightG": "100.000",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "50",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "0.025",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 0.01,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "half cent through the batch detour: 10 % x 0.15 at 333 g",
+      "referenceWeightG": "333",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "10",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "0.15",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 0.02,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "half cent at an odd weight: 33.3 % x 3.015 at 3 g",
+      "referenceWeightG": "3",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "33.3",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "3.015",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 1,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "half cent summed over lines: 10 % x 0.1 + 20 % x 0.2 + 15 % x 0.35 + 5 % x 0.05 at 1000 g",
+      "referenceWeightG": "1000",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "10",
+          "qsp": false
+        },
+        {
+          "material": "B",
+          "percentage": "20",
+          "qsp": false
+        },
+        {
+          "material": "C",
+          "percentage": "15",
+          "qsp": false
+        },
+        {
+          "material": "D",
+          "percentage": "5",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "0.1",
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "B": {
+          "code": "C",
+          "price": "0.2",
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "C": {
+          "code": "C",
+          "price": "0.35",
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "D": {
+          "code": "C",
+          "price": "0.05",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 0.11,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "half cent: 25 % x 4.02 + 25 % x 0.02 at 250000 g",
+      "referenceWeightG": "250000",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "25",
+          "qsp": false
+        },
+        {
+          "material": "B",
+          "percentage": "25",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "4.02",
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "B": {
+          "code": "C",
+          "price": "0.02",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 1.01,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "QSP at 100 - round2(subtotal): 30.004 % x 10 + QSP (70.00 %) x 2 at 100 g",
+      "referenceWeightG": "100.000",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "30.004",
+          "qsp": false
+        },
+        {
+          "material": "Q",
+          "percentage": null,
+          "qsp": true
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "10",
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "Q": {
+          "code": "C",
+          "price": "2",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 4.4,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "QSP with float subtotal: 33.33 % x 1.11 + 33.33 % x 2.22 + QSP x 3.33 at 1000 g",
+      "referenceWeightG": "1000",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "33.33",
+          "qsp": false
+        },
+        {
+          "material": "B",
+          "percentage": "33.33",
+          "qsp": false
+        },
+        {
+          "material": "Q",
+          "percentage": null,
+          "qsp": true
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "1.11",
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "B": {
+          "code": "C",
+          "price": "2.22",
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "Q": {
+          "code": "C",
+          "price": "3.33",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 2.22,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "negative QSP share is excluded: 80 % + 30 % + QSP (-10 %) at 100 g",
+      "referenceWeightG": "100",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "80",
+          "qsp": false
+        },
+        {
+          "material": "B",
+          "percentage": "30",
+          "qsp": false
+        },
+        {
+          "material": "Q",
+          "percentage": null,
+          "qsp": true
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "10",
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "B": {
+          "code": "C",
+          "price": "10",
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "Q": {
+          "code": "C",
+          "price": "100",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 11,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "0 % and untyped lines are excluded (their USD would otherwise win)",
+      "referenceWeightG": "100",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "0",
+          "qsp": false
+        },
+        {
+          "material": "B",
+          "percentage": null,
+          "qsp": false
+        },
+        {
+          "material": "C",
+          "percentage": "50",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "10",
+          "currency": "USD",
+          "unit": "kg"
+        },
+        "B": {
+          "code": "C",
+          "price": "10",
+          "currency": "USD",
+          "unit": "kg"
+        },
+        "C": {
+          "code": "C",
+          "price": "4",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 2,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "mixed currencies, majority wins: USD 1 - EUR 2 -> EUR",
+      "referenceWeightG": "100",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "10",
+          "qsp": false
+        },
+        {
+          "material": "B",
+          "percentage": "20",
+          "qsp": false
+        },
+        {
+          "material": "C",
+          "percentage": "30",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "10",
+          "currency": "USD",
+          "unit": "kg"
+        },
+        "B": {
+          "code": "C",
+          "price": "10",
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "C": {
+          "code": "C",
+          "price": "10",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 5,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "mixed currencies with a tie: USD 2 - EUR 2 -> the first in grid order, USD",
+      "referenceWeightG": "100",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "10",
+          "qsp": false
+        },
+        {
+          "material": "B",
+          "percentage": "20",
+          "qsp": false
+        },
+        {
+          "material": "C",
+          "percentage": "30",
+          "qsp": false
+        },
+        {
+          "material": "D",
+          "percentage": "40",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "10.05",
+          "currency": "USD",
+          "unit": "kg"
+        },
+        "B": {
+          "code": "C",
+          "price": "10",
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "C": {
+          "code": "C",
+          "price": "10",
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "D": {
+          "code": "C",
+          "price": "2.015",
+          "currency": "USD",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 1.81,
+        "currencyCode": "USD"
+      }
+    },
+    {
+      "name": "per-litre price is excluded; kg unit codes are trimmed and case-folded",
+      "referenceWeightG": "100",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "50",
+          "qsp": false
+        },
+        {
+          "material": "B",
+          "percentage": "50",
+          "qsp": false
+        },
+        {
+          "material": "C",
+          "percentage": "10",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "10",
+          "currency": "EUR",
+          "unit": "L"
+        },
+        "B": {
+          "code": "C",
+          "price": "4",
+          "currency": "EUR",
+          "unit": "Kilograms"
+        },
+        "C": {
+          "code": "C",
+          "price": "6",
+          "currency": "EUR",
+          "unit": " KG "
+        }
+      },
+      "expected": {
+        "costPerKg": 2.6,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "no code at the site (null code, and no site row at all) is excluded",
+      "referenceWeightG": "100",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "40",
+          "qsp": false
+        },
+        {
+          "material": "NO_ROW",
+          "percentage": "40",
+          "qsp": false
+        },
+        {
+          "material": "C",
+          "percentage": "20",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": null,
+          "price": "10",
+          "currency": "USD",
+          "unit": "kg"
+        },
+        "C": {
+          "code": "C",
+          "price": "5",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": 1,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "no priced lines: no cost",
+      "referenceWeightG": "100",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "50",
+          "qsp": false
+        },
+        {
+          "material": "B",
+          "percentage": "50",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": null,
+          "currency": "EUR",
+          "unit": "kg"
+        },
+        "B": {
+          "code": "C",
+          "price": "10",
+          "currency": "EUR",
+          "unit": "L"
+        }
+      },
+      "expected": {
+        "costPerKg": null,
+        "currencyCode": null
+      }
+    },
+    {
+      "name": "a reference weight of 0 gives no cost (batchKg > 0 guard)",
+      "referenceWeightG": "0",
+      "lines": [
+        {
+          "material": "A",
+          "percentage": "50",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "10",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "expected": {
+        "costPerKg": null,
+        "currencyCode": null
+      }
+    },
+    {
+      "name": "a priced pre-mix enters at its own rounded price: P = 60 % x 10.015 + 40 % x 5.005",
+      "referenceWeightG": "1000",
+      "lines": [
+        {
+          "premix": "P",
+          "percentage": "50",
+          "qsp": false
+        },
+        {
+          "material": "A",
+          "percentage": "50",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "2.01",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "premixes": {
+        "P": [
+          {
+            "percent": "60",
+            "code": "C",
+            "price": "10.015",
+            "currency": "EUR",
+            "unit": "kg"
+          },
+          {
+            "percent": "40",
+            "code": "C",
+            "price": "5.005",
+            "currency": "EUR",
+            "unit": "kg"
+          }
+        ]
+      },
+      "expected": {
+        "costPerKg": 5.01,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "2-level pre-mix rounds each level: P = 50 % N + 50 % x 1.005, N = 50 % x 0.01 + 50 % x 0.005",
+      "referenceWeightG": "1000",
+      "lines": [
+        {
+          "premix": "P",
+          "percentage": "70",
+          "qsp": false
+        },
+        {
+          "material": "Q",
+          "percentage": null,
+          "qsp": true
+        }
+      ],
+      "materials": {
+        "Q": {
+          "code": "C",
+          "price": "1.235",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "premixes": {
+        "P": [
+          {
+            "percent": "50",
+            "children": [
+              {
+                "percent": "50",
+                "code": "C",
+                "price": "0.01",
+                "currency": "EUR",
+                "unit": "kg"
+              },
+              {
+                "percent": "50",
+                "code": "C",
+                "price": "0.005",
+                "currency": "EUR",
+                "unit": "kg"
+              }
+            ]
+          },
+          {
+            "percent": "50",
+            "code": "C",
+            "price": "1.005",
+            "currency": "EUR",
+            "unit": "kg"
+          }
+        ]
+      },
+      "expected": {
+        "costPerKg": 0.73,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "pre-mix with an ingredient in another currency is unpriced",
+      "referenceWeightG": "100",
+      "lines": [
+        {
+          "premix": "P",
+          "percentage": "50",
+          "qsp": false
+        },
+        {
+          "material": "A",
+          "percentage": "50",
+          "qsp": false
+        }
+      ],
+      "materials": {
+        "A": {
+          "code": "C",
+          "price": "2",
+          "currency": "EUR",
+          "unit": "kg"
+        }
+      },
+      "premixes": {
+        "P": [
+          {
+            "percent": "60",
+            "code": "C",
+            "price": "10",
+            "currency": "EUR",
+            "unit": "kg"
+          },
+          {
+            "percent": "40",
+            "code": "C",
+            "price": "5",
+            "currency": "USD",
+            "unit": "kg"
+          }
+        ]
+      },
+      "expected": {
+        "costPerKg": 1,
+        "currencyCode": "EUR"
+      }
+    },
+    {
+      "name": "an empty pre-mix is unpriced",
+      "referenceWeightG": "100",
+      "lines": [
+        {
+          "premix": "P",
+          "percentage": "100",
+          "qsp": false
+        }
+      ],
+      "premixes": {
+        "P": []
+      },
+      "expected": {
+        "costPerKg": null,
+        "currencyCode": null
+      }
+    },
+    {
+      "name": "over-filled pre-mix's negative QSP node rounds a negative half towards +infinity: -12.5 % x 1",
+      "referenceWeightG": "100",
+      "lines": [
+        {
+          "premix": "P",
+          "percentage": "100",
+          "qsp": false
+        }
+      ],
+      "premixes": {
+        "P": [
+          {
+            "percent": "-12.5",
+            "code": "C",
+            "price": "1",
+            "currency": "EUR",
+            "unit": "kg"
+          }
+        ]
+      },
+      "expected": {
+        "costPerKg": -0.12,
+        "currencyCode": "EUR"
+      }
+    }
+  ],
+  "mathRound": [
+    {
+      "x": 0.49999999999999994,
+      "expected": 0
+    },
+    {
+      "x": 0.5,
+      "expected": 1
+    },
+    {
+      "x": 1.5,
+      "expected": 2
+    },
+    {
+      "x": 2.5,
+      "expected": 3
+    },
+    {
+      "x": -0.5,
+      "expected": 0
+    },
+    {
+      "x": -1.5,
+      "expected": -1
+    },
+    {
+      "x": -2.5,
+      "expected": -2
+    },
+    {
+      "x": -0.4,
+      "expected": 0
+    },
+    {
+      "x": -0.6,
+      "expected": -1
+    },
+    {
+      "x": 100.49999999999999,
+      "expected": 100
+    },
+    {
+      "x": 4503599627370497,
+      "expected": 4503599627370497
+    },
+    {
+      "x": -4503599627370497,
+      "expected": -4503599627370497
+    },
+    {
+      "x": 12.5,
+      "expected": 13
+    },
+    {
+      "x": -12.5,
+      "expected": -12
+    }
+  ]
+}

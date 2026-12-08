@@ -1,0 +1,1383 @@
+{
+  "info": {
+    "_postman_id": "composition-007",
+    "name": "07-Composition",
+    "description": "Raw Material Composition with Versioning collection for Regplatform API. Manages composition tables (ingredients vs allergens), CAS number selection, and version control. Run after Raw Material collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "genericsoft"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{adminToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "00-Setup Variables",
+      "item": [
+        {
+          "name": "Get First Raw Material ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonData = pm.response.json();",
+                  "if (jsonData.content && jsonData.content.length > 0) {",
+                  "    pm.environment.set('rawMaterialId', jsonData.content[0].id);",
+                  "    pm.test('Raw material ID stored', function () {",
+                  "        pm.expect(jsonData.content[0].id).to.be.a('string');",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials?page=0&size=1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Substances (Autocomplete)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonData = pm.response.json();",
+                  "if (jsonData && jsonData.length > 0) {",
+                  "    pm.environment.set('substanceId', jsonData[0].substanceId);",
+                  "    pm.environment.set('substanceName', jsonData[0].inciNameEu);",
+                  "    if (jsonData[0].casNumbers && jsonData[0].casNumbers.length > 0) {",
+                  "        pm.environment.set('selectedCasNumber', jsonData[0].casNumbers[0]);",
+                  "    }",
+                  "    pm.test('Substance found with CAS array', function () {",
+                  "        pm.expect(jsonData[0]).to.have.property('casNumbers');",
+                  "        pm.expect(jsonData[0].casNumbers).to.be.an('array');",
+                  "    });",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/search?query=water",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "water"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "01-Composition Version Management",
+      "item": [
+        {
+          "name": "Create New Composition (V1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('compositionId', jsonData.id);",
+                  "pm.environment.set('versionNumber', jsonData.versionNumber);",
+                  "",
+                  "pm.test('Composition created with DRAFT status', function () {",
+                  "    pm.expect(jsonData.status).to.equal('DRAFT');",
+                  "    pm.expect(jsonData.versionNumber).to.equal(1);",
+                  "    pm.expect(jsonData.ingredients).to.be.an('array');",
+                  "    pm.expect(jsonData.allergens).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"versionComment\": \"Initial composition creation for raw material\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Active Composition",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Active composition has ingredients and allergens', function () {",
+                  "    pm.expect(jsonData.status).to.equal('ACTIVE');",
+                  "    pm.expect(jsonData).to.have.property('validationSummary');",
+                  "    pm.expect(jsonData.validationSummary).to.have.property('ingredientPercentageTotal');",
+                  "    pm.expect(jsonData.validationSummary).to.have.property('allergenPercentageTotal');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/active",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "active"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Version History (Paginated)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Version history contains metadata', function () {",
+                  "    pm.expect(jsonData).to.have.property('content');",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    if (jsonData.content.length > 0) {",
+                  "        pm.expect(jsonData.content[0]).to.have.property('versionNumber');",
+                  "        pm.expect(jsonData.content[0]).to.have.property('versionComment');",
+                  "        pm.expect(jsonData.content[0]).to.have.property('status');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/versions?page=0&size=10&sort=versionNumber,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "versions"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sort",
+                  "value": "versionNumber,desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Specific Version",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Version contains full composition data', function () {",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('versionNumber');",
+                  "    pm.expect(jsonData).to.have.property('ingredients');",
+                  "    pm.expect(jsonData).to.have.property('allergens');",
+                  "    pm.expect(jsonData).to.have.property('validationSummary');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/versions/{{compositionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "versions",
+                "{{compositionId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02-Add Ingredients (Non-Allergen Substances)",
+      "item": [
+        {
+          "name": "Add Water as Ingredient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('waterIngredientId', jsonData.id);",
+                  "",
+                  "pm.test('Ingredient created with CAS numbers', function () {",
+                  "    pm.expect(jsonData).to.have.property('casNumbers');",
+                  "    pm.expect(jsonData.casNumbers).to.be.an('array');",
+                  "    pm.expect(jsonData).to.have.property('selectedCasNumber');",
+                  "    pm.expect(jsonData.percentageUsed).to.equal(80);",
+                  "    pm.expect(jsonData.isAllergenSubstance).to.equal(false);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"{{substanceId}}\", \"selectedCasNumber\": \"{{selectedCasNumber}}\", \"percentageUsed\": 80.0, \"origins\": \"Spring water source\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/{{compositionId}}/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "{{compositionId}}",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Glycerin as Ingredient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('glycerinIngredientId', jsonData.id);",
+                  "",
+                  "pm.test('Glycerin ingredient created', function () {",
+                  "    pm.expect(jsonData.percentageUsed).to.equal(15);",
+                  "    pm.expect(jsonData.percentageMin).to.equal(10);",
+                  "    pm.expect(jsonData.percentageMax).to.equal(20);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"glycerin-uuid\", \"percentageUsed\": 15.0, \"percentageMin\": 10.0, \"percentageMax\": 20.0, \"origins\": \"Vegetable derived\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/{{compositionId}}/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "{{compositionId}}",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Ingredient - Change Percentage",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Percentage updated', function () {",
+                  "    pm.expect(jsonData.percentageUsed).to.equal(5);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"percentageUsed\": 5.0}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/ingredients/{{waterIngredientId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "ingredients",
+                "{{waterIngredientId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Ingredients",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Ingredients list contains expected fields', function () {",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "    if (jsonData.length > 0) {",
+                  "        pm.expect(jsonData[0]).to.have.property('casNumbers');",
+                  "        pm.expect(jsonData[0]).to.have.property('einecsNumbers');",
+                  "        pm.expect(jsonData[0]).to.have.property('percentageUsed');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/{{compositionId}}/ingredients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "{{compositionId}}",
+                "ingredients"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03-Add Allergens (Allergen Substances)",
+      "item": [
+        {
+          "name": "Add Allergen Substance (Default - Allergen Table)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('allergenId', jsonData.id);",
+                  "",
+                  "pm.test('Allergen added to allergen table (default)', function () {",
+                  "    pm.expect(jsonData).to.have.property('allergenGroupNames');",
+                  "    pm.expect(jsonData.percentageUsed).to.equal(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"limonene-uuid\", \"percentageUsed\": 3.0, \"origins\": \"Citrus essential oil\", \"includeInMainIngredients\": false}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/{{compositionId}}/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "{{compositionId}}",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Allergen with Override (Goes to Ingredient Table)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('overriddenAllergenId', jsonData.id);",
+                  "",
+                  "pm.test('Allergen with override in ingredient table', function () {",
+                  "    pm.expect(jsonData.percentageUsed).to.equal(2);",
+                  "    pm.expect(jsonData.isAllergenSubstance).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"rose-oil-uuid\", \"percentageUsed\": 2.0, \"origins\": \"Bulgaria\", \"includeInMainIngredients\": true}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/{{compositionId}}/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "{{compositionId}}",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Allergen - Change Percentage",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Allergen percentage updated', function () {",
+                  "    pm.expect(jsonData.percentageUsed).to.equal(5);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"percentageUsed\": 5.0}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/allergens/{{allergenId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "allergens",
+                "{{allergenId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Toggle Override - Move Allergen to Ingredient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Allergen moved to ingredient table', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 204]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"includeInMainIngredients\": true}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/allergens/{{allergenId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "allergens",
+                "{{allergenId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Allergens",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Allergens list with group information', function () {",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "    if (jsonData.length > 0) {",
+                  "        pm.expect(jsonData[0]).to.have.property('allergenGroupNames');",
+                  "        pm.expect(jsonData[0]).to.have.property('casNumbers');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/{{compositionId}}/allergens",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "{{compositionId}}",
+                "allergens"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04-Validation & Errors",
+      "item": [
+        {
+          "name": "ERROR - Duplicate Substance (Same table)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 409 Conflict', function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Error indicates duplicate substance', function () {",
+                  "    pm.expect(jsonData.detail).to.include('already exists');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"{{substanceId}}\", \"percentageUsed\": 5.0}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/{{compositionId}}/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "{{compositionId}}",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ERROR - Invalid Percentage Range (Min > Max)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 Bad Request', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Error indicates invalid percentage range', function () {",
+                  "    pm.expect(jsonData.detail).to.include('greater than maximum');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"new-substance-uuid\", \"percentageUsed\": 5.0, \"percentageMin\": 20.0, \"percentageMax\": 10.0}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/{{compositionId}}/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "{{compositionId}}",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "ERROR - Percentage Out of Range",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 Bad Request', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Error indicates invalid percentage value', function () {",
+                  "    pm.expect(jsonData.detail).to.include('0.000001') || pm.expect(jsonData.detail).to.include('100');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"new-substance-uuid\", \"percentageUsed\": 150.0}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/{{compositionId}}/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "{{compositionId}}",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05-Percentage Validation & Warnings",
+      "item": [
+        {
+          "name": "Check Validation Summary (Total ≠ 100%)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Validation summary shows percentage warnings', function () {",
+                  "    pm.expect(jsonData.validationSummary).to.have.property('ingredientPercentageTotal');",
+                  "    pm.expect(jsonData.validationSummary).to.have.property('allergenPercentageTotal');",
+                  "    pm.expect(jsonData.validationSummary).to.have.property('ingredientTotalEquals100');",
+                  "    pm.expect(jsonData.validationSummary).to.have.property('warnings');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/active",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "active"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Entry to Reach 100% (Ingredient Side)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"oil-uuid\", \"percentageUsed\": 0.0}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/{{compositionId}}/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "{{compositionId}}",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06-CAS Number Selection",
+      "item": [
+        {
+          "name": "Search Substance with Multiple CAS Numbers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Substance has CAS array for selection', function () {",
+                  "    if (jsonData && jsonData.length > 0) {",
+                  "        pm.expect(jsonData[0]).to.have.property('casNumbers');",
+                  "        pm.expect(jsonData[0].casNumbers).to.be.an('array');",
+                  "        if (jsonData[0].casNumbers.length > 1) {",
+                  "            console.log('Available CAS numbers: ' + jsonData[0].casNumbers.join(', '));",
+                  "            pm.environment.set('multipleCasNumbers', true);",
+                  "        }",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/search?query=alcohol",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "alcohol"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Substance - Select Specific CAS Number",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Selected CAS number saved correctly', function () {",
+                  "    pm.expect(jsonData.selectedCasNumber).to.equal(pm.environment.get('selectedCasNumber'));",
+                  "    pm.expect(jsonData).to.have.property('casNumbers');",
+                  "    pm.expect(jsonData.casNumbers).to.include(jsonData.selectedCasNumber);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"alcohol-uuid\", \"selectedCasNumber\": \"64-17-5\", \"percentageUsed\": 2.5}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/{{compositionId}}/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "{{compositionId}}",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "07-Version Management",
+      "item": [
+        {
+          "name": "Activate Composition (DRAFT → ACTIVE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.test('Composition activated', function () {",
+                  "    pm.expect(jsonData.status).to.equal('ACTIVE');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/versions/{{compositionId}}/activate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "versions",
+                "{{compositionId}}",
+                "activate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create New Version (Manual)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('compositionIdV2', jsonData.id);",
+                  "pm.environment.set('versionNumberV2', jsonData.versionNumber);",
+                  "",
+                  "pm.test('New version created', function () {",
+                  "    pm.expect(jsonData.versionNumber).to.equal(2);",
+                  "    pm.expect(jsonData.status).to.equal('ACTIVE');",
+                  "    pm.expect(jsonData.versionComment).to.include('Updated with');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"versionComment\": \"Updated with refined formulation based on stability testing\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/versions/{{compositionId}}/new",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "versions",
+                "{{compositionId}}",
+                "new"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Composition (DRAFT only)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204 No Content', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/versions/{{compositionId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "versions",
+                "{{compositionId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "08-Delete Entries",
+      "item": [
+        {
+          "name": "Delete Ingredient Entry",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204 No Content', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/ingredients/{{waterIngredientId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "ingredients",
+                "{{waterIngredientId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Allergen Entry",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204 No Content', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMaterialId}}/composition/allergens/{{allergenId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMaterialId}}",
+                "composition",
+                "allergens",
+                "{{allergenId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "rawMaterialId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "compositionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "compositionIdV2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "versionNumber",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "versionNumberV2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "substanceId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "substanceName",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "selectedCasNumber",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "waterIngredientId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "glycerinIngredientId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "allergenId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "overriddenAllergenId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

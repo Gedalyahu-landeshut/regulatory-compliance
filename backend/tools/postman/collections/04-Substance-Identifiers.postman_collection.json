@@ -1,0 +1,962 @@
+{
+  "info": {
+    "_postman_id": "substance-identifiers-001",
+    "name": "04-Substance-Identifiers",
+    "description": "Test collection for Substance Identifier functionality with collections of CAS and EINECS numbers",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "genericsoft"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{adminToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Setup Prerequisites",
+      "item": [
+        {
+          "name": "Create Test INCI 1 - Aqua",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('INCI created successfully', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "// Skip if already exists",
+                  "pm.sendRequest({",
+                  "    url: pm.environment.get('baseUrl') + '/v1/inci?search=Aqua',",
+                  "    method: 'GET',",
+                  "    header: {",
+                  "        'Authorization': 'Bearer ' + pm.environment.get('adminToken')",
+                  "    }",
+                  "}, function (err, res) {",
+                  "    if (!err && res.json().content && res.json().content.length > 0) {",
+                  "        pm.variables.set('skipRequest', true);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Aqua\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/inci",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "inci"]
+            }
+          }
+        },
+        {
+          "name": "Create Test INCI 2 - Glycerin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Glycerin\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/inci",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "inci"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Single Identifiers Tests",
+      "item": [
+        {
+          "name": "Create Substance with Single CAS and EINECS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has correct structure', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('identifiers');",
+                  "    pm.expect(jsonData.identifiers).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Single identifier with arrays', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.identifiers).to.have.lengthOf(1);",
+                  "    ",
+                  "    let identifier = jsonData.identifiers[0];",
+                  "    pm.expect(identifier.casNumbers).to.be.an('array').with.lengthOf(1);",
+                  "    pm.expect(identifier.casNumbers[0]).to.equal('7732-18-5');",
+                  "    ",
+                  "    pm.expect(identifier.einecsNumbers).to.be.an('array').with.lengthOf(1);",
+                  "    pm.expect(identifier.einecsNumbers[0]).to.equal('231-791-2');",
+                  "    ",
+                  "    pm.expect(identifier.source).to.equal('INCI Database');",
+                  "});",
+                  "",
+                  "pm.environment.set('testSubstance1', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"euName\": \"Aqua\",\n  \"usName\": \"Glycerin\",\n  \"allergens26\": false,\n  \"regulatoryNotes\": \"Test substance with single identifiers\",\n  \"identifiers\": [\n    {\n      \"casNumbers\": [\"7732-18-5\"],\n      \"einecsNumbers\": [\"231-791-2\"],\n      \"source\": \"INCI Database\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances"]
+            }
+          }
+        },
+        {
+          "name": "Create Substance with Only CAS Numbers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('CAS-only identifier works', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    let identifier = jsonData.identifiers[0];",
+                  "    ",
+                  "    pm.expect(identifier.casNumbers).to.have.lengthOf(1);",
+                  "    pm.expect(identifier.casNumbers[0]).to.equal('56-81-5');",
+                  "    ",
+                  "    pm.expect(identifier.einecsNumbers).to.be.an('array').that.is.empty;",
+                  "});",
+                  "",
+                  "pm.environment.set('testSubstance2', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"euName\": \"Glycerin\",\n  \"usName\": \"Aqua\",\n  \"allergens26\": false,\n  \"regulatoryNotes\": \"Test with CAS only\",\n  \"identifiers\": [\n    {\n      \"casNumbers\": [\"56-81-5\"],\n      \"einecsNumbers\": [],\n      \"source\": \"CAS Registry\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances"]
+            }
+          }
+        },
+        {
+          "name": "Create Substance with Only EINECS Numbers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('EINECS-only identifier works', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    let identifier = jsonData.identifiers[0];",
+                  "    ",
+                  "    pm.expect(identifier.casNumbers).to.be.an('array').that.is.empty;",
+                  "    ",
+                  "    pm.expect(identifier.einecsNumbers).to.have.lengthOf(1);",
+                  "    pm.expect(identifier.einecsNumbers[0]).to.equal('200-289-5');",
+                  "});",
+                  "",
+                  "pm.environment.set('testSubstance3', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"euName\": \"Aqua\",\n  \"usName\": \"Aqua\",\n  \"allergens26\": false,\n  \"regulatoryNotes\": \"Test with EINECS only\",\n  \"identifiers\": [\n    {\n      \"casNumbers\": [],\n      \"einecsNumbers\": [\"200-289-5\"],\n      \"source\": \"European Registry\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Multiple Identifiers Tests",
+      "item": [
+        {
+          "name": "Create Substance with Multiple CAS Numbers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Multiple CAS numbers stored correctly', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    let identifier = jsonData.identifiers[0];",
+                  "    ",
+                  "    pm.expect(identifier.casNumbers).to.have.lengthOf(3);",
+                  "    pm.expect(identifier.casNumbers).to.include.members([",
+                  "        '50-00-0',",
+                  "        '67-56-1',",
+                  "        '64-17-5'",
+                  "    ]);",
+                  "});",
+                  "",
+                  "pm.environment.set('testSubstance4', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"euName\": \"Glycerin\",\n  \"usName\": \"Glycerin\",\n  \"allergens26\": false,\n  \"regulatoryNotes\": \"Complex mixture with multiple CAS numbers\",\n  \"identifiers\": [\n    {\n      \"casNumbers\": [\"50-00-0\", \"67-56-1\", \"64-17-5\"],\n      \"einecsNumbers\": [\"200-001-8\"],\n      \"source\": \"Chemical Abstract Service\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances"]
+            }
+          }
+        },
+        {
+          "name": "Create Substance with Multiple EINECS Numbers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Multiple EINECS numbers stored correctly', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    let identifier = jsonData.identifiers[0];",
+                  "    ",
+                  "    pm.expect(identifier.einecsNumbers).to.have.lengthOf(4);",
+                  "    pm.expect(identifier.einecsNumbers).to.include.members([",
+                  "        '200-001-8',",
+                  "        '200-659-6',",
+                  "        '200-578-6',",
+                  "        '231-598-3'",
+                  "    ]);",
+                  "});",
+                  "",
+                  "pm.environment.set('testSubstance5', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"euName\": \"Aqua\",\n  \"usName\": \"Glycerin\",\n  \"allergens26\": true,\n  \"regulatoryNotes\": \"Multiple European registry entries\",\n  \"identifiers\": [\n    {\n      \"casNumbers\": [\"7647-14-5\"],\n      \"einecsNumbers\": [\"200-001-8\", \"200-659-6\", \"200-578-6\", \"231-598-3\"],\n      \"source\": \"EINECS Registry\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances"]
+            }
+          }
+        },
+        {
+          "name": "Create Substance with Multiple Identifier Sets",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Multiple identifier sets stored', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.identifiers).to.have.lengthOf(3);",
+                  "    ",
+                  "    // Check first identifier set",
+                  "    pm.expect(jsonData.identifiers[0].source).to.equal('FDA Database');",
+                  "    pm.expect(jsonData.identifiers[0].casNumbers).to.include('50-00-0');",
+                  "    ",
+                  "    // Check second identifier set",
+                  "    pm.expect(jsonData.identifiers[1].source).to.equal('EU Cosmetics Regulation');",
+                  "    pm.expect(jsonData.identifiers[1].casNumbers).to.include.members(['67-56-1', '64-17-5']);",
+                  "    ",
+                  "    // Check third identifier set",
+                  "    pm.expect(jsonData.identifiers[2].source).to.equal('REACH Registration');",
+                  "    pm.expect(jsonData.identifiers[2].einecsNumbers).to.include('231-791-2');",
+                  "});",
+                  "",
+                  "pm.environment.set('testSubstance6', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"euName\": \"Glycerin\",\n  \"usName\": \"Aqua\",\n  \"allergens26\": false,\n  \"regulatoryNotes\": \"Substance with multiple identifier sources\",\n  \"identifiers\": [\n    {\n      \"casNumbers\": [\"50-00-0\"],\n      \"einecsNumbers\": [\"200-001-8\"],\n      \"source\": \"FDA Database\"\n    },\n    {\n      \"casNumbers\": [\"67-56-1\", \"64-17-5\"],\n      \"einecsNumbers\": [\"200-659-6\", \"200-578-6\"],\n      \"source\": \"EU Cosmetics Regulation\"\n    },\n    {\n      \"casNumbers\": [\"7732-18-5\"],\n      \"einecsNumbers\": [\"231-791-2\"],\n      \"source\": \"REACH Registration\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validation Tests",
+      "item": [
+        {
+          "name": "Fail - No Identifiers Provided",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test('Error indicates missing identifiers', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.equal(400);",
+                  "    pm.expect(jsonData.title).to.exist;",
+                  "    pm.expect(jsonData.detail).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"euName\": \"Aqua\",\n  \"usName\": \"Glycerin\",\n  \"allergens26\": false,\n  \"regulatoryNotes\": \"Should fail - no identifiers\",\n  \"identifiers\": [\n    {\n      \"casNumbers\": [],\n      \"einecsNumbers\": [],\n      \"source\": \"Test\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances"]
+            }
+          }
+        },
+        {
+          "name": "Fail - Invalid CAS Format",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test('Error indicates invalid CAS format', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.equal(400);",
+                  "    pm.expect(jsonData.detail).to.include.oneOf(['CAS', 'format', 'invalid']);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"euName\": \"Aqua\",\n  \"usName\": \"Glycerin\",\n  \"allergens26\": false,\n  \"regulatoryNotes\": \"Invalid CAS format test\",\n  \"identifiers\": [\n    {\n      \"casNumbers\": [\"INVALID-CAS\"],\n      \"einecsNumbers\": [],\n      \"source\": \"Test\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances"]
+            }
+          }
+        },
+        {
+          "name": "Fail - Invalid EINECS Format",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test('Error indicates invalid EINECS format', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.equal(400);",
+                  "    pm.expect(jsonData.detail).to.include.oneOf(['EINECS', 'format', 'invalid']);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"euName\": \"Aqua\",\n  \"usName\": \"Glycerin\",\n  \"allergens26\": false,\n  \"regulatoryNotes\": \"Invalid EINECS format test\",\n  \"identifiers\": [\n    {\n      \"casNumbers\": [],\n      \"einecsNumbers\": [\"999-999-999\"],\n      \"source\": \"Test\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "CRUD Operations Tests",
+      "item": [
+        {
+          "name": "Create Identifier via Endpoint",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Identifier created with correct data', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData.casNumbers).to.include('12345-67-8');",
+                  "    pm.expect(jsonData.einecsNumbers).to.include('234-567-8');",
+                  "    pm.expect(jsonData.source).to.equal('Direct API Creation');",
+                  "});",
+                  "",
+                  "pm.environment.set('createdIdentifierId', pm.response.json().id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"casNumbers\": [\"12345-67-8\"],\n  \"einecsNumbers\": [\"234-567-8\"],\n  \"source\": \"Direct API Creation\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{testSubstance1}}/identifiers",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances", "{{testSubstance1}}", "identifiers"]
+            }
+          }
+        },
+        {
+          "name": "Get All Identifiers for Substance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Returns array of identifiers', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "    pm.expect(jsonData.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{testSubstance1}}/identifiers",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances", "{{testSubstance1}}", "identifiers"]
+            }
+          }
+        },
+        {
+          "name": "Get Specific Identifier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Returns correct identifier', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.equal(pm.environment.get('createdIdentifierId'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{testSubstance1}}/identifiers/{{createdIdentifierId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances", "{{testSubstance1}}", "identifiers", "{{createdIdentifierId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Identifier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Identifier updated correctly', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.casNumbers).to.include('98765-43-2');",
+                  "    pm.expect(jsonData.source).to.equal('Updated via API');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"casNumbers\": [\"98765-43-2\", \"11111-22-3\"],\n  \"einecsNumbers\": [\"234-567-8\", \"345-678-9\"],\n  \"source\": \"Updated via API\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{testSubstance1}}/identifiers/{{createdIdentifierId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances", "{{testSubstance1}}", "identifiers", "{{createdIdentifierId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Specific Identifier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{testSubstance1}}/identifiers/{{createdIdentifierId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances", "{{testSubstance1}}", "identifiers", "{{createdIdentifierId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete All Identifiers for Substance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.test('Next GET returns empty array', function () {",
+                  "    pm.sendRequest({",
+                  "        url: pm.environment.get('baseUrl') + '/v1/substances/' + pm.environment.get('testSubstance2') + '/identifiers',",
+                  "        method: 'GET',",
+                  "        header: {",
+                  "            'Authorization': 'Bearer ' + pm.environment.get('adminToken')",
+                  "        }",
+                  "    }, function (err, res) {",
+                  "        pm.expect(res.json()).to.be.an('array').that.is.empty;",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{testSubstance2}}/identifiers",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances", "{{testSubstance2}}", "identifiers"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update Tests",
+      "item": [
+        {
+          "name": "Update Substance - Add More Identifiers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Identifiers updated correctly', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.identifiers).to.have.lengthOf(2);",
+                  "    ",
+                  "    // Verify both identifier sets exist",
+                  "    let sources = jsonData.identifiers.map(i => i.source);",
+                  "    pm.expect(sources).to.include.members(['Updated Source 1', 'Updated Source 2']);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifiers\": [\n    {\n      \"casNumbers\": [\"7732-18-5\", \"56-81-5\"],\n      \"einecsNumbers\": [\"231-791-2\"],\n      \"source\": \"Updated Source 1\"\n    },\n    {\n      \"casNumbers\": [\"50-00-0\"],\n      \"einecsNumbers\": [\"200-001-8\", \"200-659-6\"],\n      \"source\": \"Updated Source 2\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{testSubstance1}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances", "{{testSubstance1}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Retrieval Tests",
+      "item": [
+        {
+          "name": "Get Substance by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Identifiers retrieved correctly', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.identifiers).to.be.an('array');",
+                  "    ",
+                  "    // Check that arrays are properly formatted",
+                  "    jsonData.identifiers.forEach(identifier => {",
+                  "        pm.expect(identifier.casNumbers).to.be.an('array');",
+                  "        pm.expect(identifier.einecsNumbers).to.be.an('array');",
+                  "        pm.expect(identifier).to.have.property('source');",
+                  "        pm.expect(identifier).to.have.property('id');",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{testSubstance6}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances", "{{testSubstance6}}"]
+            }
+          }
+        },
+        {
+          "name": "Search Substances - Verify Identifiers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('All substances have proper identifier structure', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    ",
+                  "    jsonData.content.forEach(substance => {",
+                  "        pm.expect(substance.identifiers).to.be.an('array');",
+                  "        ",
+                  "        substance.identifiers.forEach(identifier => {",
+                  "            pm.expect(identifier.casNumbers).to.be.an('array');",
+                  "            pm.expect(identifier.einecsNumbers).to.be.an('array');",
+                  "        });",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances?page=0&size=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Edge Cases",
+      "item": [
+        {
+          "name": "Create with Duplicate CAS in Same Identifier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Handles duplicate CAS gracefully', function () {",
+                  "    // Should either deduplicate or fail with meaningful error",
+                  "    if (pm.response.code === 201) {",
+                  "        let jsonData = pm.response.json();",
+                  "        let casNumbers = jsonData.identifiers[0].casNumbers;",
+                  "        // Check if duplicates were removed",
+                  "        let uniqueCas = [...new Set(casNumbers)];",
+                  "        pm.expect(casNumbers.length).to.equal(uniqueCas.length);",
+                  "    } else if (pm.response.code === 400) {",
+                  "        // Or it should fail with validation error",
+                  "        pm.expect(pm.response.code).to.equal(400);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"euName\": \"Glycerin\",\n  \"usName\": \"Glycerin\",\n  \"allergens26\": false,\n  \"regulatoryNotes\": \"Test duplicate CAS handling\",\n  \"identifiers\": [\n    {\n      \"casNumbers\": [\"50-00-0\", \"50-00-0\", \"67-56-1\"],\n      \"einecsNumbers\": [\"200-001-8\"],\n      \"source\": \"Test Source\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances"]
+            }
+          }
+        },
+        {
+          "name": "Create with Very Long Source Text",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Handles long source text', function () {",
+                  "    if (pm.response.code === 201) {",
+                  "        // Should truncate or accept",
+                  "        let jsonData = pm.response.json();",
+                  "        pm.expect(jsonData.identifiers[0].source).to.have.lengthOf.at.most(200);",
+                  "    } else {",
+                  "        // Or reject if too long",
+                  "        pm.expect(pm.response.code).to.equal(400);",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"euName\": \"Aqua\",\n  \"usName\": \"Aqua\",\n  \"allergens26\": false,\n  \"regulatoryNotes\": \"Test long source\",\n  \"identifiers\": [\n    {\n      \"casNumbers\": [\"7732-18-5\"],\n      \"einecsNumbers\": [\"231-791-2\"],\n      \"source\": \"This is an extremely long source text that exceeds the normal character limit for the source field and should be handled appropriately by the system either through truncation or validation error response\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "substances"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

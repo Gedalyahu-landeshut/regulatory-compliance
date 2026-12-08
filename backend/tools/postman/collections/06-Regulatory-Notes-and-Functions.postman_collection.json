@@ -1,0 +1,627 @@
+{
+  "info": {
+    "_postman_id": "regulatory-notes-functions-006",
+    "name": "06-Regulatory-Notes-and-Functions",
+    "description": "Regulatory Notes and Substance Function Assignments CRUD tests for Regplatform API. Tests complete lifecycle operations for regulatory notes and function assignments. Run after Substance collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "genericsoft"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{adminToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Regulatory Notes - CRUD",
+      "item": [
+        {
+          "name": "Create Regulatory Note 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has Location header', function () {",
+                  "    pm.expect(pm.response.headers.has('Location')).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test('Regulatory note data is complete', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "    pm.expect(jsonData.substanceId).to.equal(pm.environment.get('substance1'));",
+                  "    pm.expect(jsonData.content).to.equal('Must comply with ECHA regulations for hazardous substances');",
+                  "    pm.expect(jsonData.createdBy).to.exist;",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('regulatoryNote1', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"content\": \"Must comply with ECHA regulations for hazardous substances\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "notes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Regulatory Note 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('regulatoryNote2', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"content\": \"Contains allergen information - must display on product label\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "notes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Regulatory Notes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is paginated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    pm.expect(jsonData.page).to.exist;",
+                  "    pm.expect(jsonData.page.totalElements).to.be.greaterThanOrEqual(2);",
+                  "});",
+                  "",
+                  "pm.test('Notes contain required fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    let note = jsonData.content[0];",
+                  "    pm.expect(note.id).to.exist;",
+                  "    pm.expect(note.substanceId).to.exist;",
+                  "    pm.expect(note.content).to.exist;",
+                  "    pm.expect(note.createdDate).to.exist;",
+                  "    pm.expect(note.createdBy).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/notes?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "notes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Regulatory Note by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Regulatory note data is correct', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.equal(pm.environment.get('regulatoryNote1'));",
+                  "    pm.expect(jsonData.substanceId).to.equal(pm.environment.get('substance1'));",
+                  "    pm.expect(jsonData.content).to.equal('Must comply with ECHA regulations for hazardous substances');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/notes/{{regulatoryNote1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "notes",
+                "{{regulatoryNote1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Regulatory Note",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Regulatory note updated correctly', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.equal(pm.environment.get('regulatoryNote1'));",
+                  "    pm.expect(jsonData.content).to.equal('Updated: Must comply with ECHA 2024 regulations for hazardous substances');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"content\": \"Updated: Must comply with ECHA 2024 regulations for hazardous substances\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/notes/{{regulatoryNote1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "notes",
+                "{{regulatoryNote1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Regulatory Note",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204 No Content', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/notes/{{regulatoryNote2}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "notes",
+                "{{regulatoryNote2}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Substance Function Assignments - CRUD",
+      "item": [
+        {
+          "name": "Create Function Assignment 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has Location header', function () {",
+                  "    pm.expect(pm.response.headers.has('Location')).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test('Function assignment data is complete', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "    pm.expect(jsonData.substanceId).to.equal(pm.environment.get('substance1'));",
+                  "    pm.expect(jsonData.functionId).to.exist;",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('functionAssignment1', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"{{substance1}}\", \"functionId\": \"{{function1}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/function-assignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "function-assignments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Function Assignment 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201 Created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('functionAssignment2', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"{{substance1}}\", \"functionId\": \"{{function2}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/function-assignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "function-assignments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Function Assignments",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is an array with assignments', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "    pm.expect(jsonData.length).to.be.greaterThanOrEqual(2);",
+                  "});",
+                  "",
+                  "pm.test('Assignments contain required fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    let assignment = jsonData[0];",
+                  "    pm.expect(assignment.id).to.exist;",
+                  "    pm.expect(assignment.substanceId).to.exist;",
+                  "    pm.expect(assignment.functionId).to.exist;",
+                  "    pm.expect(assignment.createdDate).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/function-assignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "function-assignments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Function Assignment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204 No Content', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/function-assignments/{{function2}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "function-assignments",
+                "{{function2}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Error Scenarios",
+      "item": [
+        {
+          "name": "Create Note - Substance Not Found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404 Not Found', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test('Error response contains details', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.title).to.equal('Resource Not Found');",
+                  "    pm.expect(jsonData.status).to.equal(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"content\": \"This should fail\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/00000000-0000-0000-0000-000000000000/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "00000000-0000-0000-0000-000000000000",
+                "notes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Note - Note Not Found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404 Not Found', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test('Error response is correctly formatted', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.title).to.equal('Resource Not Found');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/notes/00000000-0000-0000-0000-000000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "notes",
+                "00000000-0000-0000-0000-000000000000"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Duplicate Function Assignment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 409 Conflict', function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});",
+                  "",
+                  "pm.test('Error indicates duplicate resource', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.title).to.equal('Duplicate Resource');",
+                  "    pm.expect(jsonData.status).to.equal(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"{{substance1}}\", \"functionId\": \"{{function1}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/function-assignments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "function-assignments"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

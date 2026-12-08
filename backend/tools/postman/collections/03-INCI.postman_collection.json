@@ -1,0 +1,1160 @@
+{
+  "info": {
+    "_postman_id": "inci-003",
+    "name": "03-INCI",
+    "description": "INCI collection for Regplatform API. Creates INCI names used in substances. Run after Reference Data collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "genericsoft"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{adminToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Create INCIs - Batch 1",
+      "item": [
+        {
+          "name": "Create INCI - Aqua",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('inciAqua', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Aqua\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Water\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Purified water\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Glycerin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('inciGlycerin', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Glycerin\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Glycerol\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Humectant and emollient\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Sodium Chloride",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('inciSodiumChloride', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Sodium Chloride\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Salt\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Common salt\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Tocopherol",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Tocopherol\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Vitamin E\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Antioxidant vitamin\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Cetyl Alcohol",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Cetyl Alcohol\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Cetanol\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Emollient and thickener\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Potassium Sorbate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Potassium Sorbate\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Potassium Sorbate\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Natural preservative\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Stearic Acid",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Stearic Acid\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Stearic Acid\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Fatty acid\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Aloe Barbadensis",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Aloe Barbadensis Extract\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Aloe Vera\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Plant extract\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Xanthan Gum",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Xanthan Gum\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Xanthan Gum\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Thickening agent\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Citric Acid",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Citric Acid\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Citric Acid\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"pH regulator\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Create INCIs - Batch 2",
+      "item": [
+        {
+          "name": "Create INCI - Sodium Benzoate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Sodium Benzoate\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Sodium Benzoate\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Preservative\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Propylene Glycol",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Propylene Glycol\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Propylene Glycol\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Humectant\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Sorbic Acid",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Sorbic Acid\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Sorbic Acid\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Preservative\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Nicotinamide",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Nicotinamide\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Niacinamide\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Vitamin B3\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Retinol",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Retinol\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Vitamin A\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Anti-aging ingredient\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Ascorbic Acid",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Ascorbic Acid\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Vitamin C\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Antioxidant\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Hyaluronic Acid",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Hyaluronic Acid\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Hyaluronic Acid\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Humectant\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Neem Oil",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Azadirachta Indica Oil\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Neem Oil\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Natural oil\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Tea Tree Oil",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Melaleuca Alternifolia Oil\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Tea Tree Oil\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Essential oil\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Phenoxyethanol",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Phenoxyethanol\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Phenoxyethanol\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Preservative\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Create INCIs - Batch 3",
+      "item": [
+        {
+          "name": "Create INCI - Methylisothiazolinone",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Methylisothiazolinone\", \"annexReference\": \"Annex III\", \"usMonograph\": \"MIT\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Preservative\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Squalane",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Squalane\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Squalane\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Emollient oil\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Panthenol",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Panthenol\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Provitamin B5\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Hydrating agent\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Sodium Hydroxide",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Sodium Hydroxide\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Lye\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"pH adjuster\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Ethylhexylglycerin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Ethylhexylglycerin\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Ethylhexylglycerin\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Preservative booster\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Benzyl Alcohol",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Benzyl Alcohol\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Benzyl Alcohol\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Preservative\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Jojoba Oil",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Simmondsia Chinensis Oil\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Jojoba Oil\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Plant oil\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Argan Oil",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Argania Spinosa Oil\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Argan Oil\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Moroccan oil\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Shea Butter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Butyrospermum Parkii Butter\", \"annexReference\": \"Annex III\", \"usMonograph\": \"Shea Butter\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Emollient butter\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create INCI - Titanium Dioxide",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Titanium Dioxide\", \"annexReference\": \"Annex III\", \"usMonograph\": \"TiO2\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"UV filter\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "INCI Operations",
+      "item": [
+        {
+          "name": "List INCIs - Page 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is paginated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    pm.expect(jsonData.totalElements).to.be.greaterThanOrEqual(30);",
+                  "    pm.expect(jsonData.number).to.equal(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis?page=0&size=10&sort=name,asc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sort",
+                  "value": "name,asc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List INCIs - Page 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is page 1', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.number).to.equal(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis?page=1&size=10&sort=name,asc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sort",
+                  "value": "name,asc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search INCIs - By name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Search results contain keyword', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis/search?name=oil&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "name",
+                  "value": "oil"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get INCI by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has INCI data', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "    pm.expect(jsonData.name).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis/{{inciAqua}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis",
+                "{{inciAqua}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update INCI",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Aqua\", \"annexReference\": \"Annex III - Updated\", \"usMonograph\": \"Water\", \"euInventorySource\": \"INCI\", \"usInventorySource\": \"INCI\", \"comment\": \"Purified water - updated\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis/{{inciAqua}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis",
+                "{{inciAqua}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Error - Unauthorized (Specialist)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 403 - Forbidden', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{specialistToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/incis/{{inciAqua}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "incis",
+                "{{inciAqua}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

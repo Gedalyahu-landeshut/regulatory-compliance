@@ -1,0 +1,10 @@
+-- V000__Baseline.sql
+-- Baseline migration marker for multi-tenant database setup
+-- This file is intentionally empty and serves as a baseline version
+-- for existing tenant databases when Flyway is enabled.
+--
+-- Flyway will use this version to baseline existing databases with
+-- baseline-on-migrate: true configuration.
+--
+-- All existing schema should be at or above this version.
+-- Future migrations (V001+) will apply on top of this baseline.

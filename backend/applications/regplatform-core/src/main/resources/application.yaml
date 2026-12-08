@@ -1,0 +1,165 @@
+# ============================================
+# Cosmo Reg SubstanceApplicationAndUse Configuration
+# ============================================
+# Main configuration for the Cosmo Reg
+---
+# ============================================
+# Server Configuration
+# ============================================
+server:
+  port: 8080 # Default HTTP port for Cosmo Reg service | Env: SERVER_PORT
+
+# ============================================
+# Spring Framework Configuration
+# ============================================
+spring:
+  # Console Output Configuration
+  output:
+    ansi:
+      enabled: "ALWAYS" # Enable colored console output for better readability | Env: SPRING_OUTPUT_ANSI_ENABLED
+
+  # ============================================
+  # Database Configuration (PostgreSQL)
+  # ============================================
+  datasource:
+    url: "jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/regplatform"
+    driver-class-name: "org.postgresql.Driver"
+    username: "${SPRING_DATASOURCE_USERNAME:postgres}"
+    password: "${SPRING_DATASOURCE_PASSWORD:postgres}"
+
+  flyway:
+    enabled: true # Enable Flyway for schema management | Env: SPRING_FLYWAY_ENABLED
+    baseline-on-migrate: true
+    baseline-version: "0" # Baseline at V000 for existing databases
+    # One policy for every environment: out-of-order=true, validate-on-migrate=true, clean-disabled=true, applied to the
+    # Spring-managed Flyway and every per-tenant Flyway in HybridFlywayConfig (EffectiveFlywayPolicy). Timestamped
+    # migrations that merge out of generation order are applied, not ignored. FLYWAY_OUT_OF_ORDER=false is the only
+    # switch, to keep an environment with an unverified schema history blocked; never use it to hide a failure.
+    # validate-on-migrate=false and clean-disabled=false fail startup (do not set SPRING_FLYWAY_VALIDATE_ON_MIGRATE).
+    out-of-order: ${FLYWAY_OUT_OF_ORDER:true}
+    locations: classpath:db/migration
+    schemas: public
+    table: flyway_schema_history
+    default-schema: public
+
+  # JPA/Hibernate Configuration
+  jpa:
+    database-platform: "org.hibernate.dialect.PostgreSQLDialect" # Env: SPRING_JPA_DATABASE_PLATFORM
+    show-sql: true # Enable SQL logging for development/debugging | Env: SPRING_JPA_SHOW_SQL
+    hibernate:
+      ddl-auto: "validate" # Schema managed by Flyway, not Hibernate | Env: SPRING_JPA_HIBERNATE_DDL_AUTO
+    properties:
+      "[hibernate.format_sql]": true # Format SQL for readability | Env: SPRING_JPA_PROPERTIES_HIBERNATE_FORMAT_SQL
+
+  # Spring MVC Configuration
+  mvc:
+    problemdetails:
+      enabled: true # Using custom error handling instead of RFC 7807 | Env: SPRING_MVC_PROBLEMDETAILS_ENABLED
+  web:
+    resources:
+      add-mappings: false # Disable static resource handling | Env: SPRING_WEB_RESOURCES_ADD_MAPPINGS
+
+  # ============================================
+  # OAuth2 Security Configuration (Keycloak)
+  # ============================================
+  security:
+    oauth2:
+      # Resource Server Configuration (for validating JWT tokens)
+      resourceserver:
+        jwt:
+          issuer-uri: "${KEYCLOAK_ISSUER_URI:http://localhost:8082/realms/dev-realm}" # Env: KEYCLOAK_ISSUER_URI
+          jwk-set-uri: "${KEYCLOAK_JWK_SET_URI:http://localhost:8082/realms/dev-realm/protocol/openid-connect/certs}" # Env: KEYCLOAK_JWK_SET_URI
+
+  # ============================================
+  # File Upload Configuration
+  # ============================================
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 25MB
+      max-request-size: 30MB
+
+  # ============================================
+  # Quartz Scheduler Configuration
+  # ============================================
+  quartz:
+    job-store-type: jdbc
+    jdbc:
+      initialize-schema: never
+    properties:
+      org.quartz.scheduler.instanceName: RegplatformScheduler
+      org.quartz.scheduler.instanceId: AUTO
+      org.quartz.jobStore.tablePrefix: qrtz_
+      org.quartz.jobStore.useProperties: false
+      org.quartz.jobStore.isClustered: true
+      org.quartz.jobStore.clusterCheckinInterval: 20000
+      org.quartz.threadPool.threadCount: 10
+
+# ============================================
+# Application Configuration
+# ============================================
+app:
+  # ============================================
+  # Multi-Tenant Database Configuration
+  # ============================================
+  multi-tenant:
+    enabled: false # Feature flag for multi-tenant mode | Env: MULTI_TENANT_ENABLED (multitenant profile)
+
+  # ============================================
+  # Managed isolated PR preview (one dedicated database per PR)
+  # ============================================
+  # Set only by the trusted preview templates. Unset everywhere else (production, staging, shared pr_dynamic
+  # previews, local), which keeps today's behavior. See ManagedPreviewDatabaseGuard and EffectiveFlywayPolicy.
+  preview:
+    db-managed: ${PREVIEW_DB_MANAGED:false}
+    database-name: ${DB_NAME:} # the assigned preview database; every JDBC URL must point to it in managed mode
+    default-tenant: ${PREVIEW_DEFAULT_TENANT:} # managed previews only: tenant for tokens without a tenant_id claim
+    # Temporary: only the legacy shared pr_dynamic previews set PREVIEW_MODE=shared-legacy (validation off, target
+    # verified as pr_dynamic). Any other value, or the marker anywhere else, fails startup. See EffectiveFlywayPolicy.
+    mode: ${PREVIEW_MODE:}
+
+  # Tenant migration failure handling (HybridFlywayConfig). Unset: true (abort startup, as before) outside managed
+  # previews; false in managed previews (stay up, readiness DOWN with a bounded error). Env: APP_FLYWAY_EXIT_ON_FAILURE
+  # flyway:
+  #   exit-on-failure: true
+
+  # ============================================
+  # Document Management Configuration
+  # ============================================
+  storage:
+    strategy: "blob" # Options: blob, local_fs, s3 | Env: APP_STORAGE_STRATEGY
+    local:
+      base-path: "/var/app/documents" # Kubernetes persistent volume path | Env: APP_STORAGE_LOCAL_BASE_PATH
+    s3:
+      bucket: "regplatform-documents" # AWS S3 bucket name | Env: APP_STORAGE_S3_BUCKET
+      region: "eu-west-1" # AWS region | Env: APP_STORAGE_S3_REGION
+  migration:
+    run: false # Set to true to run document storage migration on startup | Env: APP_MIGRATION_RUN
+  document:
+    expiration-warning-days: ${DOCUMENT_EXPIRATION_WARNING_DAYS:30}
+  jobs:
+    document-status-cron: ${DOCUMENT_STATUS_CRON:0 0 2 * * ?}
+
+# ============================================
+# Actuator health / probes
+# ============================================
+# The readiness group includes the tenantMigrations indicator, so /actuator/health/readiness (and the aggregate
+# /actuator/health) are not UP until the per-tenant Flyway migrations have succeeded. Liveness is unaffected.
+management:
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,tenantMigrations
+
+# ============================================
+# Logging Configuration
+# ============================================
+logging:
+  level:
+    com.genericsoftware.regplatform: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

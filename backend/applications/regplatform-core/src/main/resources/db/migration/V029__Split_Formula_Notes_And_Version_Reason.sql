@@ -1,0 +1,42 @@
+-- ============================================
+-- V029: Split Formula Notes And Version Reason
+-- ============================================
+-- PO review of MP-612 (PR #108) splits the single `formula.notes` field into two fields with
+-- genuinely different lifetimes, because they were being asked to serve two purposes at once:
+--   1. version_reason - SHORT, one line, WHY THIS VERSION EXISTS. Captured once at creation and
+--      editable afterwards through the attributes dialog. It is the value MP-687's version-history
+--      table renders in its "Reason for this version" column, so it is per-version and effectively
+--      immutable in meaning once the next version is created. VARCHAR(255): the length limit is a
+--      real business rule (it is a one-line cell in a history table, not a paragraph), which is the
+--      condition backend/CLAUDE.md sets for preferring VARCHAR(n) over TEXT. Nullable - §2.1 leaves
+--      it optional, and formulas created before this split have no value for it.
+--   2. notes - the formulator's LAB NOTEBOOK: free length, appended to across the whole life of the
+--      formula. Stays TEXT and is deliberately NOT narrowed; shortening it would truncate exactly
+--      the content this split exists to make room for.
+--
+-- Backfill decision: version_reason is added NULLABLE and the existing `notes` content is left
+-- exactly where it is, untouched. Reasoning, stated because "do nothing" is a decision here:
+--   * The two fields are not the same datum. `notes` held whatever a user wrote under the old
+--     combined "Notes / Reason" label - which for a lab notebook field is usually observations,
+--     not a version rationale. COPYING notes into version_reason would publish that free text into
+--     MP-687's version-history column, and MOVING it (copy + NULL out notes) would destroy lab
+--     notes. Neither is recoverable, and neither is more likely correct than leaving it alone.
+--   * VARCHAR(255) cannot hold arbitrary TEXT, so any copy would need a silent truncation
+--     (LEFT(notes, 255)) - a lossy transformation applied to content we cannot classify.
+--   * NULL is the honest value: "no version reason was ever recorded for this formula", which is
+--     exactly true of every row that predates this migration. version_reason is optional, so NULL
+--     is a legal, in-domain value and no read path needs a default.
+--   * This is also safe if the table is NOT empty. V028 is unreleased on this branch, so in
+--     practice there are no rows anywhere - but db-sync.yml restores production-shaped data into
+--     PR preview databases, so the migration is written to be correct against populated tables
+--     rather than relying on that emptiness. ADD COLUMN with no NOT NULL and no DEFAULT is a
+--     metadata-only change in PostgreSQL 17 and cannot abort on existing rows.
+-- If a specific formula's notes really did hold a version rationale, a human moves it through the
+-- UI once the attributes dialog ships - a one-line edit, not a schema-wide guess.
+--
+-- No index: version_reason is neither filtered, joined nor sorted on. MP-687 reads it as a column
+-- of the version-history rows it already fetches by formula/variant, and the formulas list search
+-- is case-insensitive "contains", which no btree index can serve anyway.
+
+ALTER TABLE formula
+    ADD COLUMN version_reason VARCHAR(255);

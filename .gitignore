@@ -1,0 +1,74 @@
+# IDE Files
+.idea/
+.vscode/
+# Ignore .claude/ contents (worktrees, local state) but track the shared config
+# + skills and agents that cloud routines read at session start.
+.claude/*
+!.claude/settings.json
+!.claude/settings.local.json
+!.claude/skills/
+!.claude/agents/
+!.claude/hooks/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Temporary Files
+tmp/
+temp/
+*.tmp
+*.bak
+*.cache
+
+# Secrets & Credentials
+*.pem
+*.key
+*.cert
+*.p12
+*.pfx
+secrets/
+credentials/
+# Sensitive files - never commit
+*.pem
+*.csv
+*accessKeys*
+*credentials*
+*.Zone.Identifier
+jira_export*.json
+
+# Git worktrees
+.worktrees/
+__pycache__/
+
+# Local ETL data, not distributed with the release
+etl/excels/*.xlsx

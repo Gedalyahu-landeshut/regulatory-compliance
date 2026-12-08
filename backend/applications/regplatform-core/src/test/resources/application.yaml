@@ -1,0 +1,131 @@
+# ============================================
+# Test Environment Configuration
+# ============================================
+# This configuration file defines test-specific overrides for the Regplatform application.
+# It inherits from the main application.yaml and only overrides what's needed for testing.
+#
+# Default test profiles: h2 (in-memory database) + keycloak (security configuration)
+# This allows tests to run with a lightweight database while maintaining security configs
+
+# ============================================
+# Default Test Profile Configuration
+# ============================================
+spring:
+  profiles:
+    default:
+      - "h2" # Use H2 in-memory database for fast test execution
+
+# ============================================
+# Test-Specific Settings
+# ============================================
+# Reduce logging noise during test execution
+logging:
+  level:
+    com.genericsoftware.regplatform.core: "ERROR" # Only show errors in tests
+
+---
+# ============================================
+# H2 In-Memory Database Profile
+# ============================================
+# This profile configures an in-memory H2 database for unit and integration tests.
+# Benefits:
+# - No external database dependency
+# - Fast startup and teardown
+# - Isolated test execution
+# - PostgreSQL compatibility mode for production parity
+
+spring:
+  config:
+    activate:
+      on-profile: "h2"
+
+  # Flyway Database Migration Configuration
+  flyway:
+    enabled: false
+
+  # H2 Database Configuration
+  datasource:
+    # In-memory database with PostgreSQL compatibility mode
+    # DB_CLOSE_DELAY=-1: Keep database alive while JVM is running
+    # DB_CLOSE_ON_EXIT=FALSE: Don't close database on JVM exit (useful for debugging)
+    # MODE=PostgreSQL: Enable PostgreSQL compatibility for syntax and functions
+    # NON_KEYWORDS=VALUE: `VALUE` is reserved in H2 2.x but *not* in PostgreSQL, and two tables map a column of
+    #   that name — spec_row_controlled_value.value (V025) and batch_analysis_row_controlled_value.value (V030).
+    #   Without this, Hibernate's create-drop fails to create both tables and, because schema generation only
+    #   warns, the failure surfaces far downstream as "Table SPEC_ROW_CONTROLLED_VALUE not found" on the first
+    #   integration test that persists a controlled value. Affects the H2 test profile only; the real schema is
+    #   PostgreSQL, where the column name is legal.
+    url: "jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL;NON_KEYWORDS=VALUE"
+    driver-class-name: "org.h2.Driver"
+    username: "sa" # Default H2 username
+    password: "" # No password for test database
+
+  # JPA/Hibernate Test Configuration
+  jpa:
+    properties:
+      hibernate:
+        # Use PostgreSQL dialect even with H2 for production compatibility
+        # This ensures our JPA queries work the same in tests and production
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      # create-drop: Create schema on startup, drop on shutdown
+      # Perfect for tests - ensures clean state for each test run
+      ddl-auto: "create-drop"
+    show-sql: false # Disable SQL logging in tests for cleaner output
+
+  # Spring Batch Test Configuration
+  batch:
+    job:
+      enabled: false # Disable automatic job execution in tests
+    jdbc:
+      # Don't initialize batch schema - not needed for most tests
+      initialize-schema: "never"
+
+  # Quartz Configuration for H2 Tests
+  # Use in-memory job store instead of JDBC (Quartz tables won't exist in H2)
+  quartz:
+    job-store-type: "memory" # Use RAMJobStore for H2 tests (no persistence needed)
+
+---
+# ============================================
+# PostgreSQL Test Profile
+# ============================================
+# This profile allows running tests against a real PostgreSQL database.
+# Useful for:
+# - Testing PostgreSQL-specific features
+# - Debugging production-like scenarios
+# - Performance testing with real database
+#
+# Usage: Set SPRING_PROFILES_ACTIVE=postgres,keycloak
+
+spring:
+  config:
+    activate:
+      on-profile: "postgres"
+
+  # Flyway Database Migration Configuration for Postgres Tests
+  flyway:
+    enabled: false
+
+  # JPA/Hibernate Configuration for PostgreSQL tests
+  jpa:
+    hibernate:
+      # Use 'validate' to let Flyway handle all schema creation
+      # This validates that the schema matches the entities
+      ddl-auto: "validate"
+    properties:
+      hibernate:
+        # Disable automatic schema cleanup to prevent race conditions
+        # with TestContainers shutdown
+        hbm2ddl:
+          schema_filter_provider: "org.hibernate.tool.schema.internal.DefaultSchemaFilterProvider"
+        temp:
+          use_jdbc_metadata_defaults: false
+
+  # Quartz Configuration for PostgreSQL Tests
+  # Use in-memory job store for tests (no persistence needed for testing)
+  quartz:
+    job-store-type: "memory"
+
+---
+

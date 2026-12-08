@@ -1,0 +1,13 @@
+[libraries]
+springboot-plugin = "org.springframework.boot:spring-boot-gradle-plugin:3.+"
+sonarqube-plugin = "org.sonarsource.scanner.gradle:sonarqube-gradle-plugin:5.+"
+testlogger-plugin = "com.adarshr:gradle-test-logger-plugin:4.+"
+spotless-plugin = "com.diffplug.spotless:spotless-plugin-gradle:6.+"
+lombok-plugin = "io.freefair.lombok:io.freefair.lombok.gradle.plugin:8.+"
+assertj-core = "org.assertj:assertj-core:3.+"
+lombok = "org.projectlombok:lombok:1.18.+"
+guava = "com.google.guava:guava:33.2.0-jre"
+jackson-databind = "com.fasterxml.jackson.core:jackson-databind:2.+"
+maven-artifact = "org.apache.maven:maven-artifact:3.+"
+problem-spring-web="org.zalando:problem-spring-web:0.29.+"
+problem-jackson-datatype="org.zalando:jackson-datatype-problem:0.+"

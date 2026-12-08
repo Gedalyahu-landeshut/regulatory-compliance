@@ -1,0 +1,39 @@
+app:
+  multi-tenant:
+    enabled: true
+    tenants:
+      tenant-a:
+        url: "jdbc:h2:mem:tenant_a;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL"
+        schema: "public"
+        username: "sa"
+        password: ""
+        driver-class-name: "org.h2.Driver"
+        hikari:
+          maximum-pool-size: 5
+          minimum-idle: 1
+          connection-timeout: 10000
+          idle-timeout: 300000
+          max-lifetime: 900000
+          pool-name: "tenant-a-test-pool"
+
+      tenant-b:
+        url: "jdbc:h2:mem:tenant_b;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL"
+        schema: "public"
+        username: "sa"
+        password: ""
+        driver-class-name: "org.h2.Driver"
+        hikari:
+          maximum-pool-size: 5
+          minimum-idle: 1
+          connection-timeout: 10000
+          idle-timeout: 300000
+          max-lifetime: 900000
+          pool-name: "tenant-b-test-pool"
+
+spring:
+  flyway:
+    enabled: false
+  jpa:
+    database-platform: "org.hibernate.dialect.H2Dialect"
+    hibernate:
+      ddl-auto: "create-drop"

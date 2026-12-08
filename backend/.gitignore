@@ -1,0 +1,19 @@
+.gradle
+build
+.idea
+.claude/
+.vscode
+bin
+
+# IntelliJ IDEA
+*.iml
+*.ipr
+*.iws
+out/
+.idea_modules/
+**/IntelliJIdea*/
+**/*-history
+
+# System files
+.DS_Store
+Thumbs.db

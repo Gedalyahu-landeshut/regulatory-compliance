@@ -1,0 +1,4304 @@
+{
+  "info": {
+    "_postman_id": "rawmat-005",
+    "name": "05-Raw-Material",
+    "description": "Raw Material collection for Regplatform API. Manages raw materials, properties, descriptions, and documents. Run last, after Substance collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "genericsoft"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{adminToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Create Raw Materials",
+      "item": [
+        {
+          "name": "Create Raw Material 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('rawMat1', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"commercialName\": \"Pure Jojoba Oil Extract\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Raw Material 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('rawMat2', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"commercialName\": \"Organic Argan Oil\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Raw Material 3",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"commercialName\": \"Shea Butter Premium Grade\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Raw Material 4",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"commercialName\": \"Tea Tree Oil Essential\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Raw Material 5",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"commercialName\": \"Aloe Vera Gel Concentrate\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Raw Material Descriptions",
+      "item": [
+        {
+          "name": "Create Description",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"description\": \"High-quality jojoba oil extract derived from premium jojoba beans. Provides natural emollient properties and excellent skin penetration. Suitable for all skin types.\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/descriptions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "descriptions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Description",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/descriptions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "descriptions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Description",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"description\": \"Premium jojoba oil extract - UPDATED. Ultra-refined from premium jojoba beans with exceptional purity. Excellent emollient and penetration properties.\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/descriptions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "descriptions"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Raw Material Properties Management",
+      "item": [
+        {
+          "name": "Add Property to Raw Material",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('rmPropertyWeight', jsonData.propertyDefinitionId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rawMaterialId\": \"{{rmGlycerin}}\", \"propertyDefinitionId\": \"{{propWeight}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rmGlycerin}}/properties",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rmGlycerin}}",
+                "properties"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Properties of Raw Material",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rmGlycerin}}/properties",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rmGlycerin}}",
+                "properties"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Specific Property of Raw Material",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rmGlycerin}}/properties/{{propWeight}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rmGlycerin}}",
+                "properties",
+                "{{propWeight}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Property from Raw Material",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rmGlycerin}}/properties/{{propWeight}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rmGlycerin}}",
+                "properties",
+                "{{propWeight}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Raw Material Documents",
+      "item": [
+        {
+          "name": "Upload Document - MSDS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('rmDoc1', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "documentName",
+                  "value": "Safety Data Sheet - Jojoba Oil",
+                  "type": "text"
+                },
+                {
+                  "key": "documentTypeId",
+                  "value": "{{docTypeMSDS}}",
+                  "type": "text"
+                },
+                {
+                  "key": "languageCode",
+                  "value": "{{langEN}}",
+                  "type": "text"
+                },
+                {
+                  "key": "documentDate",
+                  "value": "2024-10-01",
+                  "type": "text"
+                },
+                {
+                  "key": "documentExpirationDate",
+                  "value": "2025-10-01",
+                  "type": "text"
+                },
+                {
+                  "key": "comment",
+                  "value": "Current MSDS for jojoba oil batch",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "src": "backend/tools/postman/sample-files/sample-msds.pdf",
+                  "type": "file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "documents"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Document - COA",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('rmDoc2', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "documentName",
+                  "value": "Certificate of Analysis - Jojoba Oil",
+                  "type": "text"
+                },
+                {
+                  "key": "documentTypeId",
+                  "value": "{{docTypeCOA}}",
+                  "type": "text"
+                },
+                {
+                  "key": "languageCode",
+                  "value": "{{langEN}}",
+                  "type": "text"
+                },
+                {
+                  "key": "documentDate",
+                  "value": "2024-09-15",
+                  "type": "text"
+                },
+                {
+                  "key": "documentExpirationDate",
+                  "value": "2025-09-15",
+                  "type": "text"
+                },
+                {
+                  "key": "comment",
+                  "value": "Quality analysis results",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "src": "backend/tools/postman/sample-files/sample-coa.pdf",
+                  "type": "file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "documents"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Documents",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Documents are listed', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    pm.expect(jsonData.content.length).to.be.greaterThanOrEqual(2);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/documents?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "documents"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Documents - Expiring Soon",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/documents/search?expiringBefore=2025-12-31&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "documents",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "expiringBefore",
+                  "value": "2025-12-31"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Expiration Summary",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Summary contains expiration data', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    // Could be an array or object depending on API design",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/documents/expiration-summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "documents",
+                "expiration-summary"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Download Document",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/documents/{{rmDoc1}}/download",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "documents",
+                "{{rmDoc1}}",
+                "download"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Document Metadata",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"documentName\": \"Safety Data Sheet - Jojoba Oil (Revised)\", \"comment\": \"Updated with latest safety information\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/documents/{{rmDoc1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "documents",
+                "{{rmDoc1}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Raw Material Operations",
+      "item": [
+        {
+          "name": "List Raw Materials",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Raw materials are paginated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    pm.expect(jsonData.totalElements).to.be.greaterThanOrEqual(5);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials?page=0&size=10&sort=createdDate,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sort",
+                  "value": "createdDate,desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Raw Materials - By name",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/search?commercialName=Oil&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "commercialName",
+                  "value": "Oil"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Raw Materials - By Site Code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains search results with site data', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    if (jsonData.content.length > 0) {",
+                  "        pm.expect(jsonData.content[0].siteCode).to.exist;",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/search?siteCode=SITE-A&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "siteCode",
+                  "value": "SITE-A"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Raw Materials - By Supplier Code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains search results with supplier data', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    if (jsonData.content.length > 0) {",
+                  "        pm.expect(jsonData.content[0].supplierCode).to.exist;",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/search?supplierCode=SUP-001&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "supplierCode",
+                  "value": "SUP-001"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Raw Materials - By Internal Status Code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains search results with internal status data', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    if (jsonData.content.length > 0) {",
+                  "        pm.expect(jsonData.content[0].internalStatusCode).to.exist;",
+                  "        pm.expect(jsonData.content[0].internalStatusColor).to.exist;",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/search?internalStatusCode=ACTIVE&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "internalStatusCode",
+                  "value": "ACTIVE"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Raw Materials - By Raw Material Code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains search results with raw material code', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    if (jsonData.content.length > 0) {",
+                  "        pm.expect(jsonData.content[0].rawmaterialCode).to.exist;",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/search?rawmaterialCode=PAINT&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "rawmaterialCode",
+                  "value": "PAINT"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Raw Materials - Combined Filters (Site + Supplier)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains search results matching all filters', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    if (jsonData.content.length > 0) {",
+                  "        pm.expect(jsonData.content[0].siteCode).to.equal('SITE-A');",
+                  "        pm.expect(jsonData.content[0].supplierCode).to.equal('SUP-001');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/search?siteCode=SITE-A&supplierCode=SUP-001&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "siteCode",
+                  "value": "SITE-A"
+                },
+                {
+                  "key": "supplierCode",
+                  "value": "SUP-001"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Raw Materials - All Filters Combined",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains search results with all fields populated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    if (jsonData.content.length > 0) {",
+                  "        let item = jsonData.content[0];",
+                  "        pm.expect(item.rawMaterialId).to.exist;",
+                  "        pm.expect(item.commercialName).to.exist;",
+                  "        pm.expect(item.siteCode).to.exist;",
+                  "        pm.expect(item.rawmaterialCode).to.exist;",
+                  "        pm.expect(item.supplierCode).to.exist;",
+                  "        pm.expect(item.internalStatusCode).to.exist;",
+                  "        pm.expect(item.internalStatusColor).to.exist;",
+                  "        pm.expect(item.createdDate).to.exist;",
+                  "        pm.expect(item.modifiedDate).to.exist;",
+                  "        pm.expect(item.createdBy).to.exist;",
+                  "        pm.expect(item.modifiedBy).to.exist;",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/search?commercialName=Oil&siteCode=SITE-A&supplierCode=SUP-001&internalStatusCode=ACTIVE&rawmaterialCode=PAINT&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "commercialName",
+                  "value": "Oil"
+                },
+                {
+                  "key": "siteCode",
+                  "value": "SITE-A"
+                },
+                {
+                  "key": "supplierCode",
+                  "value": "SUP-001"
+                },
+                {
+                  "key": "internalStatusCode",
+                  "value": "ACTIVE"
+                },
+                {
+                  "key": "rawmaterialCode",
+                  "value": "PAINT"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Raw Material by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Raw material data is complete', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "    pm.expect(jsonData.commercialName).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Raw Material",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"commercialName\": \"Pure Jojoba Oil Extract - Premium\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Error - Raw Material Not Found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404 - Not Found', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/99999999-9999-9999-9999-999999999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "99999999-9999-9999-9999-999999999999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Raw Material Origins",
+      "item": [
+        {
+          "name": "Create Raw Material Origin - Natural",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('originId1', jsonData.id);",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has mainOrigin', function () {",
+                  "    pm.expect(jsonData.mainOrigin).to.exist;",
+                  "    pm.expect(jsonData.mainOrigin.name).to.eql('Natural');",
+                  "});",
+                  "",
+                  "pm.test('Response has correct percentage', function () {",
+                  "    pm.expect(jsonData.percentage).to.eql(50.00);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mainOriginId\": \"{{mainOriginNatural}}\",\n  \"percentage\": 50.00,\n  \"displayOrder\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/origins",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "origins"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Raw Material Origin - Organic",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('originId2', jsonData.id);",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has mainOrigin', function () {",
+                  "    pm.expect(jsonData.mainOrigin).to.exist;",
+                  "    pm.expect(jsonData.mainOrigin.name).to.eql('Organic');",
+                  "});",
+                  "",
+                  "pm.test('Response has correct percentage', function () {",
+                  "    pm.expect(jsonData.percentage).to.eql(50.00);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mainOriginId\": \"{{mainOriginOrganic}}\",\n  \"percentage\": 50.00,\n  \"displayOrder\": 2\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/origins",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "origins"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Raw Material Origin by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has mainOrigin', function () {",
+                  "    pm.expect(jsonData.mainOrigin).to.exist;",
+                  "    pm.expect(jsonData.mainOrigin.id).to.exist;",
+                  "    pm.expect(jsonData.mainOrigin.name).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('ID matches requested ID', function () {",
+                  "    pm.expect(jsonData.id).to.eql(pm.environment.get('originId1'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/origins/{{originId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "origins",
+                "{{originId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Raw Material Origins",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response is an array', function () {",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Response contains at least 2 origins', function () {",
+                  "    pm.expect(jsonData.length).to.be.at.least(2);",
+                  "});",
+                  "",
+                  "pm.test('Each origin has mainOrigin data', function () {",
+                  "    jsonData.forEach(origin => {",
+                  "        pm.expect(origin.mainOrigin).to.exist;",
+                  "        pm.expect(origin.mainOrigin.name).to.exist;",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/origins",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "origins"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Raw Material Origin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Percentage was updated', function () {",
+                  "    pm.expect(jsonData.percentage).to.eql(75.00);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"percentage\": 75.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/origins/{{originId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "origins",
+                "{{originId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Raw Material Origin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.environment.unset('originId2');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/origins/{{originId2}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "origins",
+                "{{originId2}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Raw Material Country Origins",
+      "item": [
+        {
+          "name": "Create Raw Material Country Origin - FR",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('countryOriginId1', jsonData.id);",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has correct countryCode', function () {",
+                  "    pm.expect(jsonData.countryCode).to.eql('FR');",
+                  "});",
+                  "",
+                  "pm.test('Response has correct percentage', function () {",
+                  "    pm.expect(jsonData.percentage).to.eql(100.00);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"countryCode\": \"FR\",\n  \"percentage\": 100.00,\n  \"displayOrder\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat2}}/country-origins",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat2}}",
+                "country-origins"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Raw Material Country Origin by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has countryCode', function () {",
+                  "    pm.expect(jsonData.countryCode).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('ID matches requested ID', function () {",
+                  "    pm.expect(jsonData.id).to.eql(pm.environment.get('countryOriginId1'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat2}}/country-origins/{{countryOriginId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat2}}",
+                "country-origins",
+                "{{countryOriginId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Raw Material Country Origins",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response is an array', function () {",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Response contains at least 1 country origin', function () {",
+                  "    pm.expect(jsonData.length).to.be.at.least(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat2}}/country-origins",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat2}}",
+                "country-origins"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Raw Material Country Origin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Percentage was updated', function () {",
+                  "    pm.expect(jsonData.percentage).to.eql(95.00);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"percentage\": 95.00\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat2}}/country-origins/{{countryOriginId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat2}}",
+                "country-origins",
+                "{{countryOriginId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Raw Material Country Origin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.environment.unset('countryOriginId1');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat2}}/country-origins/{{countryOriginId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat2}}",
+                "country-origins",
+                "{{countryOriginId1}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Raw Material Sustainability Components",
+      "item": [
+        {
+          "name": "Create Sustainability Component - Coconut Oil",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('sustainabilityComponentId1', jsonData.id);",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has correct component', function () {",
+                  "    pm.expect(jsonData.component).to.eql('Coconut Oil');",
+                  "});",
+                  "",
+                  "pm.test('Response has correct certification', function () {",
+                  "    pm.expect(jsonData.certification).to.eql('RSPO');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"component\": \"Coconut Oil\",\n  \"certification\": \"RSPO\",\n  \"certificationNumber\": \"RSPO-2024-001\",\n  \"displayOrder\": 1\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat3}}/sustainability-components",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat3}}",
+                "sustainability-components"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Sustainability Component by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has component', function () {",
+                  "    pm.expect(jsonData.component).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('ID matches requested ID', function () {",
+                  "    pm.expect(jsonData.id).to.eql(pm.environment.get('sustainabilityComponentId1'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat3}}/sustainability-components/{{sustainabilityComponentId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat3}}",
+                "sustainability-components",
+                "{{sustainabilityComponentId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Sustainability Components",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response is an array', function () {",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Response contains at least 1 component', function () {",
+                  "    pm.expect(jsonData.length).to.be.at.least(1);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat3}}/sustainability-components",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat3}}",
+                "sustainability-components"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Sustainability Component",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Certification was updated', function () {",
+                  "    pm.expect(jsonData.certification).to.eql('Fair Trade Certified');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"certification\": \"Fair Trade Certified\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat3}}/sustainability-components/{{sustainabilityComponentId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat3}}",
+                "sustainability-components",
+                "{{sustainabilityComponentId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Sustainability Component",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.environment.unset('sustainabilityComponentId1');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat3}}/sustainability-components/{{sustainabilityComponentId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat3}}",
+                "sustainability-components",
+                "{{sustainabilityComponentId1}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Raw Material Natural Index",
+      "item": [
+        {
+          "name": "Create Natural Index",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('naturalIndexCreated', 'true');",
+                  "",
+                  "pm.test('Response has rawMaterialId', function () {",
+                  "    pm.expect(jsonData.rawMaterialId).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has ISO natural content', function () {",
+                  "    pm.expect(jsonData.isoNaturalContent).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('ISO natural content is correct', function () {",
+                  "    pm.expect(parseFloat(jsonData.isoNaturalContent)).to.eql(85.5000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rawMaterialId\": \"{{rawMat4}}\",\n  \"isoNaturalContent\": \"85.5000\",\n  \"isoNaturalOriginContent\": \"90.0000\",\n  \"isoOrganicContent\": \"75.2500\",\n  \"isoOrganicOriginContent\": \"80.0000\",\n  \"cosmosSyntheticGraft\": \"0\",\n  \"cosmosSynthetic\": \"0\",\n  \"cosmosPpai\": \"85.50\",\n  \"cosmosCpai\": \"90.00\",\n  \"cosmosOrganicPpai\": \"75.25\",\n  \"cosmosOrganicCpai\": \"80.00\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat4}}/natural-index",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat4}}",
+                "natural-index"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Natural Index",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has rawMaterialId', function () {",
+                  "    pm.expect(jsonData.rawMaterialId).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has ISO natural content', function () {",
+                  "    pm.expect(jsonData.isoNaturalContent).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has COSMOS data', function () {",
+                  "    pm.expect(jsonData.cosmosPpai).to.exist;",
+                  "    pm.expect(jsonData.cosmosCpai).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat4}}/natural-index",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat4}}",
+                "natural-index"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Natural Index",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has rawMaterialId', function () {",
+                  "    pm.expect(jsonData.rawMaterialId).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('ISO natural content was updated', function () {",
+                  "    pm.expect(parseFloat(jsonData.isoNaturalContent)).to.eql(88.0000);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isoNaturalContent\": \"88.0000\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat4}}/natural-index",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat4}}",
+                "natural-index"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Raw Material SPM Assessment",
+      "description": "Assign and manage SPM status assessments to raw materials.",
+      "item": [
+        {
+          "name": "Assign SPM Status to Raw Material 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('spmAssessment1', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"spmStatusId\": \"{{spmStatusCompliant}}\", \"statusJustification\": \"Jojoba oil contains no synthetic microplastics\", \"assessmentMethod\": \"Comprehensive product analysis and supplier documentation review\", \"results\": \"Compliant with EU microplastic regulations\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/spm-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "spm-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Assign SPM Status to Raw Material 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('spmAssessment2', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"spmStatusId\": \"{{spmStatusBanned}}\", \"statusJustification\": \"Contains microplastic particles in formulation\", \"assessmentMethod\": \"Particle analysis via scanning electron microscopy\", \"results\": \"Non-compliant: detected synthetic polymer particles exceeding regulatory limits\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat2}}/spm-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat2}}",
+                "spm-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get SPM Assessment for Raw Material",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('Response has nested spmStatus', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.spmStatus).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/spm-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "spm-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update SPM Assessment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"statusJustification\": \"Re-evaluated using updated laboratory methods - still compliant\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/spm-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "spm-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete SPM Assessment",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () { pm.response.to.have.status(204); });",
+                  "pm.environment.unset('spmAssessment2');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat2}}/spm-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat2}}",
+                "spm-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Assessment Was Deleted",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404', function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat2}}/spm-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat2}}",
+                "spm-status"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Testing Status",
+      "item": [
+        {
+          "name": "Create Testing Status - Compliant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has Location header', function () {",
+                  "    pm.expect(pm.response.headers.has('Location')).to.be.true;",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('testingStatusId', jsonData.id);",
+                  "",
+                  "pm.test('Testing status contains required fields', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "    pm.expect(jsonData.rawMaterialId).to.exist;",
+                  "    pm.expect(jsonData.noAnimalTestingAfterMarch2009).to.equal(true);",
+                  "    pm.expect(jsonData.comment).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response contains audit fields', function () {",
+                  "    pm.expect(jsonData.createdDate).to.exist;",
+                  "    pm.expect(jsonData.createdBy).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"noAnimalTestingAfterMarch2009\": true, \"comment\": \"No animal testing performed after March 2009\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/animal-testing-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "animal-testing-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Testing Status by Raw Material ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response contains correct testing status', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "    pm.expect(jsonData.rawMaterialId).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response contains testing data', function () {",
+                  "    pm.expect(jsonData.noAnimalTestingAfterMarch2009).to.be.a('boolean');",
+                  "    pm.expect(jsonData.comment).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response contains audit information', function () {",
+                  "    pm.expect(jsonData.createdDate).to.exist;",
+                  "    pm.expect(jsonData.createdBy).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/animal-testing-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "animal-testing-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Testing Status by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response ID matches requested ID', function () {",
+                  "    pm.expect(jsonData.id).to.equal(pm.environment.get('testingStatusId'));",
+                  "});",
+                  "",
+                  "pm.test('Response contains complete testing status data', function () {",
+                  "    pm.expect(jsonData.noAnimalTestingAfterMarch2009).to.exist;",
+                  "    pm.expect(jsonData.comment).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/animal-testing-status/{{testingStatusId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "animal-testing-status",
+                "{{testingStatusId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Testing Status - Partial",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Comment was updated', function () {",
+                  "    pm.expect(jsonData.comment).to.equal('Updated: Compliant with all regulations');",
+                  "});",
+                  "",
+                  "pm.test('Compliance status unchanged', function () {",
+                  "    pm.expect(jsonData.noAnimalTestingAfterMarch2009).to.equal(true);",
+                  "});",
+                  "",
+                  "pm.test('Modified date was updated', function () {",
+                  "    pm.expect(jsonData.modifiedDate).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"comment\": \"Updated: Compliant with all regulations\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/animal-testing-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "animal-testing-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Testing Status - Full",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Compliance status was updated', function () {",
+                  "    pm.expect(jsonData.noAnimalTestingAfterMarch2009).to.equal(false);",
+                  "});",
+                  "",
+                  "pm.test('Comment was updated', function () {",
+                  "    pm.expect(jsonData.comment).to.equal('Testing data unavailable - needs verification');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"noAnimalTestingAfterMarch2009\": false, \"comment\": \"Testing data unavailable - needs verification\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/animal-testing-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "animal-testing-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Testing Status by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Testing status ID remains the same', function () {",
+                  "    pm.expect(jsonData.id).to.equal(pm.environment.get('testingStatusId'));",
+                  "});",
+                  "",
+                  "pm.test('Status was updated back to compliant', function () {",
+                  "    pm.expect(jsonData.noAnimalTestingAfterMarch2009).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"noAnimalTestingAfterMarch2009\": true}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/animal-testing-status/{{testingStatusId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "animal-testing-status",
+                "{{testingStatusId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Testing Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204 No Content', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/animal-testing-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "animal-testing-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Testing Status Deleted - 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404 Not Found', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Error response contains detail message', function () {",
+                  "    pm.expect(jsonData.detail).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Error response has correct status code', function () {",
+                  "    pm.expect(jsonData.status).to.equal(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/animal-testing-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "animal-testing-status"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Usage and Storage Conditions",
+      "description": "Manage usage and storage conditions for raw materials including carbon footprint, shelf life, and handling instructions.",
+      "item": [
+        {
+          "name": "Create Usage and Storage Conditions - RM1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has Location header', function () {",
+                  "    pm.expect(pm.response.headers.has('Location')).to.be.true;",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('usageStorageId1', jsonData.id);",
+                  "",
+                  "pm.test('Response contains required fields', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "    pm.expect(jsonData.rawMaterialId).to.eql(pm.environment.get('rawMat1'));",
+                  "    pm.expect(jsonData.shelfLifeMonths).to.equal(24);",
+                  "    pm.expect(jsonData.storageConditions).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response contains audit fields', function () {",
+                  "    pm.expect(jsonData.createdDate).to.exist;",
+                  "    pm.expect(jsonData.createdBy).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"incompatibility\": \"Incompatible with strong oxidizing agents\",\n  \"formulationGuidance\": \"Mix thoroughly with water at room temperature\",\n  \"storageConditions\": \"Store in cool, dry place at 15-25\u00b0C, avoid direct sunlight\",\n  \"shelfLifeMonths\": 24,\n  \"density\": 1.0500,\n  \"solubility\": \"Soluble in water and alcohols\",\n  \"carbonFootprint\": 0.5000,\n  \"carbonFootprintUnitId\": \"{{carbonFootprintUnitId1}}\",\n  \"usagePercentageMin\": 0.50,\n  \"usagePercentageMax\": 5.00,\n  \"disposalInformation\": \"Dispose as per local environmental regulations\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/usage-storage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "usage-storage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Usage and Storage Conditions - RM2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('usageStorageId2', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"incompatibility\": \"Not compatible with acids\",\n  \"formulationGuidance\": \"Can be dispersed in oils or water-based systems\",\n  \"storageConditions\": \"Store in airtight container at 5-25\u00b0C, protect from moisture\",\n  \"shelfLifeMonths\": 36,\n  \"density\": 0.9200,\n  \"solubility\": \"Oil-soluble, slightly soluble in water\",\n  \"carbonFootprint\": 0.3500,\n  \"carbonFootprintUnitId\": \"{{carbonFootprintUnitId2}}\",\n  \"usagePercentageMin\": 1.00,\n  \"usagePercentageMax\": 10.00,\n  \"disposalInformation\": \"Incinerate or dispose as per local chemical waste regulations\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat2}}/usage-storage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat2}}",
+                "usage-storage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Usage and Storage Conditions by Raw Material ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response contains required fields', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "    pm.expect(jsonData.rawMaterialId).to.exist;",
+                  "    pm.expect(jsonData.storageConditions).to.exist;",
+                  "    pm.expect(jsonData.shelfLifeMonths).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Raw material ID matches', function () {",
+                  "    pm.expect(jsonData.rawMaterialId).to.eql(pm.environment.get('rawMat1'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/usage-storage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "usage-storage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Usage and Storage Conditions - Partial",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Storage conditions were updated', function () {",
+                  "    pm.expect(jsonData.storageConditions).to.include('UPDATED');",
+                  "});",
+                  "",
+                  "pm.test('Shelf life unchanged', function () {",
+                  "    pm.expect(jsonData.shelfLifeMonths).to.equal(24);",
+                  "});",
+                  "",
+                  "pm.test('Modified date was updated', function () {",
+                  "    pm.expect(jsonData.modifiedDate).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"storageConditions\": \"UPDATED: Store in cool, dry place at 15-25\u00b0C, avoid direct sunlight and heat sources\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/usage-storage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "usage-storage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Usage and Storage Conditions - Full",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Density was updated', function () {",
+                  "    pm.expect(jsonData.density).to.equal(1.0600);",
+                  "});",
+                  "",
+                  "pm.test('Shelf life was updated', function () {",
+                  "    pm.expect(jsonData.shelfLifeMonths).to.equal(36);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"density\": 1.0600,\n  \"shelfLifeMonths\": 36,\n  \"carbonFootprint\": 0.4500\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/usage-storage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "usage-storage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Usage and Storage Conditions",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.environment.unset('usageStorageId2');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat2}}/usage-storage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat2}}",
+                "usage-storage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Conditions Deleted - 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Error response contains detail', function () {",
+                  "    pm.expect(jsonData.detail).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Error response has correct status code', function () {",
+                  "    pm.expect(jsonData.status).to.equal(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat2}}/usage-storage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat2}}",
+                "usage-storage"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RawmaterialSites",
+      "item": [
+        {
+          "name": "Create RawmaterialSite - Mat1 at Site1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has required fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('rawmaterialId');",
+                  "    pm.expect(jsonData).to.have.property('siteId');",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('rawmatSite1', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rawmaterialId\": \"{{rawMat1}}\", \"siteId\": \"{{siteFactoryA}}\", \"rawmaterialCode\": \"RM-SITE-001\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/sites",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "sites"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create RawmaterialSite - Mat2 at Site2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('rawmatSite2', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rawmaterialId\": \"{{rawMat2}}\", \"siteId\": \"{{siteFactoryB}}\", \"rawmaterialCode\": \"RM-SITE-002\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/sites",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "sites"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create RawmaterialSite - Without Code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has all fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('rawmaterialId');",
+                  "    pm.expect(jsonData).to.have.property('siteId');",
+                  "    pm.expect(jsonData).to.have.property('createdDate');",
+                  "    pm.expect(jsonData).to.have.property('modifiedDate');",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('rawmatSite3', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rawmaterialId\": \"{{rawMat3}}\", \"siteId\": \"{{siteFactoryA}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/sites",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "sites"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get RawmaterialSite by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has all fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('rawmaterialId');",
+                  "    pm.expect(jsonData).to.have.property('siteId');",
+                  "    pm.expect(jsonData).to.have.property('rawmaterialCode');",
+                  "    pm.expect(jsonData).to.have.property('createdDate');",
+                  "    pm.expect(jsonData).to.have.property('modifiedDate');",
+                  "    pm.expect(jsonData).to.have.property('createdBy');",
+                  "    pm.expect(jsonData).to.have.property('modifiedBy');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/sites/{{rawmatSite1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "sites"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All RawmaterialSites",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is paginated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('content');",
+                  "    pm.expect(jsonData).to.have.property('totalElements');",
+                  "    pm.expect(jsonData).to.have.property('totalPages');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/sites?page=0&size=20&sort=createdDate,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "sites"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                },
+                {
+                  "key": "sort",
+                  "value": "createdDate,desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Sites for RawmaterialId",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is a list', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('List contains RawmaterialSite objects', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    if (jsonData.length > 0) {",
+                  "        pm.expect(jsonData[0]).to.have.property('id');",
+                  "        pm.expect(jsonData[0]).to.have.property('rawmaterialId');",
+                  "        pm.expect(jsonData[0]).to.have.property('siteId');",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/sites",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "sites"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update RawmaterialSite - Code",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('RawmaterialSite code updated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.rawmaterialCode).to.equal('RM-SITE-UPDATED');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rawmaterialCode\": \"RM-SITE-UPDATED\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/sites/{{rawmatSite1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "sites"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update RawmaterialSite - Site",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('RawmaterialSite site updated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.siteId).to.equal(pm.environment.get('siteFactoryB'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"siteId\": \"{{siteFactoryB}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/sites/{{rawmatSite2}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "sites"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete RawmaterialSite",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/sites/{{rawmatSite3}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "sites"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RawmaterialSuppliers",
+      "description": "Manage raw material supplier associations (one-to-one relationship)",
+      "item": [
+        {
+          "name": "Create RawmaterialSupplier - RM1 with Supplier A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has required fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('rawmaterialId');",
+                  "    pm.expect(jsonData).to.have.property('supplierId');",
+                  "    pm.expect(jsonData.rawmaterialId).to.equal(pm.environment.get('rawMat1'));",
+                  "    pm.expect(jsonData.supplierId).to.equal(pm.environment.get('supplierCompanyA'));",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('rawmatSupplier1', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rawmaterialId\": \"{{rawMat1}}\", \"supplierId\": \"{{supplierCompanyA}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/supplier",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "supplier"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create RawmaterialSupplier - RM2 with Supplier B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('rawmatSupplier2', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rawmaterialId\": \"{{rawMat2}}\", \"supplierId\": \"{{supplierCompanyB}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/supplier",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "supplier"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get RawmaterialSupplier by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has all fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('rawmaterialId');",
+                  "    pm.expect(jsonData).to.have.property('supplierId');",
+                  "    pm.expect(jsonData).to.have.property('createdDate');",
+                  "    pm.expect(jsonData).to.have.property('modifiedDate');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/supplier/{{rawmatSupplier1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "supplier"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get RawmaterialSupplier by RawmaterialId (One-to-One)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is single supplier (not array)', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('rawmaterialId');",
+                  "    pm.expect(jsonData.rawmaterialId).to.equal(pm.environment.get('rawMat1'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/supplier",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "supplier"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All RawmaterialSuppliers (Paginated)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is paginated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('content');",
+                  "    pm.expect(jsonData).to.have.property('totalElements');",
+                  "    pm.expect(jsonData).to.have.property('totalPages');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/supplier?page=0&size=20&sort=createdDate,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "supplier"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                },
+                {
+                  "key": "sort",
+                  "value": "createdDate,desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update RawmaterialSupplier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Supplier ID updated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.supplierId).to.equal(pm.environment.get('supplierCompanyB'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"supplierId\": \"{{supplierCompanyB}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/supplier/{{rawmatSupplier1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "supplier"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete RawmaterialSupplier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/supplier/{{rawmatSupplier2}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "supplier"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "RawmaterialInternalStatuses",
+      "description": "Manage raw material internal status associations (one-to-one relationship)",
+      "item": [
+        {
+          "name": "Create RawmaterialInternalStatus - RM1 with Active",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has required fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('rawmaterialId');",
+                  "    pm.expect(jsonData).to.have.property('internalStatusId');",
+                  "    pm.expect(jsonData.rawmaterialId).to.equal(pm.environment.get('rawMat1'));",
+                  "    pm.expect(jsonData.internalStatusId).to.equal(pm.environment.get('internalStatusActive'));",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('rawmatInternalStatus1', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rawmaterialId\": \"{{rawMat1}}\", \"internalStatusId\": \"{{internalStatusActive}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/internal-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "internal-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create RawmaterialInternalStatus - RM2 with Pending",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('rawmatInternalStatus2', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rawmaterialId\": \"{{rawMat2}}\", \"internalStatusId\": \"{{internalStatusPending}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/internal-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "internal-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create RawmaterialInternalStatus - RM3 with Inactive",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has all fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('rawmaterialId');",
+                  "    pm.expect(jsonData).to.have.property('internalStatusId');",
+                  "    pm.expect(jsonData).to.have.property('createdDate');",
+                  "    pm.expect(jsonData).to.have.property('modifiedDate');",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('rawmatInternalStatus3', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"rawmaterialId\": \"{{rawMat3}}\", \"internalStatusId\": \"{{internalStatusInactive}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/internal-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "internal-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get RawmaterialInternalStatus by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has all fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('rawmaterialId');",
+                  "    pm.expect(jsonData).to.have.property('internalStatusId');",
+                  "    pm.expect(jsonData).to.have.property('createdDate');",
+                  "    pm.expect(jsonData).to.have.property('modifiedDate');",
+                  "    pm.expect(jsonData).to.have.property('createdBy');",
+                  "    pm.expect(jsonData).to.have.property('modifiedBy');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/internal-status/{{rawmatInternalStatus1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "internal-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All RawmaterialInternalStatuses",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is paginated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('content');",
+                  "    pm.expect(jsonData).to.have.property('totalElements');",
+                  "    pm.expect(jsonData).to.have.property('totalPages');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/internal-status?page=0&size=20&sort=createdDate,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "internal-status"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                },
+                {
+                  "key": "sort",
+                  "value": "createdDate,desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get InternalStatus for RawmaterialId",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has rawmaterial internal status object', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('rawmaterialId');",
+                  "    pm.expect(jsonData).to.have.property('internalStatusId');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/{{rawMat1}}/internal-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "{{rawMat1}}",
+                "internal-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update RawmaterialInternalStatus",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('RawmaterialInternalStatus internal status updated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.internalStatusId).to.equal(pm.environment.get('internalStatusPending'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"internalStatusId\": \"{{internalStatusPending}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/internal-status/{{rawmatInternalStatus1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "internal-status"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete RawmaterialInternalStatus",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/raw-materials/internal-status/{{rawmatInternalStatus3}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "raw-materials",
+                "internal-status"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

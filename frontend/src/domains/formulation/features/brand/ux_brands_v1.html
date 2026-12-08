@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genericsoft — Brands</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; font-size: 13px; color: #111827; background: #F5F5F5; display: flex; min-height: 100vh; line-height: 1.5; }
+
+/* SIDEBAR */
+.sidebar { width: 196px; background: #fff; border-right: 1px solid #E5E7EB; display: flex; flex-direction: column; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.sidebar-logo { padding: 14px 14px 12px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 8px; }
+.logo-mark { width: 28px; height: 28px; background: #111827; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; flex-shrink: 0; }
+.logo-name { font-size: 12px; font-weight: 700; }
+.logo-ver { font-size: 10px; color: #9CA3AF; }
+.sb-section { padding: 12px 8px 4px; }
+.sb-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #9CA3AF; padding: 0 8px; margin-bottom: 3px; display: block; }
+.sb-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; font-size: 12.5px; color: #374151; cursor: pointer; transition: background 0.1s; }
+.sb-item:hover { background: #F3F4F6; }
+.sb-item.active { background: #F3F4F6; font-weight: 600; color: #111827; }
+.sb-item-icon { font-size: 13px; width: 18px; text-align: center; flex-shrink: 0; }
+
+/* MAIN */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+/* VIEWS */
+.view { display: none; flex-direction: column; flex: 1; }
+.view.active { display: flex; }
+
+/* PAGE TOP */
+.page-top { background: #fff; border-bottom: 1px solid #E5E7EB; padding: 16px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-shrink: 0; }
+.page-title { font-size: 20px; font-weight: 700; color: #111827; letter-spacing: -0.3px; }
+
+/* BUTTONS */
+.btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 500; font-family: inherit; cursor: pointer; border: 1px solid; transition: all 0.12s; white-space: nowrap; }
+.btn-black { background: #111827; color: #fff; border-color: #111827; }
+.btn-black:hover { background: #374151; }
+.btn-outline { background: #fff; color: #374151; border-color: #D1D5DB; }
+.btn-outline:hover { background: #F9FAFB; }
+.btn-ghost { background: transparent; color: #6B7280; border-color: transparent; }
+.btn-ghost:hover { background: #F3F4F6; color: #374151; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn-danger { background: #FEF2F2; color: #991B1B; border-color: #FECACA; }
+.btn-danger:hover { background: #FEE2E2; }
+
+/* FILTERS */
+.filters-bar { padding: 12px 28px; background: #fff; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+.filter-input { height: 32px; padding: 0 10px; border-radius: 6px; border: 1px solid #D1D5DB; font-family: inherit; font-size: 12px; background: #fff; outline: none; color: #111827; }
+.filter-input:focus { border-color: #6B7280; }
+select.filter-input { appearance: none; padding-right: 24px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B7280' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center; }
+.filter-count { font-size: 12px; color: #6B7280; margin-left: auto; }
+.toggle-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #6B7280; cursor: pointer; }
+.toggle { width: 32px; height: 18px; background: #D1D5DB; border-radius: 9px; position: relative; transition: background 0.15s; flex-shrink: 0; }
+.toggle.on { background: #111827; }
+.toggle::after { content: ''; position: absolute; width: 14px; height: 14px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: left 0.15s; }
+.toggle.on::after { left: 16px; }
+
+/* TABLE */
+.table-wrap { flex: 1; overflow-y: auto; }
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table thead tr { background: #F9FAFB; position: sticky; top: 0; z-index: 1; }
+.data-table th { padding: 9px 16px; text-align: left; font-size: 10px; font-weight: 700; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #E5E7EB; white-space: nowrap; }
+.data-table td { padding: 10px 16px; border-bottom: 1px solid #F3F4F6; font-size: 12.5px; color: #374151; vertical-align: middle; }
+.data-table tbody tr { cursor: pointer; transition: background 0.1s; }
+.data-table tbody tr:hover { background: #F9FAFB; }
+.data-table tbody tr:hover .row-actions { opacity: 1; }
+.data-table tbody tr.archived { opacity: 0.5; }
+.row-actions { display: flex; gap: 4px; opacity: 0; transition: opacity 0.12s; }
+.link { color: #2563EB; text-decoration: none; font-weight: 500; }
+.link:hover { text-decoration: underline; }
+.mono { font-family: 'DM Mono', monospace; font-size: 12px; }
+
+/* TYPE BADGES */
+.type-badge { display: inline-flex; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.t-external { background: #DBEAFE; color: #1D4ED8; }
+.t-internal { background: #F3E8FF; color: #6D28D9; }
+.t-event { background: #FEF3C7; color: #92400E; }
+.archived-badge { display: inline-flex; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600; background: #F3F4F6; color: #9CA3AF; margin-left: 6px; }
+
+/* PAGINATION */
+.pagination { padding: 12px 28px; display: flex; align-items: center; justify-content: space-between; background: #fff; border-top: 1px solid #E5E7EB; font-size: 12.5px; color: #6B7280; flex-shrink: 0; }
+.rows-select { display: flex; align-items: center; gap: 8px; }
+
+/* ── DETAIL PAGE ── */
+.detail-header { background: #fff; border-bottom: 1px solid #E5E7EB; padding: 14px 28px 0; flex-shrink: 0; }
+.back-nav { font-size: 12px; color: #6B7280; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.back-nav:hover { color: #111827; }
+.detail-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.brand-logo-placeholder { width: 52px; height: 52px; border-radius: 8px; background: #F3F4F6; border: 1px solid #E5E7EB; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.detail-name { font-size: 21px; font-weight: 700; letter-spacing: -0.3px; }
+.detail-sub { font-size: 12.5px; color: #6B7280; margin-top: 3px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.detail-tabs { display: flex; margin-top: 12px; }
+.detail-tab { padding: 9px 16px; font-size: 12.5px; font-weight: 500; color: #6B7280; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.detail-tab:hover { color: #111827; }
+.detail-tab.active { color: #111827; border-bottom-color: #111827; font-weight: 600; }
+
+/* CONTENT */
+.content { padding: 20px 28px; overflow-y: auto; flex: 1; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.left-col { display: flex; flex-direction: column; gap: 14px; }
+.right-col { display: flex; flex-direction: column; gap: 14px; }
+
+/* CARDS */
+.card { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden; }
+.card-header { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; border-bottom: 1px solid #E5E7EB; }
+.card-title { font-size: 13.5px; font-weight: 600; color: #111827; }
+.card-body { padding: 16px 18px; }
+.field-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #9CA3AF; display: block; margin-bottom: 3px; }
+.field-value { font-size: 13px; color: #111827; }
+.field-value.muted { color: #6B7280; font-style: italic; }
+.field-row { margin-bottom: 14px; }
+.field-row:last-child { margin-bottom: 0; }
+
+/* CONTACTS */
+.contact-card { border: 1px solid #E5E7EB; border-radius: 6px; padding: 12px 14px; margin-bottom: 8px; }
+.contact-card:last-child { margin-bottom: 0; }
+.contact-name { font-size: 13px; font-weight: 600; color: #111827; }
+.contact-role { font-size: 11.5px; color: #6B7280; margin-top: 1px; }
+.contact-detail { font-size: 12px; color: #374151; margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+.contact-detail a { color: #2563EB; text-decoration: none; }
+
+/* PROJECTS LIST */
+.proj-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid #F3F4F6; cursor: pointer; }
+.proj-row:last-child { border-bottom: none; }
+.proj-row:hover .proj-name { color: #2563EB; }
+.proj-code { font-family: 'DM Mono', monospace; font-size: 11.5px; color: #9CA3AF; min-width: 100px; }
+.proj-name { font-size: 13px; font-weight: 500; color: #111827; flex: 1; }
+.proj-date { font-size: 11.5px; color: #9CA3AF; }
+.status { display: inline-flex; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; }
+.s-inprogress { background: #2563EB; }
+.s-onhold { background: #F59E0B; }
+.s-completed { background: #22C55E; }
+
+/* MODAL */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: #fff; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.18); width: 520px; max-width: 95vw; max-height: 88vh; overflow-y: auto; position: relative; }
+.modal-header { padding: 18px 22px 14px; border-bottom: 1px solid #E5E7EB; }
+.modal-title { font-size: 15px; font-weight: 700; }
+.modal-subtitle { font-size: 12px; color: #6B7280; margin-top: 2px; }
+.modal-close { position: absolute; top: 14px; right: 18px; background: none; border: none; font-size: 18px; cursor: pointer; color: #9CA3AF; }
+.modal-body { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; }
+.modal-footer-bar { padding: 12px 22px; border-top: 1px solid #E5E7EB; display: flex; justify-content: flex-end; gap: 8px; background: #F9FAFB; border-radius: 0 0 12px 12px; }
+.m-field label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #6B7280; display: block; margin-bottom: 5px; }
+.m-input { height: 36px; padding: 0 10px; border-radius: 6px; border: 1px solid #D1D5DB; font-family: inherit; font-size: 13px; color: #111827; background: #fff; outline: none; width: 100%; }
+.m-input:focus { border-color: #6B7280; }
+select.m-input { appearance: none; cursor: pointer; padding-right: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B7280' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; }
+.m-input::placeholder { color: #9CA3AF; }
+textarea.m-input { height: 70px; padding: 8px 10px; resize: none; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.m-divider { display: flex; align-items: center; gap: 10px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #9CA3AF; }
+.m-divider::before, .m-divider::after { content: ''; flex: 1; height: 1px; background: #E5E7EB; }
+.upload-zone { border: 2px dashed #D1D5DB; border-radius: 6px; padding: 20px; text-align: center; color: #9CA3AF; font-size: 12px; cursor: pointer; }
+.upload-zone:hover { border-color: #9CA3AF; background: #F9FAFB; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">C</div>
+    <div><div class="logo-name">GENERICSOFT</div><div class="logo-ver">v1.2</div></div>
+  </div>
+  <div class="sb-section">
+    <span class="sb-label">Modules</span>
+    <div class="sb-item"><span class="sb-item-icon">🧪</span>Ingredient</div>
+    <div class="sb-item"><span class="sb-item-icon">📦</span>Raw Material</div>
+    <div class="sb-item"><span class="sb-item-icon">🚫</span>Blacklist</div>
+  </div>
+  <div class="sb-section">
+    <span class="sb-label">Formulation</span>
+    <div class="sb-item"><span class="sb-item-icon">📁</span>Projects</div>
+    <div class="sb-item"><span class="sb-item-icon">🎨</span>Variants</div>
+    <div class="sb-item"><span class="sb-item-icon">⚗️</span>Formulas</div>
+    <div class="sb-item active"><span class="sb-item-icon">🏷️</span>Brands</div>
+  </div>
+  <div class="sb-section">
+    <span class="sb-label">Admin</span>
+    <div class="sb-item"><span class="sb-item-icon">⚙️</span>Admin</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ══════════════ VIEW: LIST ══════════════ -->
+  <div class="view active" id="view-list">
+
+    <div class="page-top">
+      <div class="page-title">Brands</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline btn-sm">🔍 Search</button>
+        <button class="btn btn-black" onclick="openModal('modal-create')">+ Create</button>
+      </div>
+    </div>
+
+    <div class="filters-bar">
+      <input class="filter-input" placeholder="Search by name or code…" style="width:220px;">
+      <select class="filter-input" style="width:160px;">
+        <option value="">All types</option>
+        <option>External Client</option>
+        <option>Internal</option>
+        <option>Event</option>
+      </select>
+      <div class="toggle-wrap" onclick="this.querySelector('.toggle').classList.toggle('on')">
+        <div class="toggle"></div>
+        Show archived
+      </div>
+      <div class="filter-count">8 brands</div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name ↕</th>
+            <th>Code ↕</th>
+            <th>Type ↕</th>
+            <th>Linked Company</th>
+            <th>Projects ↕</th>
+            <th>Last Modified ↑</th>
+            <th style="width:80px;">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr onclick="showDetail()">
+            <td><strong>L'Oréal Paris</strong></td>
+            <td><span class="mono">LOR-PAR</span></td>
+            <td><span class="type-badge t-external">External Client</span></td>
+            <td><a class="link" onclick="event.stopPropagation()">L'Oréal SA</a></td>
+            <td>12 projects</td>
+            <td style="color:#6B7280; font-size:12px; white-space:nowrap;">⏱ 2h ago · M. Dupont</td>
+            <td><div class="row-actions"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">✎</button><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">🗑</button></div></td>
+          </tr>
+          <tr onclick="showDetail()">
+            <td><strong>Chanel</strong></td>
+            <td><span class="mono">CHA</span></td>
+            <td><span class="type-badge t-external">External Client</span></td>
+            <td><a class="link" onclick="event.stopPropagation()">Chanel SAS</a></td>
+            <td>4 projects</td>
+            <td style="color:#6B7280; font-size:12px; white-space:nowrap;">⏱ 1 day ago · S. Martin</td>
+            <td><div class="row-actions"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">✎</button><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">🗑</button></div></td>
+          </tr>
+          <tr>
+            <td><strong>Internal R&D</strong></td>
+            <td><span class="mono">INT-RD</span></td>
+            <td><span class="type-badge t-internal">Internal</span></td>
+            <td><span style="color:#9CA3AF;">—</span></td>
+            <td>3 projects</td>
+            <td style="color:#6B7280; font-size:12px; white-space:nowrap;">⏱ 3 days ago · L. Bernard</td>
+            <td><div class="row-actions"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">✎</button><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">🗑</button></div></td>
+          </tr>
+          <tr>
+            <td><strong>Labo Marseille — Projets internes</strong></td>
+            <td><span class="mono">LM-INT</span></td>
+            <td><span class="type-badge t-internal">Internal</span></td>
+            <td><span style="color:#9CA3AF;">—</span></td>
+            <td>2 projects</td>
+            <td style="color:#6B7280; font-size:12px; white-space:nowrap;">⏱ 1 week ago · admin</td>
+            <td><div class="row-actions"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">✎</button><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">🗑</button></div></td>
+          </tr>
+          <tr>
+            <td><strong>Salon Cosmétique Paris Avril 2026</strong></td>
+            <td><span class="mono" style="color:#9CA3AF;">—</span></td>
+            <td><span class="type-badge t-event">Event</span></td>
+            <td><span style="color:#9CA3AF;">—</span></td>
+            <td>1 project</td>
+            <td style="color:#6B7280; font-size:12px; white-space:nowrap;">⏱ 2 weeks ago · P. Martin</td>
+            <td><div class="row-actions"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">✎</button><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">🗑</button></div></td>
+          </tr>
+          <tr>
+            <td><strong>Dior Beauty</strong></td>
+            <td><span class="mono">DIO</span></td>
+            <td><span class="type-badge t-external">External Client</span></td>
+            <td><a class="link" onclick="event.stopPropagation()">LVMH Parfums & Cosmétiques</a></td>
+            <td>7 projects</td>
+            <td style="color:#6B7280; font-size:12px; white-space:nowrap;">⏱ 1 month ago · M. Dupont</td>
+            <td><div class="row-actions"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">✎</button><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation()">🗑</button></div></td>
+          </tr>
+          <!-- ARCHIVED ROW -->
+          <tr class="archived">
+            <td><strong>Marque ABC</strong><span class="archived-badge">Archived</span></td>
+            <td><span class="mono">ABC</span></td>
+            <td><span class="type-badge t-external">External Client</span></td>
+            <td><span style="color:#9CA3AF;">—</span></td>
+            <td>2 projects</td>
+            <td style="color:#6B7280; font-size:12px; white-space:nowrap;">⏱ 8 months ago · admin</td>
+            <td><div class="row-actions"><button class="btn btn-outline btn-sm" onclick="event.stopPropagation()">Restore</button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination">
+      <div class="rows-select">Rows per page: <select class="filter-input" style="width:60px; height:28px; font-size:12px;"><option>50</option></select></div>
+      <div>Page 1 of 1</div>
+      <div style="display:flex; gap:8px;"><button class="btn btn-outline btn-sm">Previous</button><button class="btn btn-outline btn-sm">Next</button></div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════ VIEW: DETAIL ══════════════ -->
+  <div class="view" id="view-detail">
+
+    <div class="detail-header">
+      <div class="back-nav" onclick="showList()">← Brands</div>
+      <div class="detail-title-row">
+        <div style="display:flex; align-items:flex-start; gap:14px;">
+          <div class="brand-logo-placeholder">🎨</div>
+          <div>
+            <div class="detail-name">L'Oréal Paris</div>
+            <div class="detail-sub">
+              <span class="type-badge t-external">External Client</span>
+              <span style="color:#D1D5DB;">·</span>
+              <span class="mono" style="font-size:12px; color:#9CA3AF;">LOR-PAR</span>
+              <span style="color:#D1D5DB;">·</span>
+              <a class="link" style="font-size:12.5px;">L'Oréal SA</a>
+              <span style="color:#D1D5DB;">·</span>
+              <span style="font-size:12.5px; color:#6B7280;">12 projects</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-shrink:0; margin-top:4px;">
+          <button class="btn btn-outline btn-sm">✎ Edit</button>
+          <button class="btn btn-ghost btn-sm" style="color:#9CA3AF;">Archive</button>
+        </div>
+      </div>
+      <div class="detail-tabs">
+        <div class="detail-tab active">Overview</div>
+        <div class="detail-tab">Projects (12)</div>
+        <div class="detail-tab">Contacts (2)</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="two-col">
+
+        <!-- LEFT -->
+        <div class="left-col">
+
+          <!-- BRAND INFO -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Brand Information</div>
+              <button class="btn btn-outline btn-sm">✎ Edit</button>
+            </div>
+            <div class="card-body">
+              <div class="field-row">
+                <span class="field-label">Brand Name</span>
+                <div class="field-value">L'Oréal Paris</div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Type</span>
+                <div><span class="type-badge t-external">External Client</span></div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Brand Code</span>
+                <div class="field-value mono">LOR-PAR</div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Linked Company</span>
+                <div><a class="link">L'Oréal SA</a></div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Address</span>
+                <div class="field-value" style="line-height:1.6;">14 Rue Royale<br>75008 Paris<br>France</div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Comment</span>
+                <div class="field-value muted">Premium mass-market client. Main contact: marketing team Paris.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LOGO -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Logo</div>
+              <button class="btn btn-outline btn-sm">Replace</button>
+            </div>
+            <div class="card-body" style="display:flex; align-items:center; gap:16px;">
+              <div style="width:72px; height:72px; background:#F3F4F6; border:1px solid #E5E7EB; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:28px;">🎨</div>
+              <div>
+                <div style="font-size:13px; font-weight:500; color:#111827;">loreal_paris_logo.png</div>
+                <div style="font-size:11.5px; color:#9CA3AF; margin-top:2px;">PNG · 48 KB · 400×200 px</div>
+                <div style="margin-top:8px; display:flex; gap:6px;">
+                  <button class="btn btn-outline btn-sm">↓ Download</button>
+                  <button class="btn btn-ghost btn-sm" style="color:#EF4444; font-size:12px;">Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-col">
+
+          <!-- CONTACTS -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Contacts <span style="background:#E5E7EB; color:#374151; padding:1px 7px; border-radius:10px; font-size:11px; margin-left:4px;">2</span></div>
+              <button class="btn btn-black btn-sm">+ Add Contact</button>
+            </div>
+            <div class="card-body" style="padding:12px 18px;">
+              <div class="contact-card">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                  <div>
+                    <div class="contact-name">Sophie Marchand</div>
+                    <div class="contact-role">Marketing Manager — Makeup</div>
+                  </div>
+                  <div style="display:flex; gap:4px;">
+                    <button class="btn btn-ghost btn-sm" style="padding:3px 6px;">✎</button>
+                    <button class="btn btn-ghost btn-sm" style="padding:3px 6px; color:#EF4444;">🗑</button>
+                  </div>
+                </div>
+                <div class="contact-detail">
+                  <span>✉️ <a href="mailto:s.marchand@loreal.com">s.marchand@loreal.com</a></span>
+                  <span>📞 +33 1 47 56 70 00</span>
+                </div>
+              </div>
+              <div class="contact-card">
+                <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                  <div>
+                    <div class="contact-name">Jean-Pierre Fontaine</div>
+                    <div class="contact-role">Regulatory Affairs</div>
+                  </div>
+                  <div style="display:flex; gap:4px;">
+                    <button class="btn btn-ghost btn-sm" style="padding:3px 6px;">✎</button>
+                    <button class="btn btn-ghost btn-sm" style="padding:3px 6px; color:#EF4444;">🗑</button>
+                  </div>
+                </div>
+                <div class="contact-detail">
+                  <span>✉️ <a href="mailto:jp.fontaine@loreal.com">jp.fontaine@loreal.com</a></span>
+                  <span>📞 +33 1 47 56 71 42</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LINKED PROJECTS -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Linked Projects <span style="background:#E5E7EB; color:#374151; padding:1px 7px; border-radius:10px; font-size:11px; margin-left:4px;">12</span></div>
+              <button class="btn btn-ghost btn-sm">View all →</button>
+            </div>
+            <div class="card-body" style="padding:8px 18px;">
+              <div class="proj-row">
+                <div class="proj-code">PRJ5234MA</div>
+                <div class="proj-name">Mascara Volume Extrême</div>
+                <span class="status s-inprogress" style="font-size:11px; padding:2px 8px;">In progress</span>
+                <div class="proj-date">Jun 2026</div>
+              </div>
+              <div class="proj-row">
+                <div class="proj-code">PRJ5301FD</div>
+                <div class="proj-name">Fond de Teint SPF30</div>
+                <span class="status s-inprogress" style="font-size:11px; padding:2px 8px;">In progress</span>
+                <div class="proj-date">Sep 2026</div>
+              </div>
+              <div class="proj-row">
+                <div class="proj-code">PRJ5089SH</div>
+                <div class="proj-name">Shampoo Hydratant Pro</div>
+                <span class="status s-completed" style="font-size:11px; padding:2px 8px;">Completed</span>
+                <div class="proj-date">Mar 2026</div>
+              </div>
+              <div class="proj-row" style="justify-content:center; color:#9CA3AF; font-size:12px; cursor:pointer; font-style:italic;">
+                + 9 more projects
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL: CREATE BRAND -->
+<div class="modal-overlay" id="modal-create">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">New Brand</div>
+      <div class="modal-subtitle">2 required fields · all other information can be added after creation</div>
+      <button class="modal-close" onclick="closeModal('modal-create')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="m-field">
+        <label>Brand Name <span style="color:#EF4444;">*</span></label>
+        <input class="m-input" placeholder="e.g. L'Oréal Paris">
+      </div>
+      <div class="m-field">
+        <label>Type <span style="color:#EF4444;">*</span></label>
+        <select class="m-input">
+          <option selected>External Client</option>
+          <option>Internal</option>
+          <option>Event</option>
+        </select>
+      </div>
+      <div class="m-divider">Optional</div>
+      <div class="row2">
+        <div class="m-field">
+          <label>Brand Code</label>
+          <input class="m-input" placeholder="e.g. LOR-PAR">
+        </div>
+        <div class="m-field">
+          <label>Linked Company</label>
+          <select class="m-input">
+            <option value="">— select company —</option>
+            <option>L'Oréal SA</option>
+            <option>Chanel SAS</option>
+            <option>LVMH Parfums & Cosmétiques</option>
+          </select>
+        </div>
+      </div>
+      <div class="m-field">
+        <label>Logo</label>
+        <div class="upload-zone">📁 Click to upload or drag & drop · PNG, JPG, SVG</div>
+      </div>
+      <div class="m-field">
+        <label>Comment</label>
+        <textarea class="m-input" placeholder="Optional notes about this brand or client…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer-bar">
+      <button class="btn btn-outline" onclick="closeModal('modal-create')">Cancel</button>
+      <button class="btn btn-black">Create</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showDetail() {
+    document.getElementById('view-list').classList.remove('active');
+    document.getElementById('view-detail').classList.add('active');
+    window.scrollTo(0,0);
+  }
+  function showList() {
+    document.getElementById('view-detail').classList.remove('active');
+    document.getElementById('view-list').classList.add('active');
+    window.scrollTo(0,0);
+  }
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+</script>
+</body>
+</html>

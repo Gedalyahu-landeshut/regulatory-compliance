@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genericsoft — Formulation / Projects</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; font-size: 13px; color: #111827; background: #F5F5F5; display: flex; min-height: 100vh; line-height: 1.5; }
+
+/* ── SIDEBAR ── */
+.sidebar { width: 196px; background: #fff; border-right: 1px solid #E5E7EB; display: flex; flex-direction: column; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.sidebar-logo { padding: 14px 14px 12px; border-bottom: 1px solid #E5E7EB; display: flex; align-items: center; gap: 8px; }
+.logo-mark { width: 28px; height: 28px; background: #111827; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; flex-shrink: 0; }
+.logo-name { font-size: 12px; font-weight: 700; color: #111827; line-height: 1.2; }
+.logo-ver { font-size: 10px; color: #9CA3AF; }
+.sb-section { padding: 12px 8px 4px; }
+.sb-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #9CA3AF; padding: 0 8px; margin-bottom: 3px; display: block; }
+.sb-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; font-size: 12.5px; color: #374151; cursor: pointer; transition: background 0.1s; }
+.sb-item:hover { background: #F3F4F6; }
+.sb-item.active { background: #F3F4F6; font-weight: 600; color: #111827; }
+.sb-item-icon { font-size: 13px; width: 18px; text-align: center; flex-shrink: 0; }
+
+/* ── MAIN ── */
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+/* ── PAGE HEADER ── */
+.page-top { background: #fff; border-bottom: 1px solid #E5E7EB; padding: 16px 28px 12px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.page-title { font-size: 20px; font-weight: 700; color: #111827; letter-spacing: -0.3px; }
+.page-top-right { display: flex; align-items: center; gap: 8px; }
+
+/* ── BUTTONS ── */
+.btn { display: inline-flex; align-items: center; gap: 5px; padding: 7px 14px; border-radius: 6px; font-size: 12.5px; font-weight: 500; font-family: inherit; cursor: pointer; border: 1px solid; transition: all 0.12s; white-space: nowrap; }
+.btn-black { background: #111827; color: #fff; border-color: #111827; }
+.btn-black:hover { background: #374151; }
+.btn-outline { background: #fff; color: #374151; border-color: #D1D5DB; }
+.btn-outline:hover { background: #F9FAFB; }
+.btn-ghost { background: transparent; color: #6B7280; border-color: transparent; }
+.btn-ghost:hover { background: #F3F4F6; color: #374151; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+
+/* ── WORK TABS ── */
+.work-tabs { background: #fff; border-bottom: 1px solid #E5E7EB; padding: 0 28px; display: flex; }
+.work-tab { padding: 10px 16px; font-size: 13px; font-weight: 500; color: #6B7280; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; display: flex; align-items: center; gap: 6px; }
+.work-tab:hover { color: #111827; }
+.work-tab.active { color: #111827; border-bottom-color: #111827; font-weight: 600; }
+.tab-count { background: #E5E7EB; color: #374151; padding: 1px 7px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+.tab-count.blue { background: #DBEAFE; color: #1D4ED8; }
+
+/* ── CONTENT ── */
+.content { padding: 20px 28px; }
+
+/* ── MY WORK ── */
+.section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #9CA3AF; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: #E5E7EB; }
+.section { margin-bottom: 24px; }
+
+/* ACTION ITEMS */
+.action-list { display: flex; flex-direction: column; gap: 6px; }
+.action-item { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 11px 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: border-color 0.12s; }
+.action-item:hover { border-color: #9CA3AF; }
+.action-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0; }
+.icon-orange { background: #FEF3C7; }
+.icon-blue { background: #DBEAFE; }
+.icon-red { background: #FEE2E2; }
+.action-title { font-size: 13px; font-weight: 500; color: #111827; flex: 1; }
+.action-meta { font-size: 11.5px; color: #6B7280; margin-top: 1px; }
+.action-right { font-size: 11.5px; color: #6B7280; text-align: right; flex-shrink: 0; }
+.action-right.urgent { color: #EF4444; font-weight: 600; }
+
+/* MY PROJECTS LIST */
+.my-projects { display: flex; flex-direction: column; gap: 5px; }
+.project-row { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 11px 16px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: border-color 0.12s; }
+.project-row:hover { border-color: #9CA3AF; }
+.project-code { font-family: 'DM Mono', monospace; font-size: 11.5px; color: #6B7280; min-width: 100px; }
+.project-name { font-size: 13px; font-weight: 600; color: #111827; flex: 1; }
+.project-brand { font-size: 12px; color: #6B7280; min-width: 120px; }
+.mini-prog { display: flex; align-items: center; gap: 8px; min-width: 140px; }
+.mini-track { flex: 1; height: 4px; background: #E5E7EB; border-radius: 2px; overflow: hidden; }
+.mini-fill { height: 100%; border-radius: 2px; }
+.mini-pct { font-size: 11px; color: #6B7280; min-width: 28px; text-align: right; }
+
+/* STATUS BADGES — solid */
+.status { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; }
+.s-inprogress { background: #2563EB; }
+.s-onhold { background: #F59E0B; }
+.s-completed { background: #22C55E; }
+.s-cancelled { background: #6B7280; }
+
+/* PROJECT CARDS */
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.project-card { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; padding: 16px; cursor: pointer; transition: border-color 0.12s; }
+.project-card:hover { border-color: #9CA3AF; }
+.card-code { font-family: 'DM Mono', monospace; font-size: 11px; color: #9CA3AF; margin-bottom: 2px; }
+.card-name { font-size: 13.5px; font-weight: 600; color: #111827; }
+.card-brand { font-size: 12px; color: #6B7280; margin-top: 1px; }
+.card-tags { display: flex; gap: 5px; margin-top: 8px; flex-wrap: wrap; }
+.tag { display: inline-flex; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+.tag-gray { background: #F3F4F6; color: #374151; }
+.tag-purple { background: #EDE9FE; color: #5B21B6; }
+.prog-label { display: flex; justify-content: space-between; font-size: 11px; color: #6B7280; margin: 10px 0 3px; }
+.prog-track { height: 4px; background: #E5E7EB; border-radius: 2px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 2px; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 8px; border-top: 1px solid #F3F4F6; font-size: 11.5px; color: #6B7280; }
+
+/* FILTERS */
+.filters { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.filter-input { height: 32px; padding: 0 10px; border-radius: 6px; border: 1px solid #D1D5DB; font-family: inherit; font-size: 12px; background: #fff; outline: none; color: #111827; }
+.filter-input:focus { border-color: #6B7280; }
+select.filter-input { appearance: none; padding-right: 24px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B7280' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 8px center; }
+.filter-count { font-size: 12px; color: #6B7280; margin-left: auto; }
+
+/* ── PROJECT DETAIL ── */
+.detail-header { background: #fff; border-bottom: 1px solid #E5E7EB; padding: 14px 28px 0; }
+.detail-back { font-size: 12px; color: #6B7280; cursor: pointer; margin-bottom: 10px; display: flex; align-items: center; gap: 4px; }
+.detail-back:hover { color: #111827; }
+.detail-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.detail-code { font-family: 'DM Mono', monospace; font-size: 12px; color: #9CA3AF; margin-bottom: 3px; }
+.detail-name { font-size: 21px; font-weight: 700; color: #111827; letter-spacing: -0.3px; }
+.detail-sub { font-size: 12.5px; color: #6B7280; margin-top: 3px; }
+.detail-badges { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.detail-tabs { display: flex; margin-top: 12px; }
+.detail-tab { padding: 9px 16px; font-size: 12.5px; font-weight: 500; color: #6B7280; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; display: flex; align-items: center; gap: 5px; }
+.detail-tab:hover { color: #111827; }
+.detail-tab.active { color: #111827; border-bottom-color: #111827; font-weight: 600; }
+.detail-tab-icon { font-size: 13px; }
+
+/* CARDS */
+.card { background: #fff; border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden; margin-bottom: 14px; }
+.card-header { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; border-bottom: 1px solid #E5E7EB; }
+.card-title { font-size: 13.5px; font-weight: 600; color: #111827; display: flex; align-items: center; gap: 7px; }
+.card-body { padding: 16px 18px; }
+.field-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #9CA3AF; display: block; margin-bottom: 3px; }
+.field-value { font-size: 13px; color: #111827; }
+.field-value.muted { color: #6B7280; font-style: italic; }
+
+/* MILESTONES TABLE */
+.ms-table { width: 100%; border-collapse: collapse; }
+.ms-table th { padding: 7px 14px; text-align: left; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #9CA3AF; border-bottom: 1px solid #E5E7EB; background: #F9FAFB; }
+.ms-table td { padding: 9px 14px; border-bottom: 1px solid #F3F4F6; font-size: 12.5px; color: #374151; }
+.ms-table tr:last-child td { border-bottom: none; }
+.ms-table tr.current-ms td { background: #EFF6FF; }
+.ms-dot { display: inline-flex; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+/* KANBAN */
+.kanban { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+.k-col { min-width: 185px; flex: 1; }
+.k-col-header { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #6B7280; padding: 6px 0 8px; display: flex; align-items: center; justify-content: space-between; }
+.k-count { background: #E5E7EB; color: #374151; padding: 1px 6px; border-radius: 10px; font-size: 10.5px; }
+.k-cards { display: flex; flex-direction: column; gap: 7px; min-height: 50px; }
+.k-card { background: #fff; border: 1px solid #E5E7EB; border-radius: 7px; padding: 10px 12px; cursor: pointer; transition: border-color 0.12s; }
+.k-card:hover { border-color: #9CA3AF; }
+.k-card.current { border-left: 3px solid #2563EB; }
+.k-card-code { font-family: 'DM Mono', monospace; font-size: 10.5px; color: #9CA3AF; margin-bottom: 2px; }
+.k-card-name { font-size: 12.5px; font-weight: 600; color: #111827; }
+.k-card-detail { font-size: 11px; color: #6B7280; margin-top: 5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.k-formula-code { font-family: 'DM Mono', monospace; font-size: 11px; color: #374151; font-weight: 500; }
+.iter-badge { background: #FEF3C7; color: #92400E; padding: 1px 6px; border-radius: 10px; font-size: 10.5px; font-weight: 600; }
+.empty-col { border: 1.5px dashed #D1D5DB; border-radius: 7px; padding: 16px 8px; display: flex; align-items: center; justify-content: center; min-height: 56px; }
+
+/* BRIEF */
+.brief-block { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid #F3F4F6; }
+.brief-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.brief-val { font-size: 12.5px; color: #374151; line-height: 1.6; }
+.brief-val.empty { color: #9CA3AF; font-style: italic; }
+
+/* TEAM */
+.team-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid #F3F4F6; }
+.team-row:last-child { border-bottom: none; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; background: #F3F4F6; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #374151; flex-shrink: 0; }
+.team-role-label { font-size: 10px; color: #9CA3AF; text-transform: uppercase; letter-spacing: 0.4px; }
+.team-name { font-size: 12.5px; font-weight: 500; color: #111827; }
+
+/* PRICE CARDS */
+.price-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.price-card { background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 6px; padding: 10px 12px; }
+
+/* TWO COL */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.right-stack { display: flex; flex-direction: column; gap: 14px; }
+
+/* MARKET TAGS */
+.market-tag { display: inline-flex; padding: 3px 10px; border-radius: 20px; font-size: 11.5px; background: #EFF6FF; color: #1D4ED8; font-weight: 500; margin: 2px; }
+
+/* REG ALERT */
+.reg-alert { padding: 9px 13px; background: #FEE2E2; border: 1px solid #FECACA; border-radius: 6px; font-size: 12px; color: #991B1B; display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; }
+
+/* MODAL */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 200; align-items: center; justify-content: center; }
+.modal-overlay.open { display: flex; }
+.modal { background: #fff; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.18); width: 540px; max-width: 95vw; max-height: 88vh; overflow-y: auto; position: relative; }
+.modal-header { padding: 18px 22px 14px; border-bottom: 1px solid #E5E7EB; }
+.modal-title { font-size: 15px; font-weight: 700; }
+.modal-subtitle { font-size: 12px; color: #6B7280; margin-top: 2px; }
+.modal-close { position: absolute; top: 14px; right: 18px; background: none; border: none; font-size: 18px; cursor: pointer; color: #9CA3AF; }
+.modal-body { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; }
+.modal-footer { padding: 12px 22px; border-top: 1px solid #E5E7EB; display: flex; justify-content: flex-end; gap: 8px; background: #F9FAFB; }
+.m-field label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #6B7280; display: block; margin-bottom: 5px; }
+.m-input { height: 36px; padding: 0 10px; border-radius: 6px; border: 1px solid #D1D5DB; font-family: inherit; font-size: 13px; color: #111827; background: #fff; outline: none; width: 100%; }
+.m-input:focus { border-color: #6B7280; }
+select.m-input { appearance: none; cursor: pointer; padding-right: 26px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B7280' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; }
+.m-input::placeholder { color: #9CA3AF; }
+.m-divider { display: flex; align-items: center; gap: 10px; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #9CA3AF; }
+.m-divider::before, .m-divider::after { content: ''; flex: 1; height: 1px; background: #E5E7EB; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.code-wrap { position: relative; }
+.auto-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: #F3F4F6; border: none; border-radius: 4px; padding: 2px 7px; font-size: 10.5px; font-weight: 600; color: #374151; cursor: pointer; }
+.rinse-toggle { display: flex; border: 1px solid #D1D5DB; border-radius: 6px; overflow: hidden; }
+.rinse-btn { flex: 1; padding: 7px 10px; font-size: 12.5px; font-family: inherit; font-weight: 500; cursor: pointer; background: #fff; border: none; color: #6B7280; text-align: center; transition: all 0.12s; }
+.rinse-btn.active { background: #111827; color: #fff; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">C</div>
+    <div><div class="logo-name">GENERICSOFT</div><div class="logo-ver">v1.2</div></div>
+  </div>
+  <div class="sb-section">
+    <span class="sb-label">Modules</span>
+    <div class="sb-item"><span class="sb-item-icon">🧪</span>Ingredient</div>
+    <div class="sb-item"><span class="sb-item-icon">📦</span>Raw Material</div>
+    <div class="sb-item"><span class="sb-item-icon">🚫</span>Blacklist</div>
+  </div>
+  <div class="sb-section">
+    <span class="sb-label">Formulation</span>
+    <div class="sb-item active"><span class="sb-item-icon">📁</span>Projects</div>
+    <div class="sb-item"><span class="sb-item-icon">⚗️</span>Formulas</div>
+    <div class="sb-item"><span class="sb-item-icon">🏷️</span>Brands</div>
+  </div>
+  <div class="sb-section">
+    <span class="sb-label">Admin</span>
+    <div class="sb-item"><span class="sb-item-icon">⚙️</span>Admin</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- VIEW: HOME -->
+  <div id="view-home">
+    <div class="page-top">
+      <div class="page-title">Projects</div>
+      <div class="page-top-right">
+        <button class="btn btn-outline btn-sm">🔍 Search</button>
+        <button class="btn btn-black" onclick="openModal('modal-create')">+ Create</button>
+      </div>
+    </div>
+
+    <!-- MY WORK / ALL PROJECTS TABS -->
+    <div class="work-tabs">
+      <div class="work-tab active" id="tab-btn-mywork" onclick="switchTab('mywork')">My Work <span class="tab-count blue">6</span></div>
+      <div class="work-tab" id="tab-btn-all" onclick="switchTab('all')">All Projects <span class="tab-count">24</span></div>
+    </div>
+
+    <!-- MY WORK -->
+    <div class="content" id="tab-mywork">
+
+      <div class="section">
+        <div class="section-label">Pending actions</div>
+        <div class="action-list">
+          <div class="action-item" onclick="showDetail()">
+            <div class="action-icon icon-orange">📋</div>
+            <div style="flex:1;">
+              <div class="action-title">Formula PRJ5234MA-1.03 awaiting your review</div>
+              <div class="action-meta">Mascara Volume Extrême · Shade Noir Intense · submitted by S. Bernard</div>
+            </div>
+            <div class="action-right urgent">Due today</div>
+          </div>
+          <div class="action-item">
+            <div class="action-icon icon-blue">⚗️</div>
+            <div style="flex:1;">
+              <div class="action-title">Formula PRJ5301FD-2.01 ready to submit to client</div>
+              <div class="action-meta">Fond de Teint SPF30 · Shade Beige Naturel · stability results available</div>
+            </div>
+            <div class="action-right">2 days</div>
+          </div>
+          <div class="action-item">
+            <div class="action-icon icon-red">⚠️</div>
+            <div style="flex:1;">
+              <div class="action-title">Regulatory alert on PRJ5234MA — China restriction</div>
+              <div class="action-meta">1 ingredient restricted in China · affects 3 formulas</div>
+            </div>
+            <div class="action-right urgent">Unresolved</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">My projects</div>
+        <div class="my-projects">
+          <div class="project-row" onclick="showDetail()">
+            <div class="project-code">PRJ5234MA</div>
+            <div class="project-name">Mascara Volume Extrême</div>
+            <div class="project-brand">L'Oréal Paris</div>
+            <span class="status s-inprogress" style="font-size:11px; padding:2px 8px;">In progress</span>
+            <div class="mini-prog">
+              <div class="mini-track"><div class="mini-fill" style="width:60%; background:#2563EB;"></div></div>
+              <div class="mini-pct">60%</div>
+            </div>
+            <span style="font-size:11.5px; color:#9CA3AF; flex-shrink:0;">3 variants</span>
+          </div>
+          <div class="project-row">
+            <div class="project-code">PRJ5301FD</div>
+            <div class="project-name">Fond de Teint SPF30</div>
+            <div class="project-brand">L'Oréal Paris</div>
+            <span class="status s-inprogress" style="font-size:11px; padding:2px 8px;">In progress</span>
+            <div class="mini-prog">
+              <div class="mini-track"><div class="mini-fill" style="width:75%; background:#2563EB;"></div></div>
+              <div class="mini-pct">75%</div>
+            </div>
+            <span style="font-size:11.5px; color:#9CA3AF; flex-shrink:0;">5 variants</span>
+          </div>
+          <div class="project-row">
+            <div class="project-code">PRJ5198LL</div>
+            <div class="project-name">Lip Liner Longue Tenue</div>
+            <div class="project-brand">Chanel</div>
+            <span class="status s-onhold" style="font-size:11px; padding:2px 8px;">On hold</span>
+            <div class="mini-prog">
+              <div class="mini-track"><div class="mini-fill" style="width:35%; background:#F59E0B;"></div></div>
+              <div class="mini-pct" style="color:#F59E0B;">35%</div>
+            </div>
+            <span style="font-size:11.5px; color:#EF4444; flex-shrink:0; font-weight:600;">⚠️ Late</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Recent activity</div>
+        <div class="action-list">
+          <div class="action-item">
+            <div class="action-icon" style="background:#F0FDF4; font-size:15px;">✓</div>
+            <div style="flex:1;">
+              <div class="action-title">Formula PRJ5234MA-1.02 status changed to Rejected</div>
+              <div class="action-meta">Mascara Volume Extrême · Shade Noir Intense · by M. Dupont</div>
+            </div>
+            <div class="action-right">2h ago</div>
+          </div>
+          <div class="action-item">
+            <div class="action-icon icon-blue">⚗️</div>
+            <div style="flex:1;">
+              <div class="action-title">New formula PRJ5234MA-1.03 created</div>
+              <div class="action-meta">Mascara Volume Extrême · Shade Noir Intense · by S. Bernard</div>
+            </div>
+            <div class="action-right">Yesterday</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ALL PROJECTS -->
+    <div class="content" id="tab-all" style="display:none;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px;">
+        <div style="font-size:14px; font-weight:600; color:#111827;">All Projects <span style="color:#9CA3AF; font-weight:400; font-size:13px;">24 projects · 18 active</span></div>
+        <button class="btn btn-black btn-sm" onclick="openModal('modal-create')">+ Create</button>
+      </div>
+      <div class="filters">
+        <input class="filter-input" placeholder="Search projects…" style="width:200px;">
+        <select class="filter-input" style="width:130px;"><option>All statuses</option><option>In progress</option><option>On hold</option><option>Completed</option></select>
+        <select class="filter-input" style="width:120px;"><option>All brands</option><option>L'Oréal Paris</option><option>Chanel</option></select>
+        <select class="filter-input" style="width:140px;"><option>All team members</option><option>M. Dupont</option><option>S. Martin</option><option>C. Roux</option><option>P. Martin</option></select>
+        <div class="filter-count">24 projects</div>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card" onclick="showDetail()">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+            <div><div class="card-code">PRJ5234MA</div><div class="card-name">Mascara Volume Extrême</div><div class="card-brand">L'Oréal Paris</div></div>
+            <span class="status s-inprogress" style="font-size:11px; padding:2px 8px;">In progress</span>
+          </div>
+          <div class="card-tags"><span class="tag tag-gray">Mascara</span><span class="tag tag-gray">Rinse-off</span><span class="tag tag-purple">3 variants</span></div>
+          <div class="prog-label"><span>Stability</span><span style="font-weight:600; color:#2563EB;">60%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:60%; background:#2563EB;"></div></div>
+          <div class="card-footer"><span>👤 M. Dupont</span><span>🎯 Jun 2026</span></div>
+        </div>
+        <div class="project-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+            <div><div class="card-code">PRJ5198LL</div><div class="card-name">Lip Liner Longue Tenue</div><div class="card-brand">Chanel</div></div>
+            <span class="status s-onhold" style="font-size:11px; padding:2px 8px;">On hold</span>
+          </div>
+          <div class="card-tags"><span class="tag tag-gray">Lip liner</span><span class="tag tag-gray">Leave-on</span><span class="tag tag-purple">2 variants</span></div>
+          <div class="prog-label"><span>Client validation</span><span style="font-weight:600; color:#F59E0B;">35%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:35%; background:#F59E0B;"></div></div>
+          <div class="card-footer"><span>👤 S. Martin</span><span style="color:#EF4444; font-weight:600;">⚠️ Late</span></div>
+        </div>
+        <div class="project-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+            <div><div class="card-code">PRJ5301FD</div><div class="card-name">Fond de Teint SPF30</div><div class="card-brand">L'Oréal Paris</div></div>
+            <span class="status s-inprogress" style="font-size:11px; padding:2px 8px;">In progress</span>
+          </div>
+          <div class="card-tags"><span class="tag tag-gray">Foundation</span><span class="tag tag-gray">Leave-on</span><span class="tag tag-purple">5 variants</span></div>
+          <div class="prog-label"><span>Stability</span><span style="font-weight:600; color:#2563EB;">75%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:75%; background:#2563EB;"></div></div>
+          <div class="card-footer"><span>👤 M. Dupont</span><span>🎯 Sep 2026</span></div>
+        </div>
+        <div class="project-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+            <div><div class="card-code">PRJ5089SH</div><div class="card-name">Shampoo Hydratant Pro</div><div class="card-brand">Internal R&D</div></div>
+            <span class="status s-completed" style="font-size:11px; padding:2px 8px;">Completed</span>
+          </div>
+          <div class="card-tags"><span class="tag tag-gray">Shampoo</span><span class="tag tag-gray">Rinse-off</span><span class="tag tag-purple">1 variant</span></div>
+          <div class="prog-label"><span>Validated</span><span style="font-weight:600; color:#22C55E;">100%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:100%; background:#22C55E;"></div></div>
+          <div class="card-footer"><span>👤 L. Bernard</span><span>✅ Mar 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW: PROJECT DETAIL -->
+  <div id="view-detail" style="display:none;">
+    <div class="detail-header">
+      <div class="detail-back" onclick="showHome()">← Projects</div>
+      <div class="detail-title-row">
+        <div>
+          <div class="detail-code">PRJ5234MA</div>
+          <div class="detail-name">Mascara Volume Extrême</div>
+          <div class="detail-sub">L'Oréal Paris · Mascara · Rinse-off · Labo Marseille</div>
+          <div class="detail-badges">
+            <span class="status s-inprogress" style="font-size:11px; padding:2px 9px;">In progress</span>
+            <span class="tag tag-purple" style="font-size:11.5px; padding:3px 9px;">3 variants</span>
+            <span class="tag tag-gray" style="font-size:11.5px; padding:3px 9px;">🌍 EU · FR · US · CN</span>
+            <span style="background:#FEE2E2; color:#991B1B; padding:3px 9px; border-radius:20px; font-size:11.5px; font-weight:500;">⚠️ 1 reg. alert</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:4px; flex-shrink:0;">
+          <button class="btn btn-outline btn-sm">Edit</button>
+          <button class="btn btn-black btn-sm">+ New Variant</button>
+        </div>
+      </div>
+      <div class="detail-tabs">
+        <div class="detail-tab active"><span class="detail-tab-icon">📊</span>Overview</div>
+        <div class="detail-tab"><span class="detail-tab-icon">📋</span>Brief & Regulatory</div>
+        <div class="detail-tab"><span class="detail-tab-icon">👥</span>Team & Pricing</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- MILESTONES -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📅 Project Milestones <span style="font-size:11.5px; font-weight:400; color:#9CA3AF; margin-left:4px;">Template: New product — standard</span></div>
+          <div style="display:flex; gap:8px;"><button class="btn btn-ghost btn-sm">+ Add</button><button class="btn btn-outline btn-sm">Edit</button></div>
+        </div>
+        <table class="ms-table">
+          <thead><tr><th>Milestone</th><th>Target date</th><th>Status</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td><span class="ms-dot" style="background:#22C55E;"></span>Brief received</td><td style="color:#6B7280;">10 Jan 2026</td><td><span class="status s-completed" style="font-size:11px; padding:2px 8px;">✓ Done</span></td><td style="color:#6B7280; font-size:12px;">Client brief + PDF attached</td></tr>
+            <tr><td><span class="ms-dot" style="background:#22C55E;"></span>Budget validated</td><td style="color:#6B7280;">20 Jan 2026</td><td><span class="status s-completed" style="font-size:11px; padding:2px 8px;">✓ Done</span></td><td style="color:#9CA3AF; font-size:12px;">—</td></tr>
+            <tr class="current-ms"><td style="font-weight:600;"><span class="ms-dot" style="background:#2563EB;"></span>Formula submission to client</td><td style="color:#F59E0B; font-weight:600;">30 Apr 2026 ⚠️</td><td><span class="status s-inprogress" style="font-size:11px; padding:2px 8px;">In progress</span></td><td style="color:#6B7280; font-size:12px;">V2 submitted · V1 in stability</td></tr>
+            <tr><td style="color:#6B7280;"><span class="ms-dot" style="background:#E5E7EB;"></span>Client validation</td><td style="color:#9CA3AF;">01 Jun 2026</td><td><span style="background:#F3F4F6; color:#374151; padding:2px 8px; border-radius:20px; font-size:11px; font-weight:600;">Pending</span></td><td style="color:#9CA3AF; font-size:12px;">—</td></tr>
+            <tr><td style="color:#6B7280;"><span class="ms-dot" style="background:#E5E7EB;"></span>Target launch</td><td style="color:#9CA3AF;">Sep 2026</td><td><span style="background:#F3F4F6; color:#374151; padding:2px 8px; border-radius:20px; font-size:11px; font-weight:600;">Pending</span></td><td style="color:#9CA3AF; font-size:12px;">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- KANBAN -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🎨 Variants <span style="background:#E5E7EB; color:#374151; padding:1px 7px; border-radius:10px; font-size:11px; font-weight:600; margin-left:4px;">3</span></div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:11.5px; color:#9CA3AF;">One card per variant — current formula shown</span>
+            <button class="btn btn-black btn-sm">+ New Variant</button>
+          </div>
+        </div>
+        <div style="padding:14px 18px;">
+          <div class="kanban">
+            <div class="k-col">
+              <div class="k-col-header">Development <span class="k-count">1</span></div>
+              <div class="k-cards">
+                <div class="k-card">
+                  <div class="k-card-code">PRJ5234MA-3 · V3</div>
+                  <div class="k-card-name">Shade Ultra Black</div>
+                  <div style="margin-top:7px; padding-top:7px; border-top:1px solid #F3F4F6;">
+                    <div style="font-size:10px; color:#9CA3AF; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;">Current formula</div>
+                    <div class="k-formula-code">PRJ5234MA-3.02</div>
+                    <div style="font-size:11.5px; color:#6B7280; margin-top:1px;">In development</div>
+                  </div>
+                  <div class="k-card-detail"><span style="font-size:10.5px; color:#9CA3AF;">↻ 2 formulas · 1 rejected</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="k-col">
+              <div class="k-col-header">Stability <span class="k-count">1</span></div>
+              <div class="k-cards">
+                <div class="k-card current">
+                  <div class="k-card-code">PRJ5234MA-1 · V1</div>
+                  <div class="k-card-name">Shade Noir Intense</div>
+                  <div style="margin-top:7px; padding-top:7px; border-top:1px solid #DBEAFE;">
+                    <div style="font-size:10px; color:#9CA3AF; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;">Current formula</div>
+                    <div class="k-formula-code" style="color:#2563EB;">PRJ5234MA-1.03</div>
+                    <div style="font-size:11.5px; color:#2563EB; margin-top:1px; font-weight:500;">In stability →</div>
+                  </div>
+                  <div class="k-card-detail"><span style="font-size:10.5px; color:#9CA3AF;">↻ 3 formulas · </span><span style="font-size:10.5px; color:#EF4444; font-weight:600;">2 rejected</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="k-col">
+              <div class="k-col-header">Submitted <span class="k-count">1</span></div>
+              <div class="k-cards">
+                <div class="k-card">
+                  <div class="k-card-code">PRJ5234MA-2 · V2</div>
+                  <div class="k-card-name">Shade Brown Espresso</div>
+                  <div style="margin-top:7px; padding-top:7px; border-top:1px solid #F3F4F6;">
+                    <div style="font-size:10px; color:#9CA3AF; text-transform:uppercase; letter-spacing:0.4px; margin-bottom:2px;">Current formula</div>
+                    <div class="k-formula-code">PRJ5234MA-2.02</div>
+                    <div style="font-size:11.5px; color:#F59E0B; margin-top:1px; font-weight:500;">Submitted to client</div>
+                  </div>
+                  <div class="k-card-detail"><span style="font-size:10.5px; color:#9CA3AF;">↻ 2 formulas · 1 rejected</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="k-col">
+              <div class="k-col-header">Validated <span class="k-count">0</span></div>
+              <div class="k-cards"><div class="empty-col"><span style="font-size:11.5px; color:#9CA3AF;">No validated formula yet</span></div></div>
+            </div>
+          </div>
+          <div class="reg-alert"><span>⚠️</span><div><strong>Regulatory alert:</strong> 1 ingredient restricted in China (CN) · affects Variants 1 and 3 · <a href="#" style="color:#991B1B; font-weight:600;">View details →</a></div></div>
+        </div>
+      </div>
+
+      <!-- BRIEF + RIGHT STACK -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 Brief</div>
+            <button class="btn btn-outline btn-sm">Edit</button>
+          </div>
+          <div class="card-body">
+            <div class="brief-block"><div class="field-label">Target Consumer</div><div class="brief-val">Women 25–45, urban, professional. Intense volume, long-lasting hold.</div></div>
+            <div class="brief-block"><div class="field-label">Claims</div><div class="brief-val">24h hold · buildable volume · smudge-proof · ophthalmologist tested</div></div>
+            <div class="brief-block"><div class="field-label">Formulation Constraints</div><div class="brief-val">No silicone. Vegan. Max viscosity 15,000 cPs.</div></div>
+            <div class="brief-block">
+              <div class="field-label">Black Lists</div>
+              <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:3px;">
+                <span style="background:#FEE2E2; color:#991B1B; padding:2px 8px; border-radius:20px; font-size:11.5px; font-weight:500;">Parabens</span>
+                <span style="background:#FEE2E2; color:#991B1B; padding:2px 8px; border-radius:20px; font-size:11.5px; font-weight:500;">Phenoxyethanol</span>
+                <span style="background:#FEE2E2; color:#991B1B; padding:2px 8px; border-radius:20px; font-size:11.5px; font-weight:500;">Silicones</span>
+              </div>
+            </div>
+            <div class="brief-block">
+              <div class="field-label">Attached document</div>
+              <div style="display:flex; align-items:center; gap:8px; padding:7px 10px; background:#F9FAFB; border:1px solid #E5E7EB; border-radius:6px; margin-top:3px; font-size:12px;">
+                <span>📄</span><span style="font-weight:500; flex:1;">Brief_client_Loreal_MA2026.pdf</span><span style="color:#9CA3AF; font-size:11px;">245 KB</span><button class="btn btn-ghost btn-sm">↓</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-stack">
+          <div class="card">
+            <div class="card-header"><div class="card-title">⚖️ Regulatory</div><button class="btn btn-outline btn-sm">Edit</button></div>
+            <div class="card-body">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; margin-bottom:12px;">
+                <div><span class="field-label">Rinse Status</span><div><span class="status s-inprogress" style="font-size:11px; padding:2px 8px; background:#6B7280;">Rinse-off</span></div></div>
+                <div><span class="field-label">Application & Use</span><div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:2px;"><span class="tag tag-gray">Eye area</span><span class="tag tag-gray">Lashes</span></div></div>
+              </div>
+              <div><span class="field-label">Target Markets</span>
+                <div style="margin-top:4px;"><span class="market-tag">🇪🇺 EU</span><span class="market-tag">🇫🇷 France</span><span class="market-tag">🇺🇸 USA</span><span class="market-tag">🇨🇳 China</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">👥 Team</div><button class="btn btn-outline btn-sm">Edit</button></div>
+            <div class="card-body" style="padding:10px 18px;">
+              <div class="team-row"><div class="avatar">🏭</div><div><div class="team-role-label">Lab</div><div class="team-name">Labo Marseille</div></div></div>
+              <div class="team-row"><div class="avatar">MD</div><div><div class="team-name">M. Dupont</div><div class="team-role-label">Formulator</div></div></div>
+              <div class="team-row"><div class="avatar">SB</div><div><div class="team-name">S. Bernard</div><div class="team-role-label">Formulator</div></div></div>
+              <div class="team-row"><div class="avatar">CR</div><div><div class="team-name">C. Roux</div><div class="team-role-label">Regulatory Affairs</div></div></div>
+              <div class="team-row"><div class="avatar">PM</div><div><div class="team-name">P. Martin</div><div class="team-role-label">Project Manager · Lab Manager</div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title">💶 Price Targets</div><button class="btn btn-outline btn-sm">Edit</button></div>
+            <div class="card-body">
+              <div class="price-grid">
+                <div class="price-card"><div class="field-label">Cost Price</div><div style="font-size:16px; font-weight:700;">3.20 <span style="font-size:12px; color:#6B7280; font-weight:400;">EUR</span></div></div>
+                <div class="price-card"><div class="field-label">Distributor</div><div style="font-size:16px; font-weight:700;">8.50 <span style="font-size:12px; color:#6B7280; font-weight:400;">EUR</span></div></div>
+                <div class="price-card"><div class="field-label">Retail</div><div style="font-size:16px; font-weight:700;">24.90 <span style="font-size:12px; color:#6B7280; font-weight:400;">EUR</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CREATE PROJECT -->
+<div class="modal-overlay" id="modal-create">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">New Project</div>
+      <div class="modal-subtitle">3 required fields · everything else can be completed after creation</div>
+      <button class="modal-close" onclick="closeModal('modal-create')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="m-field"><label>Project Name <span style="color:#EF4444;">*</span></label><input class="m-input" placeholder="e.g. Mascara Volume Extrême"></div>
+      <div class="row2">
+        <div class="m-field"><label>Project Code <span style="color:#EF4444;">*</span></label><div class="code-wrap"><input class="m-input" value="PRJ5235" style="padding-right:60px;"><button class="auto-btn">✦ Auto</button></div></div>
+        <div class="m-field"><label>Rinse Status <span style="color:#EF4444;">*</span></label><div class="rinse-toggle"><div class="rinse-btn active" onclick="toggleRinse(this)">Leave-on</div><div class="rinse-btn" onclick="toggleRinse(this)">Rinse-off</div></div></div>
+      </div>
+      <div class="m-divider">Optional</div>
+      <div class="row2">
+        <div class="m-field"><label>Brand / Client</label><select class="m-input"><option value="">— select brand —</option><option>L'Oréal Paris</option><option>Chanel</option><option>Internal R&D</option></select></div>
+        <div class="m-field"><label>Product Type</label><select class="m-input"><option value="">— select type —</option><option>Mascara (MA)</option><option>Lip Liner (LL)</option><option>Foundation (FD)</option></select></div>
+      </div>
+      <div class="row2">
+        <div class="m-field"><label>Lab</label><select class="m-input"><option value="">— select lab —</option><option>Labo Marseille</option><option>Labo Paris</option></select></div>
+        <div class="m-field">
+          <label>Team members <span style="font-size:10px; font-weight:400; color:#9CA3AF;">(optional)</span></label>
+          <div style="border:1px solid #D1D5DB; border-radius:6px; overflow:hidden;">
+            <div style="padding:7px 10px; background:#F9FAFB; border-bottom:1px solid #E5E7EB; font-size:12px; color:#9CA3AF;">Search users to add to the team…</div>
+            <div style="padding:6px 0;">
+              <div style="display:flex; align-items:center; gap:10px; padding:6px 10px; cursor:pointer; background:#EFF6FF; border-bottom:1px solid #F3F4F6;">
+                <div style="width:26px; height:26px; border-radius:50%; background:#DBEAFE; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#1D4ED8; flex-shrink:0;">MD</div>
+                <div style="flex:1;"><div style="font-size:12.5px; font-weight:500;">M. Dupont</div><div style="font-size:11px; color:#6B7280;">Formulator</div></div>
+                <span style="font-size:11px; color:#2563EB; font-weight:600;">✓ Added</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; padding:6px 10px; cursor:pointer; border-bottom:1px solid #F3F4F6;">
+                <div style="width:26px; height:26px; border-radius:50%; background:#F3F4F6; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#374151; flex-shrink:0;">SM</div>
+                <div style="flex:1;"><div style="font-size:12.5px; font-weight:500;">S. Martin</div><div style="font-size:11px; color:#6B7280;">Formulator · Regulatory Affairs</div></div>
+                <span style="font-size:11px; color:#9CA3AF;">+ Add</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; padding:6px 10px; cursor:pointer; border-bottom:1px solid #F3F4F6;">
+                <div style="width:26px; height:26px; border-radius:50%; background:#F3F4F6; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#374151; flex-shrink:0;">CR</div>
+                <div style="flex:1;"><div style="font-size:12.5px; font-weight:500;">C. Roux</div><div style="font-size:11px; color:#6B7280;">Regulatory Affairs</div></div>
+                <span style="font-size:11px; color:#9CA3AF;">+ Add</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; padding:6px 10px; cursor:pointer;">
+                <div style="width:26px; height:26px; border-radius:50%; background:#F3F4F6; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#374151; flex-shrink:0;">PM</div>
+                <div style="flex:1;"><div style="font-size:12.5px; font-weight:500;">P. Martin</div><div style="font-size:11px; color:#6B7280;">Project Manager · Lab Manager</div></div>
+                <span style="font-size:11px; color:#9CA3AF;">+ Add</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="m-field"><label>Target Launch Date</label><input class="m-input" type="date"></div>
+        <div class="m-field"><label>Milestone Template</label><select class="m-input"><option value="">— no template —</option><option>New product — standard</option><option>Reformulation</option><option>R&D exploratory</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeModal('modal-create')">Cancel</button>
+      <button class="btn btn-black">Create</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function switchTab(tab) {
+    document.getElementById('tab-mywork').style.display = tab === 'mywork' ? 'block' : 'none';
+    document.getElementById('tab-all').style.display = tab === 'all' ? 'block' : 'none';
+    document.getElementById('tab-btn-mywork').classList.toggle('active', tab === 'mywork');
+    document.getElementById('tab-btn-all').classList.toggle('active', tab === 'all');
+  }
+  function showDetail() {
+    document.getElementById('view-home').style.display = 'none';
+    document.getElementById('view-detail').style.display = 'block';
+    window.scrollTo(0,0);
+  }
+  function showHome() {
+    document.getElementById('view-detail').style.display = 'none';
+    document.getElementById('view-home').style.display = 'block';
+    window.scrollTo(0,0);
+  }
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  function toggleRinse(el) {
+    el.parentElement.querySelectorAll('.rinse-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>

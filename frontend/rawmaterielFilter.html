@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genericsoft – Raw Material Detail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        border: "hsl(214.3 31.8% 91.4%)",
+                        input: "hsl(214.3 31.8% 91.4%)",
+                        ring: "hsl(222.2 84% 4.9%)",
+                        background: "hsl(0 0% 100%)",
+                        foreground: "hsl(222.2 84% 4.9%)",
+                        primary: {
+                            DEFAULT: "hsl(222.2 47.4% 11.2%)",
+                            foreground: "hsl(210 40% 98%)",
+                        },
+                        secondary: {
+                            DEFAULT: "hsl(210 40% 96.1%)",
+                            foreground: "hsl(222.2 47.4% 11.2%)",
+                        },
+                        muted: {
+                            DEFAULT: "hsl(210 40% 96.1%)",
+                            foreground: "hsl(215.4 16.3% 46.9%)",
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .tab-active {
+            border-bottom: 2px solid hsl(222.2 47.4% 11.2%);
+            color: hsl(222.2 84% 4.9%);
+        }
+        
+        .modal-overlay {
+            backdrop-filter: blur(2px);
+            animation: fadeIn 0.2s ease-out;
+        }
+        
+        .modal-content {
+            animation: slideDown 0.2s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideDown {
+            from { 
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .chip {
+            animation: chipIn 0.15s ease-out;
+        }
+        
+        @keyframes chipIn {
+            from { 
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to { 
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .grid-row {
+            transition: background-color 0.1s ease;
+        }
+        
+        .grid-row:hover {
+            background-color: hsl(210 40% 98%);
+        }
+        
+        .grid-row:focus {
+            outline: 2px solid hsl(222.2 47.4% 11.2%);
+            outline-offset: -2px;
+        }
+        
+        .grid-row.selected {
+            background-color: hsl(210 40% 96.1%);
+        }
+        
+        button:focus-visible {
+            outline: 2px solid hsl(222.2 47.4% 11.2%);
+            outline-offset: 2px;
+        }
+        
+        .virtualized-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: hsl(215.4 16.3% 46.9%) hsl(210 40% 96.1%);
+        }
+        
+        .virtualized-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .virtualized-scroll::-webkit-scrollbar-track {
+            background: hsl(210 40% 96.1%);
+        }
+        
+        .virtualized-scroll::-webkit-scrollbar-thumb {
+            background-color: hsl(215.4 16.3% 46.9%);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground">
+ 
+    <!-- Header -->
+    <header class="border-b border-border bg-white sticky top-0 z-40">
+        <div class="px-6 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <h1 class="text-lg font-semibold">Genericsoft v1.2</h1>
+                <nav class="text-sm text-muted-foreground flex items-center gap-2">
+                    <span>Ingredients</span>
+                    <span>›</span>
+                    <span>Raw Materials</span>
+                    <span>›</span>
+                    <span class="text-foreground">Detail</span>
+                </nav>
+            </div>
+            <div class="flex items-center gap-3">
+                <button class="px-3 py-1.5 text-sm hover:bg-secondary rounded-md transition-colors">
+                    Help
+                </button>
+                <button class="px-3 py-1.5 text-sm hover:bg-secondary rounded-md transition-colors">
+                    jdoe@lab.com ▼
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Compact Bandeau (Switcher Bar) -->
+    <div class="border-b border-border bg-secondary/30 sticky top-[57px] z-30">
+        <div class="px-6 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <!-- Prev Button -->
+                <button 
+                    id="prevBtn"
+                    aria-label="Previous material (Alt+Left)"
+                    class="p-1.5 hover:bg-background rounded-md transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    onclick="navigatePrev()"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                </button>
+                
+                <!-- Position Indicator -->
+                <div class="flex items-center gap-3">
+                    <span id="positionIndicator" class="text-sm font-medium" aria-live="polite" aria-atomic="true">
+                        7 / 120
+                    </span>
+                    
+                    <!-- Filter Chips -->
+                    <div class="flex items-center gap-2">
+                        <button 
+                            id="filterChipsBtn"
+                            class="flex items-center gap-2 px-2.5 py-1 text-xs bg-background border border-border rounded-md hover:bg-secondary transition-colors"
+                            onclick="toggleFilterChips()"
+                        >
+                            <span>Filters: <strong>3</strong> active</span>
+                            <svg id="filterChevron" class="w-3 h-3 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        
+                        <!-- Chips Dropdown -->
+                        <div id="filterChipsDropdown" class="hidden absolute top-full mt-1 bg-white border border-border rounded-lg shadow-lg p-2 min-w-[280px]">
+                            <div class="space-y-1.5">
+                                <div class="chip flex items-center justify-between px-2.5 py-1.5 bg-secondary rounded-md text-xs">
+                                    <span><strong>Supplier:</strong> BASF, Dow</span>
+                                    <button class="ml-2 hover:text-red-600" onclick="removeFilter('supplier')">✕</button>
+                                </div>
+                                <div class="chip flex items-center justify-between px-2.5 py-1.5 bg-secondary rounded-md text-xs">
+                                    <span><strong>Site:</strong> US-NJ</span>
+                                    <button class="ml-2 hover:text-red-600" onclick="removeFilter('site')">✕</button>
+                                </div>
+                                <div class="chip flex items-center justify-between px-2.5 py-1.5 bg-secondary rounded-md text-xs">
+                                    <span><strong>Status:</strong> Active</span>
+                                    <button class="ml-2 hover:text-red-600" onclick="removeFilter('status')">✕</button>
+                                </div>
+                            </div>
+                            <button class="w-full mt-2 pt-2 border-t border-border text-xs text-muted-foreground hover:text-foreground transition-colors" onclick="clearAllFilters()">
+                                Clear All Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <!-- Switch Button -->
+                <button 
+                    id="switchBtn"
+                    onclick="openSelector()"
+                    class="px-4 py-1.5 text-sm font-medium bg-primary text-primary-foreground hover:bg-primary/90 rounded-md transition-colors"
+                >
+                    Switch Material
+                </button>
+                
+                <!-- Next Button -->
+                <button 
+                    id="nextBtn"
+                    aria-label="Next material (Alt+Right)"
+                    class="p-1.5 hover:bg-background rounded-md transition-colors"
+                    onclick="navigateNext()"
+                >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="px-6 py-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Material Header -->
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold mb-2" id="materialName">Titanium Dioxide Standard</h2>
+                <div class="flex items-center gap-6 text-sm text-muted-foreground">
+                    <span><strong>Code MP:</strong> TIO2-STD-001</span>
+                    <span><strong>INCI:</strong> CI 77891</span>
+                    <span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs font-medium">Active</span>
+                    <span>Last Updated: 2024-01-15</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Left Column: Tabs Content -->
+                <div class="lg:col-span-2">
+                    
+                    <!-- Tabs -->
+                    <div class="border-b border-border mb-6">
+                        <div class="flex gap-6">
+                            <button 
+                                class="tab-active pb-3 px-1 text-sm font-medium transition-colors"
+                                onclick="switchTab('description')"
+                                id="tabDescription"
+                            >
+                                Description
+                            </button>
+                            <button 
+                                class="pb-3 px-1 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+                                onclick="switchTab('documents')"
+                                id="tabDocuments"
+                            >
+                                Documents
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Description -->
+                    <div id="contentDescription" class="space-y-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-medium text-muted-foreground mb-1 block">Commercial Name</label>
+                                <p class="text-sm font-medium">Titanium Dioxide Standard</p>
+                            </div>
+                            <div>
+                                <label class="text-xs font-medium text-muted-foreground mb-1 block">Code MP</label>
+                                <p class="text-sm font-medium">TIO2-STD-001</p>
+                            </div>
+                            <div>
+                                <label class="text-xs font-medium text-muted-foreground mb-1 block">INCI Name</label>
+                                <p class="text-sm font-medium">CI 77891</p>
+                            </div>
+                            <div>
+                                <label class="text-xs font-medium text-muted-foreground mb-1 block">CAS Number</label>
+                                <p class="text-sm font-medium">13463-67-7</p>
+                            </div>
+                            <div>
+                                <label class="text-xs font-medium text-muted-foreground mb-1 block">Supplier</label>
+                                <p class="text-sm font-medium">BASF AG</p>
+                            </div>
+                            <div>
+                                <label class="text-xs font-medium text-muted-foreground mb-1 block">Site</label>
+                                <p class="text-sm font-medium">US-NJ (New Jersey, USA)</p>
+                            </div>
+                            <div>
+                                <label class="text-xs font-medium text-muted-foreground mb-1 block">Grade</label>
+                                <p class="text-sm"><span class="px-2 py-0.5 bg-secondary rounded text-xs mr-1">Cosmetic</span><span class="px-2 py-0.5 bg-secondary rounded text-xs">Food</span></p>
+                            </div>
+                            <div>
+                                <label class="text-xs font-medium text-muted-foreground mb-1 block">Launch Date</label>
+                                <p class="text-sm font-medium">2019-03-10</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-medium text-muted-foreground mb-2 block">Description</label>
+                            <div class="p-4 bg-secondary/50 rounded-lg border border-border">
+                                <p class="text-sm leading-relaxed">
+                                    White pigment with high opacity and excellent UV protection capabilities. 
+                                    Titanium Dioxide Standard is specifically formulated for cosmetic applications, 
+                                    providing broad-spectrum UV protection. Ideal for sunscreens, color cosmetics, 
+                                    foundations, and soaps. Meets FDA and EU cosmetic regulations.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-xs font-medium text-muted-foreground mb-2 block">Applications</label>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-primary/5 border border-primary/20 rounded-md text-xs">Sunscreens</span>
+                                <span class="px-3 py-1 bg-primary/5 border border-primary/20 rounded-md text-xs">Color Cosmetics</span>
+                                <span class="px-3 py-1 bg-primary/5 border border-primary/20 rounded-md text-xs">Foundations</span>
+                                <span class="px-3 py-1 bg-primary/5 border border-primary/20 rounded-md text-xs">Soaps</span>
+                                <span class="px-3 py-1 bg-primary/5 border border-primary/20 rounded-md text-xs">Lotions</span>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3">
+                            <button class="px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90 transition-colors">
+                                Edit
+                            </button>
+                            <button class="px-4 py-2 border border-border rounded-md text-sm font-medium hover:bg-secondary transition-colors">
+                                Duplicate
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tab Content: Documents -->
+                    <div id="contentDocuments" class="hidden">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-secondary/30 transition-colors cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                    </svg>
+                                    <div>
+                                        <p class="text-sm font-medium">Technical Data Sheet</p>
+                                        <p class="text-xs text-muted-foreground">TDS_TIO2-STD-001_v2.3.pdf · 2.4 MB · Updated Jan 12, 2024</p>
+                                    </div>
+                                </div>
+                                <button class="text-sm text-primary hover:underline">Download</button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-secondary/30 transition-colors cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                    </svg>
+                                    <div>
+                                        <p class="text-sm font-medium">Safety Data Sheet (SDS)</p>
+                                        <p class="text-xs text-muted-foreground">SDS_TIO2-STD-001_EN.pdf · 1.8 MB · Updated Dec 20, 2023</p>
+                                    </div>
+                                </div>
+                                <button class="text-sm text-primary hover:underline">Download</button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-secondary/30 transition-colors cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                    </svg>
+                                    <div>
+                                        <p class="text-sm font-medium">Certificate of Analysis</p>
+                                        <p class="text-xs text-muted-foreground">COA_Batch_45782_2024.pdf · 890 KB · Updated Jan 8, 2024</p>
+                                    </div>
+                                </div>
+                                <button class="text-sm text-primary hover:underline">Download</button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 border border-border rounded-lg hover:bg-secondary/30 transition-colors cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <svg class="w-5 h-5 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                    </svg>
+                                    <div>
+                                        <p class="text-sm font-medium">Regulatory Documents (EU)</p>
+                                        <p class="text-xs text-muted-foreground">REG_EU_Compliance.pdf · 3.1 MB · Updated Nov 15, 2023</p>
+                                    </div>
+                                </div>
+                                <button class="text-sm text-primary hover:underline">Download</button>
+                            </div>
+                        </div>
+
+                        <button class="mt-6 w-full px-4 py-2 border border-dashed border-border rounded-lg text-sm text-muted-foreground hover:bg-secondary/30 transition-colors">
+                            + Upload New Document
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: KPI Panel -->
+                <div class="lg:col-span-1">
+                    <div class="border border-border rounded-lg p-6 sticky top-32">
+                        <h3 class="text-sm font-semibold mb-4">Material Health Score™</h3>
+                        
+                        <!-- Score Display -->
+                        <div class="flex items-center justify-center mb-6">
+                            <div class="relative w-32 h-32">
+                                <svg class="transform -rotate-90 w-32 h-32">
+                                    <circle cx="64" cy="64" r="56" stroke="hsl(210 40% 96.1%)" stroke-width="12" fill="none"/>
+                                    <circle cx="64" cy="64" r="56" stroke="hsl(222.2 47.4% 11.2%)" stroke-width="12" fill="none" 
+                                            stroke-dasharray="351.86" stroke-dashoffset="52.78" stroke-linecap="round"/>
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                                    <span class="text-3xl font-bold">87</span>
+                                    <span class="text-xs text-muted-foreground">/ 100</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Score Breakdown -->
+                        <div class="space-y-3 mb-6">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium">Safety</span>
+                                    <span class="text-muted-foreground">95</span>
+                                </div>
+                                <div class="w-full bg-secondary rounded-full h-1.5">
+                                    <div class="bg-primary h-1.5 rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium">Regulatory</span>
+                                    <span class="text-muted-foreground">82</span>
+                                </div>
+                                <div class="w-full bg-secondary rounded-full h-1.5">
+                                    <div class="bg-primary h-1.5 rounded-full" style="width: 82%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium">Sustainability</span>
+                                    <span class="text-muted-foreground">84</span>
+                                </div>
+                                <div class="w-full bg-secondary rounded-full h-1.5">
+                                    <div class="bg-primary h-1.5 rounded-full" style="width: 84%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="space-y-2">
+                            <button class="w-full px-4 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:bg-primary/90 transition-colors">
+                                Add to Formulation
+                            </button>
+                            <button class="w-full px-4 py-2 border border-border rounded-md text-sm font-medium hover:bg-secondary transition-colors">
+                                Export PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Overlay: Material Switcher -->
+    <div id="selectorOverlay" class="hidden fixed inset-0 bg-black/20 modal-overlay z-50" onclick="closeSelector(event)">
+        <div class="flex items-start justify-center pt-12 h-full">
+            <div 
+                class="modal-content bg-white rounded-lg shadow-2xl w-full max-w-5xl mx-4"
+                style="max-height: 60vh;"
+                onclick="event.stopPropagation()"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="selector-title"
+            >
+                <!-- Header -->
+                <div class="flex items-center justify-between px-6 py-4 border-b border-border">
+                    <h3 id="selector-title" class="text-lg font-semibold">Switch Raw Material</h3>
+                    <button 
+                        onclick="closeSelector()"
+                        class="p-1 hover:bg-secondary rounded-md transition-colors"
+                        aria-label="Close selector"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Filters -->
+                <div class="px-6 py-4 border-b border-border bg-secondary/30">
+                    <div class="grid grid-cols-4 gap-3 mb-3">
+                        <input 
+                            type="text" 
+                            placeholder="Search by name..." 
+                            class="px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring"
+                        />
+                        <select class="px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring">
+                            <option>Supplier: All</option>
+                            <option selected>BASF</option>
+                            <option>Dow</option>
+                            <option>Merck</option>
+                        </select>
+                        <select class="px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring">
+                            <option>Site: All</option>
+                            <option selected>US-NJ</option>
+                            <option>US-TX</option>
+                            <option>EU-DE</option>
+                        </select>
+                        <select class="px-3 py-2 text-sm border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring">
+                            <option>Status: All</option>
+                            <option selected>Active</option>
+                            <option>Under Review</option>
+                            <option>Archived</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-muted-foreground">Active: Supplier: BASF, Dow │ Site: US-NJ │ Status: Active</span>
+                        <button class="text-primary hover:underline">Clear all</button>
+                    </div>
+                </div>
+
+                <!-- Grid -->
+                <div class="virtualized-scroll overflow-y-auto" style="max-height: 40vh;">
+                    <table class="w-full text-sm">
+                        <thead class="bg-secondary/50 sticky top-0 z-10">
+                            <tr class="border-b border-border">
+                                <th class="text-left px-6 py-3 font-medium text-xs text-muted-foreground w-8">✓</th>
+                                <th class="text-left px-4 py-3 font-medium text-xs text-muted-foreground">Commercial Name</th>
+                                <th class="text-left px-4 py-3 font-medium text-xs text-muted-foreground">Code MP</th>
+                                <th class="text-left px-4 py-3 font-medium text-xs text-muted-foreground">INCI</th>
+                                <th class="text-left px-4 py-3 font-medium text-xs text-muted-foreground">Supplier</th>
+                                <th class="text-left px-4 py-3 font-medium text-xs text-muted-foreground">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="materialGrid">
+                            <!-- Current material (highlighted) -->
+                            <tr class="grid-row selected border-b border-border cursor-pointer" tabindex="0" onclick="selectMaterial(this, 'TIO2-STD-001', 'Titanium Dioxide Standard')">
+                                <td class="px-6 py-3">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/>
+                                    </svg>
+                                </td>
+                                <td class="px-4 py-3 font-medium">Titanium Dioxide Standard</td>
+                                <td class="px-4 py-3 text-muted-foreground">TIO2-STD-001</td>
+                                <td class="px-4 py-3 text-muted-foreground">CI 77891</td>
+                                <td class="px-4 py-3 text-muted-foreground">BASF</td>
+                                <td class="px-4 py-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs">Active</span></td>
+                            </tr>
+                            
+                            <tr class="grid-row border-b border-border cursor-pointer" tabindex="0" onclick="selectMaterial(this, 'I45-200', 'Iron Oxide Red')">
+                                <td class="px-6 py-3"></td>
+                                <td class="px-4 py-3 font-medium">Iron Oxide Red</td>
+                                <td class="px-4 py-3 text-muted-foreground">I45-200</td>
+                                <td class="px-4 py-3 text-muted-foreground">CI 77491</td>
+                                <td class="px-4 py-3 text-muted-foreground">Dow</td>
+                                <td class="px-4 py-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs">Active</span></td>
+                            </tr>
+
+                            <tr class="grid-row border-b border-border cursor-pointer" tabindex="0" onclick="selectMaterial(this, 'Z10-050', 'Zinc Oxide')">
+                                <td class="px-6 py-3"></td>
+                                <td class="px-4 py-3 font-medium">Zinc Oxide</td>
+                                <td class="px-4 py-3 text-muted-foreground">Z10-050</td>
+                                <td class="px-4 py-3 text-muted-foreground">CI 77947</td>
+                                <td class="px-4 py-3 text-muted-foreground">BASF</td>
+                                <td class="px-4 py-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs">Active</span></td>
+                            </tr>
+
+                            <tr class="grid-row border-b border-border cursor-pointer" tabindex="0" onclick="selectMaterial(this, 'M22-010', 'Mica Pearl White')">
+                                <td class="px-6 py-3"></td>
+                                <td class="px-4 py-3 font-medium">Mica Pearl White</td>
+                                <td class="px-4 py-3 text-muted-foreground">M22-010</td>
+                                <td class="px-4 py-3 text-muted-foreground">CI 77019</td>
+                                <td class="px-4 py-3 text-muted-foreground">Merck</td>
+                                <td class="px-4 py-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs">Active</span></td>
+                            </tr>
+
+                            <tr class="grid-row border-b border-border cursor-pointer" tabindex="0" onclick="selectMaterial(this, 'I78-320', 'Iron Oxide Yellow')">
+                                <td class="px-6 py-3"></td>
+                                <td class="px-4 py-3 font-medium">Iron Oxide Yellow</td>
+                                <td class="px-4 py-3 text-muted-foreground">I78-320</td>
+                                <td class="px-4 py-3 text-muted-foreground">CI 77492</td>
+                                <td class="px-4 py-3 text-muted-foreground">Dow</td>
+                                <td class="px-4 py-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs">Active</span></td>
+                            </tr>
+
+                            <tr class="grid-row border-b border-border cursor-pointer" tabindex="0" onclick="selectMaterial(this, 'T15-088', 'Talc Cosmetic Grade')">
+                                <td class="px-6 py-3"></td>
+                                <td class="px-4 py-3 font-medium">Talc Cosmetic Grade</td>
+                                <td class="px-4 py-3 text-muted-foreground">T15-088</td>
+                                <td class="px-4 py-3 text-muted-foreground">Talc</td>
+                                <td class="px-4 py-3 text-muted-foreground">BASF</td>
+                                <td class="px-4 py-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs">Active</span></td>
+                            </tr>
+
+                            <tr class="grid-row border-b border-border cursor-pointer" tabindex="0" onclick="selectMaterial(this, 'K88-210', 'Kaolin White')">
+                                <td class="px-6 py-3"></td>
+                                <td class="px-4 py-3 font-medium">Kaolin White</td>
+                                <td class="px-4 py-3 text-muted-foreground">K88-210</td>
+                                <td class="px-4 py-3 text-muted-foreground">Kaolin</td>
+                                <td class="px-4 py-3 text-muted-foreground">BASF</td>
+                                <td class="px-4 py-3"><span class="px-2 py-0.5 bg-green-100 text-green-800 rounded-full text-xs">Active</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Footer -->
+                <div class="px-6 py-3 border-t border-border bg-secondary/20 rounded-b-lg">
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-muted-foreground" aria-live="polite">Showing 7 of 120 matching materials</span>
+                        <span class="text-xs text-muted-foreground">Sort: Name ▲</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let currentIndex = 7;
+        let totalCount = 120;
+        let filterChipsOpen = false;
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.getElementById('tabDescription').classList.remove('tab-active', 'text-foreground');
+            document.getElementById('tabDescription').classList.add('text-muted-foreground');
+            document.getElementById('tabDocuments').classList.remove('tab-active', 'text-foreground');
+            document.getElementById('tabDocuments').classList.add('text-muted-foreground');
+
+            // Update content
+            document.getElementById('contentDescription').classList.add('hidden');
+            document.getElementById('contentDocuments').classList.add('hidden');
+
+            if (tabName === 'description') {
+                document.getElementById('tabDescription').classList.add('tab-active', 'text-foreground');
+                document.getElementById('tabDescription').classList.remove('text-muted-foreground');
+                document.getElementById('contentDescription').classList.remove('hidden');
+            } else {
+                document.getElementById('tabDocuments').classList.add('tab-active', 'text-foreground');
+                document.getElementById('tabDocuments').classList.remove('text-muted-foreground');
+                document.getElementById('contentDocuments').classList.remove('hidden');
+            }
+        }
+
+        // Navigation
+        function navigatePrev() {
+            if (currentIndex > 1) {
+                currentIndex--;
+                updatePosition();
+                // In real app: load new material data
+                announceToScreenReader(`Material ${currentIndex} of ${totalCount}`);
+            }
+        }
+
+        function navigateNext() {
+            if (currentIndex < totalCount) {
+                currentIndex++;
+                updatePosition();
+                // In real app: load new material data
+                announceToScreenReader(`Material ${currentIndex} of ${totalCount}`);
+            }
+        }
+
+        function updatePosition() {
+            document.getElementById('positionIndicator').textContent = `${currentIndex} / ${totalCount}`;
+            document.getElementById('prevBtn').disabled = currentIndex === 1;
+            document.getElementById('nextBtn').disabled = currentIndex === totalCount;
+        }
+
+        // Filter Chips Dropdown
+        function toggleFilterChips() {
+            filterChipsOpen = !filterChipsOpen;
+            const dropdown = document.getElementById('filterChipsDropdown');
+            const chevron = document.getElementById('filterChevron');
+            
+            if (filterChipsOpen) {
+                dropdown.classList.remove('hidden');
+                chevron.style.transform = 'rotate(180deg)';
+            } else {
+                dropdown.classList.add('hidden');
+                chevron.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function removeFilter(filterName) {
+            console.log('Remove filter:', filterName);
+            // In real app: update filters and reload data
+        }
+
+        function clearAllFilters() {
+            console.log('Clear all filters');
+            toggleFilterChips();
+            // In real app: reset filters and reload data
+        }
+
+        // Selector Modal
+        function openSelector() {
+            document.getElementById('selectorOverlay').classList.remove('hidden');
+            // Focus first filter input
+            setTimeout(() => {
+                document.querySelector('#selectorOverlay input[type="text"]')?.focus();
+            }, 100);
+            
+            // Telemetry
+            console.log('Event: open_selector');
+        }
+
+        function closeSelector(event) {
+            if (!event || event.target.id === 'selectorOverlay') {
+                document.getElementById('selectorOverlay').classList.add('hidden');
+                document.getElementById('switchBtn').focus();
+                
+                // Telemetry
+                console.log('Event: close_selector');
+            }
+        }
+
+        function selectMaterial(row, materialId, materialName) {
+            // Update UI
+            document.getElementById('materialName').textContent = materialName;
+            
+            // Close modal
+            closeSelector();
+            
+            // Update position (in real app: calculate new index)
+            currentIndex = Math.floor(Math.random() * totalCount) + 1;
+            updatePosition();
+            
+            // Announce to screen reader
+            announceToScreenReader(`Switched to ${materialName}, material ${currentIndex} of ${totalCount}`);
+            
+            // Telemetry
+            console.log('Event: switch_item', { to: materialId, method: 'overlay' });
+            
+            // In real app: load new material data via API
+        }
+
+        // Accessibility
+        function announceToScreenReader(message) {
+            const announcement = document.createElement('div');
+            announcement.setAttribute('role', 'status');
+            announcement.setAttribute('aria-live', 'polite');
+            announcement.className = 'sr-only';
+            announcement.textContent = message;
+            document.body.appendChild(announcement);
+            
+            setTimeout(() => {
+                document.body.removeChild(announcement);
+            }, 1000);
+        }
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Alt+S: Open selector
+            if (e.altKey && e.key === 's') {
+                e.preventDefault();
+                openSelector();
+            }
+            
+            // Alt+Left: Previous
+            if (e.altKey && e.key === 'ArrowLeft') {
+                e.preventDefault();
+                navigatePrev();
+            }
+            
+            // Alt+Right: Next
+            if (e.altKey && e.key === 'ArrowRight') {
+                e.preventDefault();
+                navigateNext();
+            }
+            
+            // Escape: Close selector
+            if (e.key === 'Escape') {
+                const overlay = document.getElementById('selectorOverlay');
+                if (!overlay.classList.contains('hidden')) {
+                    closeSelector();
+                }
+            }
+        });
+
+        // Close filter chips dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (filterChipsOpen && !e.target.closest('#filterChipsBtn') && !e.target.closest('#filterChipsDropdown')) {
+                toggleFilterChips();
+            }
+        });
+
+        // Initialize
+        updatePosition();
+    </script>
+</body>
+</html>

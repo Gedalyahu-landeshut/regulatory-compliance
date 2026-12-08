@@ -1,0 +1,3703 @@
+{
+  "info": {
+    "_postman_id": "refdata-002",
+    "name": "02-Reference-Data",
+    "description": "Reference Data collection for Regplatform API. Creates lookup data used by other collections. Run this second, after authentication.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "genericsoft"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{adminToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Countries",
+      "item": [
+        {
+          "name": "Create Countries - Bulk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('countryUS', jsonData.code);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"US\", \"name\": \"United States\", \"region\": \"North America\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/shared/countries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "shared",
+                "countries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Country - France",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('countryFR', jsonData.code);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"FR\", \"name\": \"France\", \"region\": \"Europe\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/shared/countries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "shared",
+                "countries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Country - Germany",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('countryDE', jsonData.code);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"DE\", \"name\": \"Germany\", \"region\": \"Europe\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/shared/countries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "shared",
+                "countries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Country - Italy",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"IT\", \"name\": \"Italy\", \"region\": \"Europe\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/shared/countries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "shared",
+                "countries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Country - Spain",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"ES\", \"name\": \"Spain\", \"region\": \"Europe\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/shared/countries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "shared",
+                "countries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Country - UK",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"GB\", \"name\": \"United Kingdom\", \"region\": \"Europe\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/shared/countries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "shared",
+                "countries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Country - Japan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"JP\", \"name\": \"Japan\", \"region\": \"Asia\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/shared/countries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "shared",
+                "countries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Country - China",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"CN\", \"name\": \"China\", \"region\": \"Asia\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/shared/countries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "shared",
+                "countries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Country - Brazil",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"BR\", \"name\": \"Brazil\", \"region\": \"South America\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/shared/countries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "shared",
+                "countries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Country - Canada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"CA\", \"name\": \"Canada\", \"region\": \"North America\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/shared/countries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "shared",
+                "countries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List All Countries",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains countries', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    pm.expect(jsonData.content.length).to.be.greaterThan(0);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/shared/countries?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "shared",
+                "countries"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Main Origins",
+      "item": [
+        {
+          "name": "Create Main Origin - Natural",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('mainOriginNatural', jsonData.id);",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has correct name', function () {",
+                  "    pm.expect(jsonData.name).to.eql('Natural');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Natural\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/main-origins",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "main-origins"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Main Origin - Synthetic",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('mainOriginSynthetic', jsonData.id);",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has correct name', function () {",
+                  "    pm.expect(jsonData.name).to.eql('Synthetic');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Synthetic\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/main-origins",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "main-origins"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Main Origin - Organic",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('mainOriginOrganic', jsonData.id);",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has correct name', function () {",
+                  "    pm.expect(jsonData.name).to.eql('Organic');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Organic\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/main-origins",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "main-origins"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Main Origin by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has name', function () {",
+                  "    pm.expect(jsonData.name).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('ID matches requested ID', function () {",
+                  "    pm.expect(jsonData.id).to.eql(pm.environment.get('mainOriginNatural'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/main-origins/{{mainOriginNatural}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "main-origins",
+                "{{mainOriginNatural}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Main Origins",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response is paginated', function () {",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Response contains at least 3 main origins', function () {",
+                  "    pm.expect(jsonData.content.length).to.be.greaterThanOrEqual(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/main-origins?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "main-origins"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Main Origin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Name was updated', function () {",
+                  "    pm.expect(jsonData.name).to.eql('Natural - Updated');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Natural - Updated\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/main-origins/{{mainOriginNatural}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "main-origins",
+                "{{mainOriginNatural}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Main Origin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.environment.unset('mainOriginSynthetic');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/main-origins/{{mainOriginSynthetic}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "main-origins",
+                "{{mainOriginSynthetic}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Languages",
+      "item": [
+        {
+          "name": "List All Languages",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('langEN', 'en');",
+                  "pm.environment.set('langFR', 'fr');",
+                  "pm.environment.set('langDE', 'de');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/shared/languages",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "shared",
+                "languages"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Substance Application & Uses",
+      "item": [
+        {
+          "name": "Create Application - Product Form",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('appUseId1', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Liquid\", \"category\": \"PRODUCT_FORM\", \"description\": \"Liquid product form\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/substances/applications-and-uses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "substances",
+                "substance-applications-and-uses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Application - Powder",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Powder\", \"category\": \"PRODUCT_FORM\", \"description\": \"Powder product form\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/substances/applications-and-uses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "substances",
+                "substance-applications-and-uses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Application - Face Care",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Face Care\", \"category\": \"TARGET_AREA\", \"description\": \"Target area: Face\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/substances/applications-and-uses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "substances",
+                "substance-applications-and-uses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Application - Hair Care",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Hair Care\", \"category\": \"TARGET_AREA\", \"description\": \"Target area: Hair\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/substances/applications-and-uses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "substances",
+                "substance-applications-and-uses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Application - Adult",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Adult\", \"category\": \"AGE_GROUP\", \"description\": \"Age group: Adult\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/substances/applications-and-uses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "substances",
+                "substance-applications-and-uses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Applications",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains applications', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/substances/applications-and-uses?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "substances",
+                "substance-applications-and-uses"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Product Types",
+      "item": [
+        {
+          "name": "Create Product Type - Natural Extract",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('productTypeId1', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Natural Extract\", \"description\": \"Plant-based natural extract\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/product-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "product-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Product Type - Oil",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Oil\", \"description\": \"Essential or carrier oil\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/product-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "product-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Product Type - Emulsifier",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Emulsifier\", \"description\": \"Emulsifying agent\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/product-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "product-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Product Type - Preservative",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Preservative\", \"description\": \"Preserving agent\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/product-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "product-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Product Type - Antioxidant",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Antioxidant\", \"description\": \"Antioxidant ingredient\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/product-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "product-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Product Types",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains product types', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/product-types?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "product-types"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Document Types",
+      "item": [
+        {
+          "name": "Create Document Type - MSDS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('docTypeMSDS', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"MSDS\", \"name\": \"Material Safety Data Sheet\", \"description\": \"Safety and hazard information\", \"active\": true}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/document-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "document-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Document Type - COA",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('docTypeCOA', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"COA\", \"name\": \"Certificate of Analysis\", \"description\": \"Quality analysis report\", \"active\": true}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/document-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "document-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Document Type - TDS",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"TDS\", \"name\": \"Technical Data Sheet\", \"description\": \"Technical specifications\", \"active\": true}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/document-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "document-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Document Type - SOP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SOP\", \"name\": \"Standard Operating Procedure\", \"description\": \"Operational guidelines\", \"active\": true}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/document-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "document-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Document Type - Specification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SPEC\", \"name\": \"Specification\", \"description\": \"Product specifications\", \"active\": true}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/document-types",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "document-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Document Types",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response contains document types', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/document-types?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "document-types"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Chemical Categories",
+      "item": [
+        {
+          "name": "Create Chemical Category - Surfactant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('chemicalCategoryId1', jsonData.id);",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has correct name', function () {",
+                  "    pm.expect(jsonData.name).to.eql('Surfactant');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Surfactant\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/chemical-categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "chemical-categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Chemical Category - Emollient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('chemicalCategoryId2', jsonData.id);",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has correct name', function () {",
+                  "    pm.expect(jsonData.name).to.eql('Emollient');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Emollient\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/chemical-categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "chemical-categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Chemical Categories",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response is an array', function () {",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Response contains at least 2 categories', function () {",
+                  "    pm.expect(jsonData.length).to.be.at.least(2);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/chemical-categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "chemical-categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Chemical Category by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has name', function () {",
+                  "    pm.expect(jsonData.name).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('ID matches requested ID', function () {",
+                  "    pm.expect(jsonData.id).to.eql(pm.environment.get('chemicalCategoryId1'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/chemical-categories/{{chemicalCategoryId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "chemical-categories",
+                "{{chemicalCategoryId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Chemical Category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Name was updated', function () {",
+                  "    pm.expect(jsonData.name).to.eql('Non-Ionic Surfactant');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Non-Ionic Surfactant\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/chemical-categories/{{chemicalCategoryId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "chemical-categories",
+                "{{chemicalCategoryId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Chemical Category",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.environment.unset('chemicalCategoryId2');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/chemical-categories/{{chemicalCategoryId2}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "chemical-categories",
+                "{{chemicalCategoryId2}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Classes",
+      "item": [
+        {
+          "name": "Create Class - Preservative",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('classId1', jsonData.id);",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has correct name', function () {",
+                  "    pm.expect(jsonData.name).to.eql('Preservative');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Preservative\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/classes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "classes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Class - Emollient",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('classId2', jsonData.id);",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has correct name', function () {",
+                  "    pm.expect(jsonData.name).to.eql('Emollient');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Emollient\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/classes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "classes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Class - Surfactant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('classId3', jsonData.id);",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has correct name', function () {",
+                  "    pm.expect(jsonData.name).to.eql('Surfactant');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Surfactant\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/classes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "classes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Classes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response is paginated', function () {",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Response contains at least 3 classes', function () {",
+                  "    pm.expect(jsonData.content.length).to.be.greaterThanOrEqual(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/classes?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "classes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Class by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has name', function () {",
+                  "    pm.expect(jsonData.name).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('ID matches requested ID', function () {",
+                  "    pm.expect(jsonData.id).to.eql(pm.environment.get('classId1'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/classes/{{classId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "classes",
+                "{{classId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Class",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Name was updated', function () {",
+                  "    pm.expect(jsonData.name).to.eql('Antimicrobial Preservative');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Antimicrobial Preservative\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/classes/{{classId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "classes",
+                "{{classId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Class",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.environment.unset('classId3');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/classes/{{classId3}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "classes",
+                "{{classId3}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SPM Status Reference Data",
+      "description": "Create and manage SPM (Synthetic Polymer Microparticles) status reference values.",
+      "item": [
+        {
+          "name": "Create SPM Status - Banned",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('spmStatusBanned', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"statusValue\": \"Banned\", \"statusJustification\": \"SPM banned in EU Regulation (EU) 2023/2055\", \"assessmentMethod\": \"Regulatory review\", \"results\": \"Not compliant - product contains banned microplastics\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/spm-statuses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "spm-statuses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create SPM Status - Compliant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () { pm.response.to.have.status(201); });",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('spmStatusCompliant', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"statusValue\": \"Compliant\", \"statusJustification\": \"Product meets SPM regulatory requirements\", \"assessmentMethod\": \"Laboratory analysis and documentation review\", \"results\": \"Compliant - no banned microplastics detected\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/spm-statuses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "spm-statuses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create SPM Status - Under Review",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('spmStatusUnderReview', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"statusValue\": \"Under Review\", \"statusJustification\": \"Assessment in progress\", \"assessmentMethod\": \"Pending comprehensive analysis\", \"results\": \"Analysis underway - determination pending\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/spm-statuses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "spm-statuses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get SPM Status by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/spm-statuses/{{spmStatusBanned}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "spm-statuses",
+                "{{spmStatusBanned}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List SPM Statuses",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });",
+                  "pm.test('SPM statuses are listed', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content.length).to.be.greaterThanOrEqual(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/spm-statuses?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "spm-statuses"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update SPM Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"statusJustification\": \"UPDATED - Product meets SPM regulatory requirements\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/spm-statuses/{{spmStatusCompliant}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "spm-statuses",
+                "{{spmStatusCompliant}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Carbon Footprint Units",
+      "description": "Create and manage carbon footprint unit reference data.",
+      "item": [
+        {
+          "name": "Create Carbon Footprint Unit - mg CO\u2082/kg",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has Location header', function () {",
+                  "    pm.expect(pm.response.headers.has('Location')).to.be.true;",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('carbonFootprintUnitId1', jsonData.id);",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has correct name', function () {",
+                  "    pm.expect(jsonData.name).to.eql('mg CO\u2082 / kg');",
+                  "});",
+                  "",
+                  "pm.test('Response contains audit fields', function () {",
+                  "    pm.expect(jsonData.createdDate).to.exist;",
+                  "    pm.expect(jsonData.createdBy).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"mg CO\u2082 / kg\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/carbon-footprint-units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "carbon-footprint-units"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Carbon Footprint Unit - kg CO\u2082/kg",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('carbonFootprintUnitId2', jsonData.id);",
+                  "",
+                  "pm.test('Response has correct name', function () {",
+                  "    pm.expect(jsonData.name).to.eql('kg CO\u2082 / kg');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"kg CO\u2082 / kg\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/carbon-footprint-units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "carbon-footprint-units"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Carbon Footprint Unit - g CO\u2082/unit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('carbonFootprintUnitId3', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"g CO\u2082 / unit\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/carbon-footprint-units",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "carbon-footprint-units"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Carbon Footprint Units",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response is paginated', function () {",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test('Response contains at least 3 units', function () {",
+                  "    pm.expect(jsonData.content.length).to.be.greaterThanOrEqual(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/carbon-footprint-units?page=0&size=20&sort=createdDate,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "carbon-footprint-units"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                },
+                {
+                  "key": "sort",
+                  "value": "createdDate,desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Carbon Footprint Unit by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has name', function () {",
+                  "    pm.expect(jsonData.name).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('ID matches requested ID', function () {",
+                  "    pm.expect(jsonData.id).to.eql(pm.environment.get('carbonFootprintUnitId1'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/carbon-footprint-units/{{carbonFootprintUnitId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "carbon-footprint-units",
+                "{{carbonFootprintUnitId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Carbon Footprint Unit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Name was updated', function () {",
+                  "    pm.expect(jsonData.name).to.eql('kg CO\u2082 / kg');",
+                  "});",
+                  "",
+                  "pm.test('Modified date was updated', function () {",
+                  "    pm.expect(jsonData.modifiedDate).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"kg CO\u2082 / kg\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/carbon-footprint-units/{{carbonFootprintUnitId1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "carbon-footprint-units",
+                "{{carbonFootprintUnitId1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Carbon Footprint Unit",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.environment.unset('carbonFootprintUnitId3');"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/carbon-footprint-units/{{carbonFootprintUnitId3}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "carbon-footprint-units",
+                "{{carbonFootprintUnitId3}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Property Definitions",
+      "item": [
+        {
+          "name": "Create Property Definition - Weight",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('propWeight', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Weight\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/property-definitions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "property-definitions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Property Definition - Viscosity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('propViscosity', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Viscosity\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/property-definitions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "property-definitions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Property Definitions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/property-definitions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "property-definitions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Property Definition by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/property-definitions/{{propWeight}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "property-definitions",
+                "{{propWeight}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Property Definition",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Weight (Updated)\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/property-definitions/{{propWeight}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "property-definitions",
+                "{{propWeight}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Property Definition",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/raw-materials/property-definitions/{{propWeight}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "raw-materials",
+                "property-definitions",
+                "{{propWeight}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Sites",
+      "item": [
+        {
+          "name": "Create Site - Factory A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has required fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('code');",
+                  "    pm.expect(jsonData).to.have.property('name');",
+                  "    pm.expect(jsonData.code).to.equal('SITE-001');",
+                  "    pm.expect(jsonData.name).to.equal('Factory A');",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('siteFactoryA', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SITE-001\", \"name\": \"Factory A\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/sites",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "sites"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Site - Factory B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('siteFactoryB', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SITE-002\", \"name\": \"Factory B\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/sites",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "sites"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Site by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has all fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('code');",
+                  "    pm.expect(jsonData).to.have.property('name');",
+                  "    pm.expect(jsonData).to.have.property('createdDate');",
+                  "    pm.expect(jsonData).to.have.property('modifiedDate');",
+                  "    pm.expect(jsonData).to.have.property('createdBy');",
+                  "    pm.expect(jsonData).to.have.property('modifiedBy');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/sites/{{siteFactoryA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "sites",
+                "{{siteFactoryA}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Sites",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is paginated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('content');",
+                  "    pm.expect(jsonData).to.have.property('totalElements');",
+                  "    pm.expect(jsonData).to.have.property('totalPages');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/sites?page=0&size=20&sort=createdDate,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "sites"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                },
+                {
+                  "key": "sort",
+                  "value": "createdDate,desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Site",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Site name updated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.name).to.equal('Factory A - Updated');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Factory A - Updated\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/sites/{{siteFactoryA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "sites",
+                "{{siteFactoryA}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Site",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/sites/{{siteFactoryB}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "sites",
+                "{{siteFactoryB}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Suppliers",
+      "item": [
+        {
+          "name": "Create Supplier - Company A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has required fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('code');",
+                  "    pm.expect(jsonData).to.have.property('name');",
+                  "    pm.expect(jsonData.code).to.equal('SUPP-001');",
+                  "    pm.expect(jsonData.name).to.equal('Company A');",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('supplierCompanyA', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SUPP-001\", \"name\": \"Company A\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "suppliers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Supplier - Company B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('supplierCompanyB', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"SUPP-002\", \"name\": \"Company B\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "suppliers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Supplier by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has all fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('code');",
+                  "    pm.expect(jsonData).to.have.property('name');",
+                  "    pm.expect(jsonData).to.have.property('createdDate');",
+                  "    pm.expect(jsonData).to.have.property('modifiedDate');",
+                  "    pm.expect(jsonData).to.have.property('createdBy');",
+                  "    pm.expect(jsonData).to.have.property('modifiedBy');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/suppliers/{{supplierCompanyA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "suppliers",
+                "{{supplierCompanyA}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Suppliers",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is paginated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('content');",
+                  "    pm.expect(jsonData).to.have.property('totalElements');",
+                  "    pm.expect(jsonData).to.have.property('totalPages');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/suppliers?page=0&size=20&sort=createdDate,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "suppliers"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                },
+                {
+                  "key": "sort",
+                  "value": "createdDate,desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Supplier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Supplier name updated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.name).to.equal('Company A - Updated');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"Company A - Updated\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/suppliers/{{supplierCompanyA}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "suppliers",
+                "{{supplierCompanyA}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Supplier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/suppliers/{{supplierCompanyB}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "suppliers",
+                "{{supplierCompanyB}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Internal Statuses",
+      "item": [
+        {
+          "name": "Create InternalStatus - Active",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Response has required fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('code');",
+                  "    pm.expect(jsonData).to.have.property('color');",
+                  "    pm.expect(jsonData.code).to.equal('ACTIVE');",
+                  "    pm.expect(jsonData.color).to.equal('#00FF00');",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('internalStatusActive', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"ACTIVE\", \"color\": \"#00FF00\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/internal-statuses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "internal-statuses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create InternalStatus - Inactive",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('internalStatusInactive', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"INACTIVE\", \"color\": \"#FF0000\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/internal-statuses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "internal-statuses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create InternalStatus - Pending",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('internalStatusPending', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"code\": \"PENDING\", \"color\": \"#FFFF00\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/internal-statuses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "internal-statuses"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get InternalStatus by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response has all fields', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('code');",
+                  "    pm.expect(jsonData).to.have.property('color');",
+                  "    pm.expect(jsonData).to.have.property('createdDate');",
+                  "    pm.expect(jsonData).to.have.property('modifiedDate');",
+                  "    pm.expect(jsonData).to.have.property('createdBy');",
+                  "    pm.expect(jsonData).to.have.property('modifiedBy');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/internal-statuses/{{internalStatusActive}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "internal-statuses",
+                "{{internalStatusActive}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All InternalStatuses",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is paginated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('content');",
+                  "    pm.expect(jsonData).to.have.property('totalElements');",
+                  "    pm.expect(jsonData).to.have.property('totalPages');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/internal-statuses?page=0&size=20&sort=createdDate,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "internal-statuses"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                },
+                {
+                  "key": "sort",
+                  "value": "createdDate,desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update InternalStatus",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('InternalStatus color updated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.color).to.equal('#FFA500');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"color\": \"#FFA500\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/internal-statuses/{{internalStatusActive}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "internal-statuses",
+                "{{internalStatusActive}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete InternalStatus",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/reference-data/internal-statuses/{{internalStatusInactive}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "reference-data",
+                "internal-statuses",
+                "{{internalStatusInactive}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

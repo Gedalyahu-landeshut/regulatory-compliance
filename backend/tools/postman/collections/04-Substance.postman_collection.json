@@ -1,0 +1,1813 @@
+{
+  "info": {
+    "_postman_id": "substance-004",
+    "name": "04-Substance",
+    "description": "Substance collection for Regplatform API. Manages substances, restrictions, and documents. Run after INCI collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "genericsoft"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{adminToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Create Substances",
+      "item": [
+        {
+          "name": "Create Substance 1 - Aqua + Glycerin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Substance data is complete', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "    pm.expect(jsonData.euName).to.equal('Aqua');",
+                  "    pm.expect(jsonData.usName).to.equal('Glycerin');",
+                  "});",
+                  "",
+                  "pm.test('Response includes identifiers with collections', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.identifiers).to.be.an('array');",
+                  "    pm.expect(jsonData.identifiers.length).to.equal(2);",
+                  "    pm.expect(jsonData.identifiers[0].casNumbers).to.be.an('array');",
+                  "    pm.expect(jsonData.identifiers[0].casNumbers).to.include('7732-18-5');",
+                  "    pm.expect(jsonData.identifiers[0].einecsNumbers).to.be.an('array');",
+                  "    pm.expect(jsonData.identifiers[0].einecsNumbers).to.include('231-791-2');",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('substance1', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"euName\": \"Aqua\", \"usName\": \"Glycerin\", \"allergens26\": false, \"regulatoryNotes\": \"Common humectant mixture\", \"identifiers\": [{\"casNumbers\": [\"7732-18-5\"], \"einecsNumbers\": [\"231-791-2\"], \"source\": \"INCI Database\"}, {\"casNumbers\": [\"56-81-5\"], \"einecsNumbers\": [\"200-289-5\"], \"source\": \"European Cosmetics Database\"}]}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Substance 2 - Sodium Chloride + Citric Acid",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('substance2', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"euName\": \"Sodium Chloride\", \"usName\": \"Aqua\", \"allergens26\": false, \"regulatoryNotes\": \"Salt-based formulation\", \"identifiers\": [{\"casNumbers\": [\"7647-14-5\"], \"einecsNumbers\": [\"231-598-3\"], \"source\": \"INCI Database\"}]}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Substance 3 - Preservative Mix",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('substance3', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"euName\": \"Glycerin\", \"usName\": \"Aqua\", \"allergens26\": true, \"regulatoryNotes\": \"Contains allergen components\", \"identifiers\": [{\"casNumbers\": [\"56-81-5\"], \"einecsNumbers\": [\"200-289-5\"], \"source\": \"European Cosmetics Database\"}]}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Substance 4 - Natural Oils",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('substance4', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"euName\": \"Aqua\", \"usName\": \"Sodium Chloride\", \"allergens26\": false, \"regulatoryNotes\": \"Plant-based oils\", \"identifiers\": [{\"casNumbers\": [\"7732-18-5\"], \"einecsNumbers\": [\"231-791-2\"], \"source\": \"INCI Database\"}]}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Substance 5 - Vitamin Complex",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('substance5', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"euName\": \"Glycerin\", \"usName\": \"Aqua\", \"allergens26\": false, \"regulatoryNotes\": \"Rich in vitamins A, C, E\", \"identifiers\": [{\"casNumbers\": [\"59-02-9\"], \"einecsNumbers\": [\"200-412-2\"], \"source\": \"European Cosmetics Database\"}]}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Substance 6 - Multiple CAS/EINECS",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Multiple CAS and EINECS numbers are stored', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.identifiers).to.be.an('array');",
+                  "    pm.expect(jsonData.identifiers).to.have.lengthOf(1);",
+                  "    ",
+                  "    let identifier = jsonData.identifiers[0];",
+                  "    pm.expect(identifier.casNumbers).to.be.an('array');",
+                  "    pm.expect(identifier.casNumbers).to.have.lengthOf(3);",
+                  "    pm.expect(identifier.casNumbers).to.include('50-00-0');",
+                  "    pm.expect(identifier.casNumbers).to.include('67-56-1');",
+                  "    pm.expect(identifier.casNumbers).to.include('64-17-5');",
+                  "    ",
+                  "    pm.expect(identifier.einecsNumbers).to.be.an('array');",
+                  "    pm.expect(identifier.einecsNumbers).to.have.lengthOf(2);",
+                  "    pm.expect(identifier.einecsNumbers).to.include('200-001-8');",
+                  "    pm.expect(identifier.einecsNumbers).to.include('200-659-6');",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('substance6', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"euName\": \"Sodium Chloride\", \"usName\": \"Glycerin\", \"allergens26\": false, \"regulatoryNotes\": \"Complex formulation with multiple identifiers\", \"identifiers\": [{\"casNumbers\": [\"50-00-0\", \"67-56-1\", \"64-17-5\"], \"einecsNumbers\": [\"200-001-8\", \"200-659-6\"], \"source\": \"REACH Registration Database\"}]}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Validation - Missing Identifiers (Should Fail)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 400 for missing identifiers', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test('Error message indicates validation failure', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.equal(400);",
+                  "    pm.expect(jsonData.title).to.exist;",
+                  "    pm.expect(jsonData.detail).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept-Language",
+                "value": "en"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"euName\": \"Aqua\", \"usName\": \"Glycerin\", \"allergens26\": false, \"regulatoryNotes\": \"Test validation\", \"identifiers\": [{\"casNumbers\": [], \"einecsNumbers\": [], \"source\": \"Test Source\"}]}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Substance Restrictions",
+      "item": [
+        {
+          "name": "Create Restriction - Substance 1, US",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('restriction1', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"country\": \"{{countryUS}}\", \"substanceRestrictionType\": \"LISTED\", \"maximumConcentration\": 5.0, \"restrictions\": \"Limited to 5% in rinse-off products\", \"notes\": \"FDA approved for cosmetic use\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/restrictions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "restrictions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Restriction - Substance 1, France",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('restriction2', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"country\": \"{{countryFR}}\", \"substanceRestrictionType\": \"REGULATED\", \"maximumConcentration\": 10.0, \"restrictions\": \"EU Cosmetics Regulation (EC) No 1223/2009\", \"notes\": \"Must be labeled appropriately\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/restrictions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "restrictions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Restriction - Substance 1, Germany",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"country\": \"{{countryDE}}\", \"substanceRestrictionType\": \"AUTHORIZED\", \"maximumConcentration\": 8.0, \"restrictions\": \"According to German cosmetic law\", \"notes\": \"Pre-approved for use\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/restrictions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "restrictions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Restriction - Substance 2, US",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"country\": \"{{countryUS}}\", \"substanceRestrictionType\": \"LISTED\", \"maximumConcentration\": 0.5, \"restrictions\": \"Limited to 0.5% in cosmetics\", \"notes\": \"Strict limit due to potential sensitization\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance2}}/restrictions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance2}}",
+                "restrictions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Restriction - Substance 3, Japan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"country\": \"JP\", \"substanceRestrictionType\": \"FORBIDDEN\", \"restrictions\": \"Not permitted in cosmetics\", \"notes\": \"Banned under Japanese Pharmaceutical Affairs Law\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance3}}/restrictions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance3}}",
+                "restrictions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Restriction - Substance 4, China",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"country\": \"CN\", \"substanceRestrictionType\": \"UNLISTED\", \"restrictions\": \"Not on approved list\", \"notes\": \"Requires specific approval for use in China\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance4}}/restrictions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance4}}",
+                "restrictions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Restriction - Duplicate Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Duplicate validation works correctly', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    // Could be 409 or validation response depending on implementation",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"country\": \"{{countryUS}}\", \"substanceRestrictionType\": \"LISTED\", \"maximumConcentration\": 3.0, \"restrictions\": \"Testing duplicate\", \"notes\": \"Should validate\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/restrictions/validate-duplicate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "restrictions",
+                "validate-duplicate"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Restrictions - Substance 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Contains restrictions', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content.length).to.be.greaterThanOrEqual(3);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/restrictions?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "restrictions"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Restriction by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Restriction data is valid', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "    pm.expect(jsonData.country).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/restrictions/{{restriction1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "restrictions",
+                "{{restriction1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Restriction",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"country\": \"{{countryUS}}\", \"substanceRestrictionType\": \"LISTED\", \"maximumConcentration\": 7.5, \"restrictions\": \"Updated - Limited to 7.5%\", \"notes\": \"FDA approved - updated maximum concentration\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/restrictions/{{restriction1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "restrictions",
+                "{{restriction1}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Substance Documents",
+      "item": [
+        {
+          "name": "Upload Document - Regulatory Report",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "pm.environment.set('doc1', jsonData.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "documentName",
+                  "value": "Regulatory Compliance Report",
+                  "type": "text"
+                },
+                {
+                  "key": "comment",
+                  "value": "Initial regulatory assessment",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "src": "backend/tools/postman/sample-files/sample-document.pdf",
+                  "type": "file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "documents"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Document - Safety Assessment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "documentName",
+                  "value": "Safety Assessment Report",
+                  "type": "text"
+                },
+                {
+                  "key": "comment",
+                  "value": "Safety data assessment",
+                  "type": "text"
+                },
+                {
+                  "key": "file",
+                  "src": "backend/tools/postman/sample-files/sample-document.pdf",
+                  "type": "file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance2}}/documents",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance2}}",
+                "documents"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Documents - Substance 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Documents are listed', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/documents?page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "documents"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Document Metadata",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Document data exists', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "    pm.expect(jsonData.documentName).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/documents/{{doc1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "documents",
+                "{{doc1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Document Metadata",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"documentName\": \"Regulatory Compliance Report - Revised\", \"comment\": \"Updated with latest findings\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/documents/{{doc1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "documents",
+                "{{doc1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Download Document",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Response is a file', function () {",
+                  "    pm.expect(pm.response.headers.get('content-type')).to.include.oneOf(['application/pdf', 'application/octet-stream']);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/documents/{{doc1}}/download",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "documents",
+                "{{doc1}}",
+                "download"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Error - Document Not Found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404 - Not Found', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/documents/99999999-9999-9999-9999-999999999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "documents",
+                "99999999-9999-9999-9999-999999999999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Substance Classes",
+      "description": "Assign and manage classes for substances.",
+      "item": [
+        {
+          "name": "Assign Class to Substance 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has substanceId', function () {",
+                  "    pm.expect(jsonData.substanceId).to.exist;",
+                  "    pm.expect(jsonData.substanceId).to.eql(pm.environment.get('substance1'));",
+                  "});",
+                  "",
+                  "pm.test('Response has class', function () {",
+                  "    pm.expect(jsonData.class).to.exist;",
+                  "    pm.expect(jsonData.class.id).to.exist;",
+                  "    pm.expect(jsonData.class.name).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response contains audit fields', function () {",
+                  "    pm.expect(jsonData.createdDate).to.exist;",
+                  "    pm.expect(jsonData.createdBy).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"classId\": \"{{classId1}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/class",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "class"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Assign Class to Substance 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has substanceId', function () {",
+                  "    pm.expect(jsonData.substanceId).to.eql(pm.environment.get('substance2'));",
+                  "});",
+                  "",
+                  "pm.test('Response has class', function () {",
+                  "    pm.expect(jsonData.class).to.exist;",
+                  "    pm.expect(jsonData.class.name).to.eql('Emollient');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"classId\": \"{{classId2}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance2}}/class",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance2}}",
+                "class"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Class for Substance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has substanceId', function () {",
+                  "    pm.expect(jsonData.substanceId).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has class with nested data', function () {",
+                  "    pm.expect(jsonData.class).to.exist;",
+                  "    pm.expect(jsonData.class.id).to.exist;",
+                  "    pm.expect(jsonData.class.name).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/class",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "class"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Class for Substance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Class was updated', function () {",
+                  "    pm.expect(jsonData.class).to.exist;",
+                  "    pm.expect(jsonData.class.id).to.eql(pm.environment.get('classId2'));",
+                  "});",
+                  "",
+                  "pm.test('Modified date was updated', function () {",
+                  "    pm.expect(jsonData.modifiedDate).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"classId\": \"{{classId2}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/class",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "class"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Class from Substance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance2}}/class",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance2}}",
+                "class"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Class Removed - 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Error response contains detail', function () {",
+                  "    pm.expect(jsonData.detail).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Error response has correct status code', function () {",
+                  "    pm.expect(jsonData.status).to.equal(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance2}}/class",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance2}}",
+                "class"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Substance Operations",
+      "item": [
+        {
+          "name": "List Substances - Page 0",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Substances are paginated', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "    pm.expect(jsonData.totalElements).to.be.greaterThanOrEqual(5);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances?page=0&size=10&sort=createdDate,desc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                },
+                {
+                  "key": "sort",
+                  "value": "createdDate,desc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Substances - Filter by allergens26",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Search results valid', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.content).to.be.an('array');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/search?allergens26=true&page=0&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "allergens26",
+                  "value": "true"
+                },
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Substance by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Substance data is complete', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "    pm.expect(jsonData.euName).to.exist;",
+                  "    pm.expect(jsonData.usName).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Substance",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"euName\": \"Aqua\", \"usName\": \"Glycerin\", \"allergens26\": false, \"regulatoryNotes\": \"Updated notes - common humectant mixture\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Error - Substance Not Found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404 - Not Found', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/99999999-9999-9999-9999-999999999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "99999999-9999-9999-9999-999999999999"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Substance Classes",
+      "item": [
+        {
+          "name": "Assign Class to Substance 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has id', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "});",
+                  "",
+                  "pm.test('Response has substanceId', function () {",
+                  "    pm.expect(jsonData.substanceId).to.exist;",
+                  "    pm.expect(jsonData.substanceId).to.eql(pm.environment.get('substance1'));",
+                  "});",
+                  "",
+                  "pm.test('Response has classId', function () {",
+                  "    pm.expect(jsonData.classId).to.exist;",
+                  "    pm.expect(jsonData.classId).to.eql(pm.environment.get('classId1'));",
+                  "});",
+                  "",
+                  "pm.test('Response includes class details', function () {",
+                  "    pm.expect(jsonData.class).to.exist;",
+                  "    pm.expect(jsonData.class.id).to.exist;",
+                  "    pm.expect(jsonData.class.name).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"{{substance1}}\", \"classId\": \"{{classId1}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/class",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "class"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Assign Class to Substance 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has substanceId', function () {",
+                  "    pm.expect(jsonData.substanceId).to.eql(pm.environment.get('substance2'));",
+                  "});",
+                  "",
+                  "pm.test('Response has classId', function () {",
+                  "    pm.expect(jsonData.classId).to.eql(pm.environment.get('classId2'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"substanceId\": \"{{substance2}}\", \"classId\": \"{{classId2}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance2}}/class",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance2}}",
+                "class"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Class for Substance 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Response has class data', function () {",
+                  "    pm.expect(jsonData.id).to.exist;",
+                  "    pm.expect(jsonData.substanceId).to.eql(pm.environment.get('substance1'));",
+                  "    pm.expect(jsonData.classId).to.eql(pm.environment.get('classId1'));",
+                  "    pm.expect(jsonData.class).to.exist;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/class",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "class"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Class for Substance 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "let jsonData = pm.response.json();",
+                  "",
+                  "pm.test('Class was updated', function () {",
+                  "    pm.expect(jsonData.substanceId).to.eql(pm.environment.get('substance1'));",
+                  "    pm.expect(jsonData.classId).to.eql(pm.environment.get('classId2'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"classId\": \"{{classId2}}\"}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance1}}/class",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance1}}",
+                "class"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Class from Substance 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 204 - No Content', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance2}}/class",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance2}}",
+                "class"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Class Removed - 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 404 - Not Found', function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test('Error response has title', function () {",
+                  "    let jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.title).to.exist;",
+                  "    pm.expect(jsonData.title).to.equal('Resource Not Found');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/substances/{{substance2}}/class",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "substances",
+                "{{substance2}}",
+                "class"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
