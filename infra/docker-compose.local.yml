@@ -1,0 +1,85 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: regplatform
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - local_postgres_data:/var/lib/postgresql/data
+      - ./keycloak/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d regplatform"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  keycloak:
+    build:
+      context: .
+      dockerfile: keycloak.Dockerfile
+    command: start --optimized --import-realm
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://db:5432/keycloak
+      KC_DB_USERNAME: postgres
+      KC_DB_PASSWORD: postgres
+      KC_HTTP_ENABLED: "true"
+      KC_HTTP_PORT: 8082
+      KC_HOSTNAME: http://keycloak.localhost:8082/auth
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KEYCLOAK_CLIENT_SECRET: local-client-secret
+    ports:
+      - "127.0.0.1:8082:8082"
+    volumes:
+      - ./keycloak/local-realm.json:/opt/keycloak/data/import/dev-realm.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      default:
+        aliases:
+          - keycloak.localhost
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: ../infra/backend.Dockerfile
+    environment:
+      DB_HOST: db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      SPRING_QUARTZ_DATASOURCE_URL: jdbc:postgresql://db:5432/regplatform
+      SPRING_QUARTZ_DATASOURCE_USERNAME: postgres
+      SPRING_QUARTZ_DATASOURCE_PASSWORD: postgres
+      KEYCLOAK_ISSUER_URI: http://keycloak.localhost:8082/auth/realms/dev-realm
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8082/auth/realms/dev-realm/protocol/openid-connect/certs
+      SPRING_JPA_SHOW_SQL: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: ../infra/frontend-local.Dockerfile
+    environment:
+      AUTH_KEYCLOAK_ID: dev-client
+      AUTH_KEYCLOAK_SECRET: local-client-secret
+      AUTH_KEYCLOAK_ISSUER: http://keycloak.localhost:8082/auth/realms/dev-realm
+      AUTH_SECRET: local-development-secret-at-least-32-characters
+      AUTH_URL: http://localhost:3000
+      API_URL: http://backend:8080
+      NEXT_PUBLIC_KEYCLOAK_URL: http://keycloak.localhost:8082/auth
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - backend
+      - keycloak
+
+volumes:
+  local_postgres_data:
+

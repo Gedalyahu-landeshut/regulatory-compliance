@@ -1,0 +1,51 @@
+{
+  "realm": "dev-realm",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "SYSTEM_ADMINISTRATOR" },
+      { "name": "REGULATORY_AFFAIRS_SPECIALIST" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "dev-client",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "${KEYCLOAK_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["https://${APP_DOMAIN}/api/auth/callback/keycloak"],
+      "webOrigins": ["https://${APP_DOMAIN}"],
+      "attributes": { "pkce.code.challenge.method": "S256", "post.logout.redirect.uris": "https://${APP_DOMAIN}/*" },
+      "protocolMappers": [
+        {
+          "name": "realm-roles-in-id-token",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "multivalued": "true",
+            "userinfo.token.claim": "true",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "admin", "temporary": false }],
+      "realmRoles": ["SYSTEM_ADMINISTRATOR"]
+    }
+  ]
+}
+
