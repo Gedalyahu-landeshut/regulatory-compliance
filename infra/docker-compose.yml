@@ -1,0 +1,111 @@
+services:
+  proxy:
+    image: caddy:2.9-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in infra/.env}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in infra/.env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      default:
+        aliases:
+          - ${DOMAIN:?Set DOMAIN in infra/.env}
+    depends_on:
+      - frontend
+      - keycloak
+
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: regplatform
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/.env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./keycloak/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d regplatform"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  keycloak:
+    image: regulatory-compliance-keycloak:26.0
+    restart: unless-stopped
+    command: start --optimized --import-realm
+    build:
+      context: .
+      dockerfile: keycloak.Dockerfile
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://db:5432/keycloak
+      KC_DB_USERNAME: postgres
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/.env}
+      KC_HTTP_ENABLED: "true"
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_HOSTNAME: https://${DOMAIN:?Set DOMAIN in infra/.env}/auth
+      KC_PROXY_HEADERS: xforwarded
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      APP_DOMAIN: ${DOMAIN:?Set DOMAIN in infra/.env}
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET:?Set KEYCLOAK_CLIENT_SECRET in infra/.env}
+    volumes:
+      - ./keycloak/dev-realm.json:/opt/keycloak/data/import/dev-realm.json:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  backend:
+    restart: unless-stopped
+    build:
+      context: ../backend
+      dockerfile: ../infra/backend.Dockerfile
+    environment:
+      SPRING_QUARTZ_DATASOURCE_URL: jdbc:postgresql://db:5432/regplatform
+      SPRING_QUARTZ_DATASOURCE_USERNAME: postgres
+      SPRING_QUARTZ_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/.env}
+      DB_HOST: db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in infra/.env}
+      KEYCLOAK_ISSUER_URI: https://${DOMAIN:?Set DOMAIN in infra/.env}/auth/realms/dev-realm
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/auth/realms/dev-realm/protocol/openid-connect/certs
+      SPRING_JPA_SHOW_SQL: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+
+  frontend:
+    restart: unless-stopped
+    build:
+      context: ../frontend
+      dockerfile: ../infra/frontend.Dockerfile
+      args:
+        PUBLIC_URL: https://${DOMAIN:?Set DOMAIN in infra/.env}
+    environment:
+      AUTH_KEYCLOAK_ID: dev-client
+      AUTH_KEYCLOAK_SECRET: ${KEYCLOAK_CLIENT_SECRET:?Set KEYCLOAK_CLIENT_SECRET in infra/.env}
+      AUTH_KEYCLOAK_ISSUER: https://${DOMAIN:?Set DOMAIN in infra/.env}/auth/realms/dev-realm
+      AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET in infra/.env}
+      AUTH_URL: https://${DOMAIN:?Set DOMAIN in infra/.env}
+      AUTH_TRUST_HOST: "true"
+      API_URL: http://backend:8080
+    depends_on:
+      - backend
+      - keycloak
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:
+
+

@@ -19,17 +19,6 @@ import {
   Shield,
   Loader2,
   ShieldAlert,
-  Folder as FolderIcon,
-  GitFork,
-  Calendar,
-  FileText,
-  ClipboardCheck,
-  FileBarChart,
-  Book,
-  ShieldCheck,
-  Library,
-  FileWarning,
-  LayoutDashboard,
   Database,
   Building2,
   FolderKanban,
@@ -82,94 +71,6 @@ const ingredientsItems = [
     href: "/impurities",
     label: "Impurity",
     icon: AlertTriangle,
-  },
-]
-
-const formulationItems = [
-  {
-    href: "/brands-list",
-    label: "Brands List",
-    icon: LayoutDashboard,
-  },
-  {
-    href: "/my-formulas",
-    label: "My Formulas",
-    icon: FlaskConical,
-  },
-  {
-    href: "/projects",
-    label: "Projects List",
-    icon: FolderIcon,
-  },
-  {
-    href: "/formulation-routes",
-    label: "Formulation Routes",
-    icon: GitFork,
-  },
-  {
-    href: "/planning",
-    label: "Planning",
-    icon: Calendar,
-  },
-  {
-    href: "/formula-workspace",
-    label: "Formulas",
-    icon: Beaker,
-  },
-  {
-    href: "/operating-instructions",
-    label: "Operating Instructions",
-    icon: FileText,
-  },
-  {
-    href: "/tests",
-    label: "Tests",
-    icon: TestTube2,
-  },
-  {
-    href: "/specifications",
-    label: "Specifications",
-    icon: ClipboardCheck,
-  },
-  {
-    href: "/batches",
-    label: "Batches",
-    icon: Package,
-  },
-  {
-    href: "/formula-reports",
-    label: "Formula Reports",
-    icon: FileBarChart,
-  },
-  {
-    href: "/dossier",
-    label: "Dossier",
-    icon: Book,
-  },
-  {
-    href: "/regulatory-analysis",
-    label: "Regulatory analysis",
-    icon: ShieldCheck,
-  },
-  {
-    href: "/project-library",
-    label: "Project library",
-    icon: Library,
-  },
-  {
-    href: "/brand-library",
-    label: "Brand library",
-    icon: Library,
-  },
-  {
-    href: "/general-library",
-    label: "General library",
-    icon: Library,
-  },
-  {
-    href: "/sds",
-    label: "SDS",
-    icon: FileWarning,
   },
 ]
 
@@ -351,49 +252,6 @@ export function AppSidebar() {
                   <CollapsibleContent>
                     <SidebarMenuSub className="pr-0 ml-0 border-l-0 pl-6 group-data-[collapsible=icon]:pl-0">
                       {formulationNavItems.map((item) => {
-                        const isActive =
-                          pathname === item.href ||
-                          (pathname?.startsWith(item.href) && item.href !== "/")
-
-                        return (
-                          <SidebarMenuSubItem key={item.href}>
-                            <SidebarMenuSubButton
-                              asChild
-                              isActive={isActive}
-                              className="group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-full"
-                            >
-                              <Link href={item.href} className="flex items-center gap-3 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-full">
-                                <item.icon className="h-4 w-4 flex-shrink-0" />
-                                <span className="text-sm font-medium leading-tight truncate group-data-[collapsible=icon]:hidden">
-                                  {item.label}
-                                </span>
-                              </Link>
-                            </SidebarMenuSubButton>
-                          </SidebarMenuSubItem>
-                        )
-                      })}
-                    </SidebarMenuSub>
-                  </CollapsibleContent>
-                </SidebarMenuItem>
-              </Collapsible>
-
-              {/* Formulation Lab Design Collapsible Group */}
-              <Collapsible defaultOpen className="group/collapsible">
-                <SidebarMenuItem>
-                  <CollapsibleTrigger asChild>
-                    <SidebarMenuButton
-                      className="py-6 px-3 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:w-full"
-                    >
-                      <Beaker className="h-5 w-5 flex-shrink-0" />
-                      <span className="flex-1 text-sm font-medium leading-tight group-data-[collapsible=icon]:hidden">
-                        Formulation Lab Design
-                      </span>
-                      <ChevronDown className="ml-auto h-4 w-4 transition-transform group-data-[state=open]/collapsible:rotate-180 group-data-[collapsible=icon]:hidden" />
-                    </SidebarMenuButton>
-                  </CollapsibleTrigger>
-                  <CollapsibleContent>
-                    <SidebarMenuSub className="pr-0 ml-0 border-l-0 pl-6 group-data-[collapsible=icon]:pl-0">
-                      {formulationItems.map((item) => {
                         const isActive =
                           pathname === item.href ||
                           (pathname?.startsWith(item.href) && item.href !== "/")
